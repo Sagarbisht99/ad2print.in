@@ -195,11 +195,11 @@ export function NewspaperPicker({
                     {option.papers.map((paper) => (
                       <span
                         key={paper.slug}
-                        className="inline-flex h-10 w-36 shrink-0 items-center justify-center overflow-hidden"
+                        className="inline-flex h-12 w-40 shrink-0 items-center justify-center overflow-hidden"
                       >
                         <NewspaperLogo
                           paper={paper}
-                          className="h-10 w-36 object-contain object-center"
+                          className="h-12 w-40 object-contain object-center"
                         />
                       </span>
                     ))}
