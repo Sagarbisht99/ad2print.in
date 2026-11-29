@@ -301,22 +301,6 @@
     },
     {
       "slugs": [
-        "times-of-india"
-      ],
-      "label": "The Times of India",
-      "tag": "English",
-      "rate": 1199,
-      "mrp": 1318.9,
-      "baseLines": 5,
-      "extraLineRate": 200,
-      "extraLineRateManual": true,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "manual_override",
-      "sourceId": 17,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "economic-times",
         "maharashtra-times"
       ],
@@ -347,6 +331,66 @@
     },
     {
       "slugs": [
+        "indian-express",
+        "loksatta"
+      ],
+      "label": "Indian Express + Loksatta",
+      "rate": 1800,
+      "mrp": 1980,
+      "baseLines": 5,
+      "extraLineRate": 240,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override"
+    },
+    {
+      "slugs": [
+        "free-press-journal",
+        "nav-shakti"
+      ],
+      "label": "Free Press Journal (English) + Nav Shakti (Marathi)",
+      "rate": 699,
+      "mrp": 768.9,
+      "baseLines": 5,
+      "extraLineRate": 140,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "derived_percent_of_base",
+      "sourceId": 365,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "active-times",
+        "mumbai-lakshdeep"
+      ],
+      "label": "Active Times (English) + Mumbai Lakshdeep (Marathi)",
+      "rate": 399,
+      "mrp": 438.9,
+      "baseLines": 5,
+      "extraLineRate": 80,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "derived_percent_of_base",
+      "sourceId": 366,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "times-of-india"
+      ],
+      "label": "The Times of India",
+      "tag": "English",
+      "rate": 1199,
+      "mrp": 1318.9,
+      "baseLines": 5,
+      "extraLineRate": 200,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 17,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
         "economic-times"
       ],
       "label": "The Economic Times",
@@ -360,20 +404,6 @@
       "pricingSource": "manual_override",
       "sourceId": 22,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "indian-express",
-        "loksatta"
-      ],
-      "label": "Indian Express + Loksatta",
-      "rate": 1800,
-      "mrp": 1980,
-      "baseLines": 5,
-      "extraLineRate": 240,
-      "extraLineRateManual": true,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "manual_override"
     },
     {
       "slugs": [
@@ -420,36 +450,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "manual_override",
       "sourceId": 341,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "free-press-journal",
-        "nav-shakti"
-      ],
-      "label": "Free Press Journal (English) + Nav Shakti (Marathi)",
-      "rate": 699,
-      "mrp": 768.9,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 365,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "active-times",
-        "mumbai-lakshdeep"
-      ],
-      "label": "Active Times (English) + Mumbai Lakshdeep (Marathi)",
-      "rate": 399,
-      "mrp": 438.9,
-      "baseLines": 5,
-      "extraLineRate": 80,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 366,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
