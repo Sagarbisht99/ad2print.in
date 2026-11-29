@@ -269,17 +269,157 @@
   "Mumbai": [
     {
       "slugs": [
-        "active-times",
-        "mumbai-lakshdeep"
+        "times-of-india",
+        "maharashtra-times"
       ],
-      "label": "Active Times (English) + Mumbai Lakshdeep (Marathi)",
-      "rate": 399,
-      "mrp": 438.9,
+      "label": "The Times of India + Maharashtra Times (Marathi)",
+      "rate": 1500,
+      "mrp": 1650,
+      "baseLines": 5,
+      "extraLineRate": 240,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 122,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "times-of-india",
+        "navbharat-times"
+      ],
+      "label": "The Times of India + Navbharat Times",
+      "rate": 1500,
+      "mrp": 1650,
+      "baseLines": 5,
+      "extraLineRate": 240,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 120,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "times-of-india"
+      ],
+      "label": "The Times of India",
+      "tag": "English",
+      "rate": 1199,
+      "mrp": 1318.9,
+      "baseLines": 5,
+      "extraLineRate": 200,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 17,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "economic-times",
+        "maharashtra-times"
+      ],
+      "label": "Economic Times + Maharashtra Times (Marathi)",
+      "rate": 900,
+      "mrp": 990,
+      "baseLines": 5,
+      "extraLineRate": 120,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override"
+    },
+    {
+      "slugs": [
+        "economic-times",
+        "navbharat-times"
+      ],
+      "label": "The Economic Times + Navbharat Times",
+      "rate": 900,
+      "mrp": 990,
+      "baseLines": 5,
+      "extraLineRate": 120,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 119,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "economic-times"
+      ],
+      "label": "The Economic Times",
+      "tag": "English",
+      "rate": 499,
+      "mrp": 548.9,
+      "baseLines": 5,
+      "extraLineRate": 70,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 22,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "indian-express",
+        "loksatta"
+      ],
+      "label": "Indian Express + Loksatta",
+      "rate": 1800,
+      "mrp": 1980,
+      "baseLines": 5,
+      "extraLineRate": 240,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override"
+    },
+    {
+      "slugs": [
+        "hindustan-times"
+      ],
+      "label": "Hindustan Times",
+      "tag": "English",
+      "rate": 1099,
+      "mrp": 1208.9,
       "baseLines": 5,
       "extraLineRate": 80,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 366,
+      "pricingSource": "manual_override",
+      "sourceId": 20,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "loksatta"
+      ],
+      "label": "Loksatta",
+      "tag": "Marathi",
+      "rate": 1550,
+      "mrp": 1705,
+      "baseLines": 5,
+      "extraLineRate": 200,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 21,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "maharashtra-times"
+      ],
+      "label": "Maharashtra Times (Marathi)",
+      "rate": 525,
+      "mrp": 577.5,
+      "baseLines": 5,
+      "extraLineRate": 80,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 341,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -299,32 +439,17 @@
     },
     {
       "slugs": [
-        "economic-times",
-        "navbharat-times"
+        "active-times",
+        "mumbai-lakshdeep"
       ],
-      "label": "The Economic Times + Navbharat Times",
-      "rate": 899,
-      "mrp": 988.9,
+      "label": "Active Times (English) + Mumbai Lakshdeep (Marathi)",
+      "rate": 399,
+      "mrp": 438.9,
       "baseLines": 5,
-      "extraLineRate": 180,
+      "extraLineRate": 80,
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
-      "sourceId": 119,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "navbharat-times"
-      ],
-      "label": "The Times of India + Navbharat Times",
-      "rate": 1699,
-      "mrp": 1868.9,
-      "baseLines": 5,
-      "extraLineRate": 340,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 120,
+      "sourceId": 366,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -341,125 +466,6 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 18,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "maharashtra-times"
-      ],
-      "label": "The Times of India + Maharashtra Times (Marathi)",
-      "rate": 1699,
-      "mrp": 1868.9,
-      "baseLines": 5,
-      "extraLineRate": 340,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 122,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "mirror"
-      ],
-      "label": "Mirror (English)",
-      "tag": "English",
-      "rate": 699,
-      "mrp": 768.9,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 19,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "hindustan-times"
-      ],
-      "label": "Hindustan Times",
-      "tag": "English",
-      "rate": 750,
-      "mrp": 825,
-      "baseLines": 5,
-      "extraLineRate": 150,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 20,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "loksatta"
-      ],
-      "label": "Loksatta",
-      "tag": "Marathi",
-      "rate": 1550,
-      "mrp": 1705,
-      "baseLines": 5,
-      "extraLineRate": 310,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 21,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "economic-times"
-      ],
-      "label": "The Economic Times",
-      "tag": "English",
-      "rate": 500,
-      "mrp": 550,
-      "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 22,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "lokmat"
-      ],
-      "label": "Lokmat",
-      "tag": "Marathi",
-      "rate": 1500,
-      "mrp": 1650,
-      "baseLines": 5,
-      "extraLineRate": 300,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 23,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india"
-      ],
-      "label": "The Times of India",
-      "tag": "English",
-      "rate": 1199,
-      "mrp": 1318.9,
-      "baseLines": 5,
-      "extraLineRate": 240,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 17,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "maharashtra-times"
-      ],
-      "label": "Maharashtra Times (Marathi)",
-      "rate": 525,
-      "baseLines": 5,
-      "extraLineRate": 105,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 341,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 577.5
     }
   ],
   "Bangalore": [
