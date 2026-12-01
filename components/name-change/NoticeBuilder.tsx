@@ -2,6 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { NewspaperLogo } from "@/components/NewspaperWall";
+import {
+  trackAddPaymentInfo,
+  trackBeginCheckout,
+  trackPaymentAbandoned,
+  trackPaymentFailed,
+  trackPurchase,
+  type CheckoutParams,
+  type DataLayerItem,
+} from "@/lib/datalayer";
 import type { Newspaper } from "@/lib/data";
 import { postEnquiry } from "@/lib/enquiry-api";
 import { parseEnquiry, type EnquiryFieldErrors } from "@/lib/enquiry-schema";
@@ -312,6 +321,9 @@ export function NoticeBuilder({
 
     const { name: customerName, mobile, email } = parsed.data;
     const currentDraftKey = `${mobile}|${email}|${message}`;
+    // Kept outside the try block so failed/abandoned payments can still be
+    // reported to the data layer with the order details.
+    let placedOrder: CheckoutParams | null = null;
 
     setFieldErrors({});
     setError("");
@@ -370,6 +382,35 @@ export function NoticeBuilder({
         throw new Error(order.error || "Could not start payment. Please try again.");
       }
 
+      // Currency values in the data layer are major units (rupees); Razorpay
+      // and the pricing helpers work in paise.
+      const total = Number(((order.pricing?.totalPaise ?? pricing?.totalPaise ?? 0) / 100).toFixed(2));
+      const items: DataLayerItem[] = [
+        {
+          item_id: `name-change-${booking.city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          item_name: booking.label,
+          item_category: "Change of Name",
+          item_variant: booking.unit,
+          price: total,
+          quantity: 1,
+        },
+      ];
+      const checkoutParams: CheckoutParams = {
+        currency: order.currency || "INR",
+        value: total,
+        items,
+        order_id: order.orderId,
+        city: booking.city,
+        package_name: booking.unit,
+        gst_amount: Number(((order.pricing?.gstPaise ?? pricing?.gstPaise ?? 0) / 100).toFixed(2)),
+        convenience_charge: Number(
+          ((order.pricing?.conveniencePaise ?? pricing?.conveniencePaise ?? 0) / 100).toFixed(2),
+        ),
+      };
+      placedOrder = checkoutParams;
+      trackBeginCheckout(checkoutParams);
+      trackAddPaymentInfo({ ...checkoutParams, payment_type: "razorpay" });
+
       const payment: RazorpayPaymentResponse = await openRazorpayCheckout({
         key: order.keyId,
         amount: order.amount,
@@ -407,15 +448,19 @@ export function NoticeBuilder({
         savedInbox: Boolean(verified.savedToInbox),
         warning: verified.warning,
       });
+      trackPurchase({
+        ...checkoutParams,
+        transaction_id: verified.paymentId || payment.razorpay_payment_id,
+      });
     } catch (err) {
       if (err instanceof PaymentCancelledError) {
+        if (placedOrder) trackPaymentAbandoned(placedOrder);
         setStatus({ kind: "draft" });
         return;
       }
-      setStatus({
-        kind: "error",
-        message: err instanceof Error ? err.message : "Payment could not be completed.",
-      });
+      const message = err instanceof Error ? err.message : "Payment could not be completed.";
+      if (placedOrder) trackPaymentFailed({ ...placedOrder, reason: message });
+      setStatus({ kind: "error", message });
     }
   }
 
