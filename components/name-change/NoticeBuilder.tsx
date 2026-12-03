@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { NewspaperLogo } from "@/components/NewspaperWall";
 import {
   trackAddPaymentInfo,
@@ -120,6 +121,7 @@ export function NoticeBuilder({
   cities?: string[];
   booking?: NameChangeBooking;
 }) {
+  const router = useRouter();
   const [lang, setLang] = useState<Lang>("english");
   const [ageGroup, setAgeGroup] = useState<AgeGroup>("adult");
   const [gender, setGender] = useState<Gender>("male");
@@ -440,9 +442,10 @@ export function NoticeBuilder({
         throw new Error(verified.error || "Payment verification failed.");
       }
 
+      const paymentRef = verified.paymentId || payment.razorpay_payment_id;
       setStatus({
         kind: "success",
-        paymentId: verified.paymentId || payment.razorpay_payment_id,
+        paymentId: paymentRef,
         emailSent: Boolean(verified.emailSent),
         adminNotified: Boolean(verified.adminNotified),
         savedInbox: Boolean(verified.savedToInbox),
@@ -450,8 +453,21 @@ export function NoticeBuilder({
       });
       trackPurchase({
         ...checkoutParams,
-        transaction_id: verified.paymentId || payment.razorpay_payment_id,
+        transaction_id: paymentRef,
       });
+
+      // Send the customer to a dedicated confirmation page with the details
+      // they need to refer to later. Keep the inline success panel above as a
+      // fallback in case navigation is interrupted.
+      const thanks = new URLSearchParams({
+        ref: String(paymentRef ?? ""),
+        city: booking.city,
+        papers: booking.label,
+        date: releaseDate,
+        amount: String(Math.round(total * 100)),
+      });
+      thanks.set("mail", verified.emailSent ? "1" : "0");
+      router.push(`/name-change/thank-you?${thanks.toString()}`);
     } catch (err) {
       if (err instanceof PaymentCancelledError) {
         if (placedOrder) trackPaymentAbandoned(placedOrder);

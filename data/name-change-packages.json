@@ -1277,6 +1277,22 @@
   "Ahmedabad": [
     {
       "slugs": [
+        "indian-express",
+        "sandesh"
+      ],
+      "label": "Indian Express + Sandesh",
+      "rate": 999,
+      "mrp": 1098.9,
+      "baseLines": 5,
+      "extraLineRate": 200,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 380,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
         "times-of-india",
         "nav-gujarat-samay"
       ],
@@ -1285,40 +1301,26 @@
       "rate": 1099,
       "mrp": 1208.9,
       "baseLines": 5,
-      "extraLineRate": 220,
+      "extraLineRate": 150,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
+      "pricingSource": "manual_override",
       "sourceId": 322,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [
         "indian-express",
-        "sandesh"
+        "nav-gujarat-samay"
       ],
-      "label": "Indian Express + Sandesh",
-      "rate": 850,
-      "mrp": 935,
+      "label": "Indian Express + Nav Gujarat Samay",
+      "rate": 799,
+      "mrp": 878.9,
       "baseLines": 5,
-      "extraLineRate": 170,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 380,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "sandesh"
-      ],
-      "label": "Sandesh",
-      "tag": "Gujarati",
-      "rate": 750,
-      "mrp": 825,
-      "baseLines": 5,
-      "extraLineRate": 150,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 36,
+      "pricingSource": "manual_override",
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -1327,13 +1329,59 @@
       ],
       "label": "The Times of India",
       "tag": "English",
-      "rate": 1050,
-      "mrp": 1155,
+      "rate": 799,
+      "mrp": 878.9,
       "baseLines": 5,
-      "extraLineRate": 210,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 35,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "indian-express"
+      ],
+      "label": "Indian Express",
+      "tag": "English",
+      "rate": 599,
+      "mrp": 658.9,
+      "baseLines": 5,
+      "extraLineRate": 70,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "sandesh"
+      ],
+      "label": "Sandesh",
+      "tag": "Gujarati",
+      "rate": 799,
+      "mrp": 878.9,
+      "baseLines": 5,
+      "extraLineRate": 150,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 36,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "nav-gujarat-samay"
+      ],
+      "label": "Nav Gujarat Samay",
+      "tag": "Gujarati",
+      "rate": 699,
+      "mrp": 768.9,
+      "baseLines": 5,
+      "extraLineRate": 140,
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
-      "sourceId": 35,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
@@ -5407,45 +5455,48 @@
         "times-of-india",
         "maharashtra-times"
       ],
-      "label": "Times of India (English) + Maharashtra Times (Marathi)",
+      "label": "Times of India + Maharashtra Times",
       "rate": 799,
+      "mrp": 878.9,
       "baseLines": 5,
-      "extraLineRate": 160,
+      "extraLineRate": 125,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
+      "pricingSource": "manual_override",
       "sourceId": 325,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 878.9
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
+        "indian-express",
+        "loksatta"
+      ],
+      "label": "Indian Express + Loksatta",
+      "rate": 750,
+      "mrp": 825,
+      "baseLines": 5,
+      "extraLineRate": 125,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "sourceId": 331,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [
         "times-of-india",
-        "navbharat-times"
+        "loksatta"
       ],
-      "label": "Times of India (English) + Nav Bharat (Hindi)",
-      "rate": 999,
+      "label": "Times of India + Loksatta",
+      "rate": 899,
+      "mrp": 988.9,
       "baseLines": 5,
-      "extraLineRate": 200,
+      "extraLineRate": 140,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 667,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1098.9
-    },
-    {
-      "slugs": [
-        "loksatta",
-        "indian-express"
-      ],
-      "label": "Loksatta (Marathi) + The Indian Express (English)",
-      "rate": 730,
-      "baseLines": 5,
-      "extraLineRate": 146,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 331,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 803
+      "pricingSource": "manual_override",
+      "sourceId": 332,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [
@@ -5464,33 +5515,49 @@
     },
     {
       "slugs": [
-        "times-of-india",
-        "loksatta"
+        "times-of-india"
       ],
-      "label": "Times of India + Loksatta",
-      "rate": 740,
+      "label": "Times of India",
+      "tag": "English",
+      "rate": 599,
+      "mrp": 658.9,
       "baseLines": 5,
-      "extraLineRate": 148,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 332,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 814
+      "pricingSource": "manual_override",
+      "sourceId": 657,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [
-        "mirror",
+        "indian-express"
+      ],
+      "label": "Indian Express",
+      "tag": "English",
+      "rate": 550,
+      "mrp": 605,
+      "baseLines": 5,
+      "extraLineRate": 90,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override",
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+    },
+    {
+      "slugs": [
         "maharashtra-times"
       ],
-      "label": "Pune Mirror (English) + Maharashtra Times (Marathi",
-      "rate": 899,
+      "label": "Maharashtra Times",
+      "tag": "Marathi",
+      "rate": 550,
+      "mrp": 605,
       "baseLines": 5,
-      "extraLineRate": 180,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 326,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 988.9
+      "pricingSource": "manual_override",
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [
@@ -5505,20 +5572,6 @@
       "sourceId": 33,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 539
-    },
-    {
-      "slugs": [
-        "times-of-india"
-      ],
-      "label": "Times of India",
-      "rate": 550,
-      "baseLines": 5,
-      "extraLineRate": 110,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 657,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 605
     },
     {
       "slugs": [
