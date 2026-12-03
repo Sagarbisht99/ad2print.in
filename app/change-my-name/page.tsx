@@ -132,9 +132,10 @@ const FEATURED_CITIES = ["Delhi", "Mumbai", "Bangalore"];
 
 // Row order for the city picker grid (4 columns on large screens).
 const PICKER_CITY_ROWS = [
-  ["Delhi", "Mumbai", "Kolkata", "Chennai"],
-  ["Bangalore", "Hyderabad", "Pune", "Ahmedabad"],
-  ["Chandigarh", "Lucknow", "Jaipur", "Patna"],
+  ["Delhi", "Gurugram", "Mumbai", "Kolkata"],
+  ["Chennai", "Bangalore", "Hyderabad", "Pune"],
+  ["Ahmedabad", "Chandigarh", "Lucknow", "Jaipur"],
+  ["Patna"],
 ];
 
 function orderCitiesForPicker(cities: string[]) {

@@ -2057,46 +2057,36 @@
   "Gurugram": [
     {
       "slugs": [
-        "hindustan-times",
+        "times-of-india",
+        "navbharat-times"
+      ],
+      "label": "Times of India + Navbharat Times",
+      "rate": 599,
+      "baseLines": 5,
+      "extraLineRate": 100,
+      "pricingModel": "per_line_flat"
+    },
+    {
+      "slugs": [
+        "economic-times",
         "hindustan"
       ],
-      "label": "Hindustan Times + Hindustan Hindi",
-      "bestSeller": true,
-      "rate": 799,
-      "mrp": 878.9,
+      "label": "Economic Times + Hindustan Hindi",
+      "rate": 650,
       "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 421,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "extraLineRate": 100,
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
-        "times-of-india",
-        "dainik-jagran"
+        "indian-express",
+        "hindustan"
       ],
-      "label": "Times of India + Dainik Jagran",
-      "bestSeller": true,
-      "rate": 1675,
-      "mrp": 1842.5,
+      "label": "Indian Express + Hindustan Hindi",
+      "rate": 699,
       "baseLines": 5,
-      "extraLineRate": 335,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "dainik-bhaskar"
-      ],
-      "label": "Times of India + Dainik Bhaskar",
-      "rate": 1500,
-      "mrp": 1650,
-      "baseLines": 5,
-      "extraLineRate": 300,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
+      "extraLineRate": 110,
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
@@ -2104,251 +2094,71 @@
         "jansatta"
       ],
       "label": "Indian Express + Jansatta",
-      "rate": 699,
-      "mrp": 768.9,
+      "rate": 550,
       "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 424,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "extraLineRate": 125,
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
         "hindustan-times",
-        "dainik-jagran"
+        "hindustan"
       ],
-      "label": "Hindustan Times + Dainik Jagran",
-      "rate": 1200,
-      "mrp": 1320,
+      "label": "Hindustan Times + Hindustan Hindi",
+      "rate": 770,
       "baseLines": 5,
-      "extraLineRate": 240,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
+      "extraLineRate": 100,
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
-      "tag": "English",
-      "rate": 1099,
-      "mrp": 1208.9,
+      "rate": 450,
       "baseLines": 5,
-      "extraLineRate": 220,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 400,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "dainik-jagran"
-      ],
-      "label": "Dainik Jagran",
-      "tag": "Hindi",
-      "rate": 599,
-      "mrp": 658.9,
-      "baseLines": 5,
-      "extraLineRate": 120,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 427,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "dainik-bhaskar"
-      ],
-      "label": "Dainik Bhaskar",
-      "tag": "Hindi",
-      "rate": 1600,
-      "mrp": 1760,
-      "baseLines": 5,
-      "extraLineRate": 320,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "hindustan",
-        "indian-express"
-      ],
-      "label": "Hindustan (Hindi) + Indian Express (English)",
-      "rate": 699,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 437,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 768.9
-    },
-    {
-      "slugs": [
-        "economic-times",
-        "hindustan"
-      ],
-      "label": "Economic Times + Hindustan (Hindi)",
-      "rate": 650,
-      "baseLines": 5,
-      "extraLineRate": 130,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 440,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 715
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "navbharat-times"
-      ],
-      "label": "Times of India + Navbharat Times",
-      "rate": 1675,
-      "baseLines": 5,
-      "extraLineRate": 335,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 418,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1842.5
-    },
-    {
-      "slugs": [
-        "economic-times",
-        "navbharat-times"
-      ],
-      "label": "Economic Times + Navbharat Times",
-      "rate": 950,
-      "baseLines": 5,
-      "extraLineRate": 190,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 433,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1045,
-      "editions": [
-        {
-          "sourceId": 433,
-          "rate": 950,
-          "mrp": 1045,
-          "unit": "Both Ads",
-          "baseLines": 5,
-          "extraLineRate": 190,
-          "pricingModel": "per_line_flat",
-          "sourceUrl": "https://mynamechangeads.com/newspaper.php?city_id=64"
-        },
-        {
-          "sourceId": 434,
-          "rate": 950,
-          "mrp": 1045,
-          "unit": "Both Ads",
-          "baseLines": 5,
-          "extraLineRate": 190,
-          "pricingModel": "per_line_flat",
-          "sourceUrl": "https://mynamechangeads.com/newspaper.php?city_id=64"
-        }
-      ]
-    },
-    {
-      "slugs": [
-        "economic-times",
-        "dainik-jagran"
-      ],
-      "label": "Economic Times + Dainik Jagaran (Hindi)",
-      "rate": 699,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 443,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 768.9
-    },
-    {
-      "slugs": [
-        "jansatta"
-      ],
-      "label": "Jansatta",
-      "rate": 350,
-      "baseLines": 5,
-      "extraLineRate": 70,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 415,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 385
+      "extraLineRate": 90,
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
         "indian-express"
       ],
       "label": "Indian Express",
-      "rate": 499,
-      "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 412,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 548.9
-    },
-    {
-      "slugs": [
-        "hindustan"
-      ],
-      "label": "Hindustan Hindi",
-      "rate": 399,
+      "rate": 440,
       "baseLines": 5,
       "extraLineRate": 80,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 409,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 438.9
-    },
-    {
-      "slugs": [
-        "hindustan-times"
-      ],
-      "label": "Hindustan Times",
-      "rate": 650,
-      "baseLines": 5,
-      "extraLineRate": 130,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 406,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 715
-    },
-    {
-      "slugs": [
-        "navbharat-times"
-      ],
-      "label": "Navbharat Times",
-      "rate": 700,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 403,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 770
+      "pricingModel": "per_line_flat"
     },
     {
       "slugs": [
         "economic-times"
       ],
       "label": "Economic Times",
+      "rate": 450,
+      "baseLines": 5,
+      "extraLineRate": 90,
+      "pricingModel": "per_line_flat"
+    },
+    {
+      "slugs": [
+        "dainik-jagran"
+      ],
+      "label": "Dainik Jagran",
+      "rate": 599,
+      "baseLines": 5,
+      "extraLineRate": 90,
+      "pricingModel": "per_line_flat"
+    },
+    {
+      "slugs": [
+        "hindustan"
+      ],
+      "label": "Hindustan Hindi",
       "rate": 499,
       "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 430,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 548.9
+      "extraLineRate": 75,
+      "pricingModel": "per_line_flat"
     }
   ],
   "Patna": [
