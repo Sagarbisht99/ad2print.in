@@ -364,11 +364,6 @@ const FEATURES = [
     icon: FaRegNewspaper,
   },
   {
-    title: "We write & translate it",
-    text: "Free drafting and faithful translation in 10+ languages — send even handwritten matter.",
-    icon: FaPenNib,
-  },
-  {
     title: "Proof it ran",
     text: "Approve a proof before printing and get the e-paper PDF of the exact page after publication.",
     icon: FaCheckCircle,
