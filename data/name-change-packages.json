@@ -2061,10 +2061,12 @@
         "navbharat-times"
       ],
       "label": "Times of India + Navbharat Times",
-      "rate": 599,
+      "rate": 899,
       "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat"
+      "extraLineRate": 80,
+      "pricingModel": "per_line_flat",
+      "extraLineRateManual": true,
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
@@ -2094,10 +2096,12 @@
         "jansatta"
       ],
       "label": "Indian Express + Jansatta",
-      "rate": 550,
+      "rate": 699,
       "baseLines": 5,
-      "extraLineRate": 125,
-      "pricingModel": "per_line_flat"
+      "extraLineRate": 100,
+      "pricingModel": "per_line_flat",
+      "extraLineRateManual": true,
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
@@ -2105,30 +2109,36 @@
         "hindustan"
       ],
       "label": "Hindustan Times + Hindustan Hindi",
-      "rate": 770,
+      "rate": 799,
       "baseLines": 5,
       "extraLineRate": 100,
-      "pricingModel": "per_line_flat"
+      "pricingModel": "per_line_flat",
+      "extraLineRateManual": true,
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
-      "rate": 450,
+      "rate": 700,
       "baseLines": 5,
-      "extraLineRate": 90,
-      "pricingModel": "per_line_flat"
+      "extraLineRate": 75,
+      "pricingModel": "per_line_flat",
+      "extraLineRateManual": true,
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
         "indian-express"
       ],
       "label": "Indian Express",
-      "rate": 440,
+      "rate": 500,
       "baseLines": 5,
-      "extraLineRate": 80,
-      "pricingModel": "per_line_flat"
+      "extraLineRate": 75,
+      "pricingModel": "per_line_flat",
+      "extraLineRateManual": true,
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
