@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingToAdmin, sendPaymentConfirmation } from "@/lib/email";
+import { couponPricing, getCoupon } from "@/lib/coupons";
 import { Enquiry } from "@/lib/models/Enquiry";
 import { dbConnect } from "@/lib/mongodb";
 import { calculatePricing } from "@/lib/pricing";
@@ -113,12 +114,16 @@ export async function POST(request: Request) {
     const amountPaise = Number(payment.amount);
 
     const baseRate = Number(notes.base_rate);
+    // Coupon orders are charged the coupon's flat all-inclusive price, so the
+    // receipt shows that price instead of a base + GST breakdown.
+    const coupon = getCoupon(text(notes.coupon));
     // New name-change orders stamp 5% GST on every edition. The order note is
     // honoured so older orders at a different rate still reconcile, and orders
     // without a note keep the 5% default.
     const notedGstRate = Number(notes.gst_rate);
-    const pricing =
-      Number.isFinite(baseRate) && baseRate > 0
+    const pricing = coupon
+      ? couponPricing(coupon)
+      : Number.isFinite(baseRate) && baseRate > 0
         ? calculatePricing(
             baseRate,
             Number.isFinite(notedGstRate) && notedGstRate > 0
@@ -138,6 +143,7 @@ export async function POST(request: Request) {
         city ? `City: ${city}` : "",
         papers ? `Papers: ${papers}` : "",
         packageUnit ? `Package: ${packageUnit}` : "",
+        coupon ? `Coupon: ${coupon.code}` : "",
         `Total paid: ₹${(amountPaise / 100).toLocaleString("en-IN")}`,
         `Order ID: ${razorpay_order_id}`,
         `Payment ID: ${razorpay_payment_id}`,

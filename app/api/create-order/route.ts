@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { resolveBookingForService } from "@/lib/checkout";
+import { couponPricing, getCoupon } from "@/lib/coupons";
 import {
   calculateNameChangeLineQuote,
   NAME_CHANGE_CHARS_PER_LINE,
@@ -29,6 +30,8 @@ const createOrderSchema = z.object({
   purpose: z.string().trim().max(160).optional(),
   /** Name-change ad matter (for the booking record). */
   content: z.string().trim().max(1500).optional(),
+  /** Optional coupon code; the amount is still decided on the server. */
+  coupon: z.string().trim().max(40).optional(),
 });
 
 function note(value: string | undefined, max = 250) {
@@ -59,6 +62,7 @@ export async function POST(request: Request) {
       papers,
       purpose,
       content,
+      coupon: couponCode,
     } = parsed.data;
 
     // Amount is derived from the selected package on the server, never sent by the client.
@@ -97,10 +101,23 @@ export async function POST(request: Request) {
     });
     const adRate = lineQuote.rate;
 
+    // A static coupon replaces the whole payable amount with its flat price
+    // (PRINT100 = ₹1). An unknown code is rejected instead of silently charging
+    // the full amount.
+    const coupon = getCoupon(couponCode);
+    if (couponCode && !coupon) {
+      return NextResponse.json(
+        { error: "This coupon code is not valid." },
+        { status: 400 },
+      );
+    }
+
     // Name-change ads carry 5% GST in every edition.
-    const pricing = calculatePricing(adRate, {
-      gstRate: nameChangeGstRate(booking.city),
-    });
+    const pricing = coupon
+      ? couponPricing(coupon)
+      : calculatePricing(adRate, {
+          gstRate: nameChangeGstRate(booking.city),
+        });
     const { client, keyId } = getRazorpayClient();
     const receipt = `ad2_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -122,6 +139,7 @@ export async function POST(request: Request) {
         extra_line_rate: String(lineQuote.extraLineRate),
         extra_line_amount: String(lineQuote.extraLineAmount),
         gst_rate: String(pricing.gstRate),
+        ...(coupon ? { coupon: coupon.code } : {}),
         ...(purpose ? { purpose: note(purpose, 160) ?? "" } : {}),
       },
     });
@@ -132,6 +150,7 @@ export async function POST(request: Request) {
       currency: order.currency,
       keyId,
       lineQuote,
+      coupon: coupon?.code ?? null,
       pricing: {
         basePaise: pricing.basePaise,
         gstPaise: pricing.gstPaise,

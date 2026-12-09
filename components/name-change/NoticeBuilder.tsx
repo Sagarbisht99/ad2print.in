@@ -20,6 +20,7 @@ import {
   NAME_CHANGE_CHARS_PER_LINE,
 } from "@/lib/name-change-pricing";
 import { calculatePricing, formatInr, nameChangeGstRate } from "@/lib/pricing";
+import { couponPricing, getCoupon, type Coupon } from "@/lib/coupons";
 import { wrapTextLines } from "@/lib/text-lines";
 import {
   openRazorpayCheckout,
@@ -142,6 +143,11 @@ export function NoticeBuilder({
   // When set, the user has hand-edited the ad matter and it no longer follows
   // the generated wording until they reset it.
   const [customNotice, setCustomNotice] = useState<string | null>(null);
+  // Static coupon applied to the payment summary. The server re-validates the
+  // code and decides the final amount, so this is only the live preview.
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [couponError, setCouponError] = useState("");
 
   const rel = relationLabel(gender, guardianKind, lang);
   const edition = booking?.city;
@@ -210,6 +216,8 @@ export function NoticeBuilder({
   const pricing = adRate
     ? calculatePricing(adRate, { gstRate: nameChangeGstRate(booking?.city) })
     : null;
+  // The coupon replaces the whole payable amount with its flat price.
+  const payablePricing = appliedCoupon ? couponPricing(appliedCoupon) : pricing;
 
   function setGenderAndKind(next: Gender) {
     setGender(next);
@@ -224,6 +232,24 @@ export function NoticeBuilder({
     } catch {
       setCopied(false);
     }
+  }
+
+  function applyCoupon() {
+    const coupon = getCoupon(couponInput);
+    if (!coupon) {
+      setAppliedCoupon(null);
+      setCouponError("This coupon code is not valid.");
+      return;
+    }
+    setAppliedCoupon(coupon);
+    setCouponInput(coupon.code);
+    setCouponError("");
+  }
+
+  function removeCoupon() {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    setCouponError("");
   }
 
   async function submit() {
@@ -284,7 +310,10 @@ export function NoticeBuilder({
         : "",
       pricing ? `GST: ${formatInr(pricing.gstPaise)}` : "",
       pricing ? `Convenience charge: ${formatInr(pricing.conveniencePaise)}` : "",
-      pricing ? `Total payable: ${formatInr(pricing.totalPaise)}` : "",
+      appliedCoupon && pricing
+        ? `Coupon: ${appliedCoupon.code} (-${formatInr(pricing.totalPaise - appliedCoupon.totalPaise)})`
+        : "",
+      payablePricing ? `Total payable: ${formatInr(payablePricing.totalPaise)}` : "",
       isMinor ? "Age group: Below 18 years" : "Age group: Above 18 years",
       isMinor ? `Child's old name: ${details.oldName}` : `Old name: ${details.oldName}`,
       isMinor ? `Child's new name: ${details.newName}` : `New name: ${details.newName}`,
@@ -377,6 +406,7 @@ export function NoticeBuilder({
           papers: booking.papers.map((paper) => paper.slug),
           purpose: booking.label,
           content: notice,
+          coupon: appliedCoupon?.code,
         }),
       });
       const order = await orderRes.json().catch(() => ({}));
@@ -386,7 +416,9 @@ export function NoticeBuilder({
 
       // Currency values in the data layer are major units (rupees); Razorpay
       // and the pricing helpers work in paise.
-      const total = Number(((order.pricing?.totalPaise ?? pricing?.totalPaise ?? 0) / 100).toFixed(2));
+      const total = Number(
+        ((order.pricing?.totalPaise ?? payablePricing?.totalPaise ?? 0) / 100).toFixed(2),
+      );
       const items: DataLayerItem[] = [
         {
           item_id: `name-change-${booking.city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
@@ -404,9 +436,9 @@ export function NoticeBuilder({
         order_id: order.orderId,
         city: booking.city,
         package_name: booking.unit,
-        gst_amount: Number(((order.pricing?.gstPaise ?? pricing?.gstPaise ?? 0) / 100).toFixed(2)),
+        gst_amount: Number(((order.pricing?.gstPaise ?? payablePricing?.gstPaise ?? 0) / 100).toFixed(2)),
         convenience_charge: Number(
-          ((order.pricing?.conveniencePaise ?? pricing?.conveniencePaise ?? 0) / 100).toFixed(2),
+          ((order.pricing?.conveniencePaise ?? payablePricing?.conveniencePaise ?? 0) / 100).toFixed(2),
         ),
       };
       placedOrder = checkoutParams;
@@ -805,15 +837,71 @@ export function NoticeBuilder({
                     label="Convenience Charge"
                     value={formatInr(pricing.conveniencePaise)}
                   />
+                  {appliedCoupon ? (
+                    <SummaryRow
+                      label={`Coupon (${appliedCoupon.code})`}
+                      value={`− ${formatInr(pricing.totalPaise - appliedCoupon.totalPaise)}`}
+                    />
+                  ) : null}
                 </>
               ) : null}
             </dl>
 
             {pricing ? (
+              <div className="mt-4 border-t border-line pt-4">
+                {appliedCoupon ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900">
+                    <span>
+                      Coupon <span className="font-semibold">{appliedCoupon.code}</span> applied
+                      {" · "}
+                      {appliedCoupon.label}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={removeCoupon}
+                      className="text-xs font-semibold text-maroon hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      applyCoupon();
+                    }}
+                    className="flex items-stretch gap-2"
+                  >
+                    <input
+                      value={couponInput}
+                      onChange={(event) => {
+                        setCouponInput(event.target.value);
+                        setCouponError("");
+                      }}
+                      placeholder="Coupon code"
+                      maxLength={40}
+                      aria-label="Coupon code"
+                      className={`${inputClass} flex-1`}
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-lg border border-maroon px-4 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white"
+                    >
+                      Apply
+                    </button>
+                  </form>
+                )}
+                {couponError ? (
+                  <p className="mt-2 text-xs font-semibold text-maroon">{couponError}</p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {payablePricing ? (
               <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-3">
                 <span className="font-display text-lg font-semibold text-ink">Total Amount</span>
                 <span className="font-display text-2xl font-semibold text-maroon">
-                  {formatInr(pricing.totalPaise)}
+                  {formatInr(payablePricing.totalPaise)}
                 </span>
               </div>
             ) : null}
@@ -855,7 +943,7 @@ export function NoticeBuilder({
               <div className="mt-5 border border-emerald-200 bg-emerald-50 p-5 text-center">
                 <p className="font-display text-xl text-emerald-800">Payment successful</p>
                 <p className="mt-2 text-sm text-charcoal">
-                  {pricing ? `${formatInr(pricing.totalPaise)} paid` : "Payment received"}. Payment
+                  {payablePricing ? `${formatInr(payablePricing.totalPaise)} paid` : "Payment received"}. Payment
                   ID: <span className="font-semibold text-ink">{status.paymentId}</span>
                 </p>
                 <p className="mt-2 text-sm text-charcoal">
@@ -870,7 +958,7 @@ export function NoticeBuilder({
                     : "Please contact the desk with your payment ID so we can process your booking."}
                 </p>
               </div>
-            ) : pricing ? (
+            ) : payablePricing ? (
               <div className="mt-5">
                 <button
                   type="button"
@@ -887,7 +975,9 @@ export function NoticeBuilder({
                         : "Make Payment"}
                 </button>
                 <p className="mt-2 max-w-md text-xs leading-relaxed text-charcoal">
-                  Your draft is saved before payment. Total includes GST and a convenience charge.
+                  {appliedCoupon
+                    ? `Coupon ${appliedCoupon.code} applied: pay ${formatInr(payablePricing.totalPaise)} only.`
+                    : "Your draft is saved before payment. Total includes GST and a convenience charge."}
                 </p>
               </div>
             ) : (
