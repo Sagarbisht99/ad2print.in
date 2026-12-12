@@ -1772,32 +1772,15 @@
     {
       "slugs": [
         "times-of-india",
-        "andhra-prabha"
+        "sakshi"
       ],
-      "label": "Times of India (English) + Andhra Prabha (Telugu)",
-      "rate": 1599,
-      "mrp": 1758.9,
+      "label": "Times of India (English) + Sakshi (Telugu)",
+      "rate": 1399,
       "baseLines": 5,
-      "extraLineRate": 320,
+      "extraLineRate": 200,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 318,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "namaste-telangana"
-      ],
-      "label": "Times of India (English) + Namaste Telangana (Telugu)",
-      "rate": 1550,
-      "mrp": 1705,
-      "baseLines": 5,
-      "extraLineRate": 310,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 373,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
@@ -1806,43 +1789,50 @@
       ],
       "label": "Telangana Today (English) + Namaste Telangana (Telugu)",
       "rate": 1099,
-      "mrp": 1208.9,
       "baseLines": 5,
-      "extraLineRate": 220,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 381,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
-        "sakshi"
+        "times-of-india",
+        "namaste-telangana"
       ],
-      "label": "Sakshi",
-      "tag": "Telugu",
-      "rate": 550,
-      "mrp": 605,
+      "label": "Times of India (English) + Namaste Telangana (Telugu)",
+      "rate": 1599,
       "baseLines": 5,
-      "extraLineRate": 110,
+      "extraLineRate": 210,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 190,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
-        "deccan-chronicle",
-        "andhra-prabha"
+        "deccan-chronicle"
       ],
-      "label": "Deccan Chronicle (English) + Andhra Prabha (Telugu)",
-      "rate": 1900,
-      "mrp": 2090,
+      "label": "Deccan Chronicle",
+      "tag": "English",
+      "rate": 1200,
       "baseLines": 5,
-      "extraLineRate": 380,
+      "extraLineRate": 100,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 364,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
+    },
+    {
+      "slugs": [
+        "times-of-india"
+      ],
+      "label": "The Times of India",
+      "tag": "English",
+      "rate": 1000,
+      "baseLines": 5,
+      "extraLineRate": 150,
+      "extraLineRateManual": true,
+      "pricingModel": "per_line_flat",
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
@@ -1851,130 +1841,37 @@
       "label": "Namaste Telangana",
       "tag": "Telugu",
       "rate": 650,
-      "mrp": 715,
       "baseLines": 5,
-      "extraLineRate": 130,
+      "extraLineRate": 75,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 378,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
-        "the-siasat-daily"
+        "sakshi"
       ],
-      "label": "The Siasat Daily",
-      "tag": "Urdu",
-      "rate": 1050,
-      "mrp": 1155,
+      "label": "Sakshi",
+      "tag": "Telugu",
+      "rate": 550,
       "baseLines": 5,
-      "extraLineRate": 210,
+      "extraLineRate": 70,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 192,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
+      "pricingSource": "manual_override"
     },
     {
       "slugs": [
-        "hans-india",
-        "namaste-telangana"
+        "telangana-today"
       ],
-      "label": "Hans India (English) + Namaste Telangana (Telugu)",
-      "rate": 1150,
-      "mrp": 1265,
-      "baseLines": 5,
-      "extraLineRate": 230,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 399,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "the-hindu"
-      ],
-      "label": "The Hindu",
+      "label": "Telangana Today",
       "tag": "English",
-      "rate": 1320,
-      "mrp": 1452,
+      "rate": 450,
       "baseLines": 5,
-      "extraLineRate": 264,
+      "extraLineRate": 50,
+      "extraLineRateManual": true,
       "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 193,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "deccan-chronicle"
-      ],
-      "label": "Deccan Chronicle",
-      "tag": "English",
-      "rate": 1100,
-      "mrp": 1210,
-      "baseLines": 5,
-      "extraLineRate": 220,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 317,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "eenadu"
-      ],
-      "label": "Eenadu (Telugu)",
-      "rate": 1499,
-      "baseLines": 5,
-      "extraLineRate": 300,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 377,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1648.9
-    },
-    {
-      "slugs": [
-        "times-of-india"
-      ],
-      "label": "The Times of India",
-      "rate": 1100,
-      "baseLines": 5,
-      "extraLineRate": 220,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 194,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1210
-    },
-    {
-      "slugs": [
-        "business-line"
-      ],
-      "label": "Business Line",
-      "rate": 799,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 189,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 878.9
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "the-siasat-daily"
-      ],
-      "label": "Times of India + The Siasat Daily",
-      "rate": 2199,
-      "baseLines": 5,
-      "extraLineRate": 440,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 336,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 2418.9
+      "pricingSource": "manual_override"
     }
   ],
   "Jaipur": [
