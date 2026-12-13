@@ -30,7 +30,7 @@ const GUIDE = [
   {
     step: 3,
     title: "Write or upload matter",
-    text: "For matrimonial, property, and recruitment we can draft free. Legal notices are published exactly as supplied from your affidavit or counsel.",
+    text: "For property, education, and business ads we can draft free. Legal notices are published exactly as supplied from your affidavit or counsel.",
   },
   {
     step: 4,
@@ -46,7 +46,7 @@ const DEADLINES = [
   },
   {
     title: "Sunday peaks",
-    text: "Matrimonial and recruitment often run best on Sundays — reserve a day earlier for weekend editions.",
+    text: "Sunday editions are usually the thickest of the week — reserve a day earlier for weekend publications.",
   },
   {
     title: "Urgent bookings",
@@ -66,7 +66,7 @@ const SERVICES = [
 const AUDIENCES = [
   {
     title: "Individuals",
-    text: "Name change, matrimonial, obituary, lost documents, and personal announcements — booked without chasing local agents.",
+    text: "Name change, obituary, lost documents, and personal announcements — booked without chasing local agents.",
   },
   {
     title: "Property & vehicles",
@@ -74,7 +74,7 @@ const AUDIENCES = [
   },
   {
     title: "Businesses & HR",
-    text: "Recruitment, retail offers, launches, and display campaigns with a confirmed booking before you commit.",
+    text: "Retail offers, launches, education and display campaigns with a confirmed booking before you commit.",
   },
   {
     title: "Legal & company secretarial",
@@ -101,7 +101,7 @@ const FEATURES = [
   {
     id: "languages",
     title: "Every language that sells",
-    text: "English nationals matter for prestige; regional dailies often convert better for matrimonial, property, and local notices.",
+    text: "English nationals matter for prestige; regional dailies often convert better for property, business, and local notices.",
   },
   {
     id: "support",
@@ -119,7 +119,7 @@ export function WhoBooks() {
           Built for one-time notices and repeat campaigns
         </h2>
         <p className="mt-4 max-w-2xl text-charcoal">
-          Whether you are placing a single legal notice or a multi-city recruitment burst, the
+          Whether you are placing a single legal notice or a multi-city announcement, the
           booking path stays the same: category, paper, matter, proof, print.
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

@@ -78,11 +78,10 @@ export default function AboutPage() {
 
       <h2 className="mt-14 font-display text-3xl text-ink">What we book</h2>
       <p className="mt-4 text-base leading-relaxed text-charcoal">
-        Most bookings fall into four groups: personal notices such as name change, matrimonial,
-        obituary and lost &amp; found; property and vehicle classifieds; recruitment, education and
-        business advertising; and statutory, court, tender and public notices. Each category has its
-        own accepted wording, minimum size and publication rules, and the desk checks those before
-        the ad is released to the newspaper.
+        Most bookings fall into four groups: personal notices such as name change, obituary and
+        lost &amp; found; property and vehicle classifieds; education and business advertising; and
+        statutory and legal notices. Each category has its own accepted wording, minimum size and
+        publication rules, and the desk checks those before the ad is released to the newspaper.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">

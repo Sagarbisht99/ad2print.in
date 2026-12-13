@@ -7,9 +7,6 @@ export type Newspaper = (typeof newspapers)[number];
 
 const PRIORITY_CATEGORY_SLUGS = [
   "change-of-name",
-  "matrimonial",
-  "recruitment",
-  "court-notice",
   "property",
   "obituary",
   "lost-and-found",

@@ -41,7 +41,7 @@ export const metadata: Metadata = pageMeta({
 const NEWSPAPER_FAQS = [
   {
     q: "How do I choose the right newspaper for my ad?",
-    a: "Start with the reader you need to reach. A city edition is usually best for property, local business and public notices. National English papers add prestige and wider reach; regional-language papers often deliver stronger local responses for matrimonial, property and recruitment ads.",
+    a: "Start with the reader you need to reach. A city edition is usually best for property, local business and notices. National English papers add prestige and wider reach; regional-language papers often deliver stronger local responses for property, education and business ads.",
   },
   {
     q: "Can I book more than one newspaper at once?",
@@ -156,7 +156,7 @@ export default async function NewspapersPage({ searchParams }: Props) {
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal">
             Regional and language dailies are where many local ads actually convert. A
             regional-language paper can be more effective than an English-only booking for
-            matrimonial, property, recruitment and public notices.
+            property, business offers and local notices.
           </p>
           <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {languages.map(({ language: item, count }) => (

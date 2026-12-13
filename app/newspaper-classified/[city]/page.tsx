@@ -37,13 +37,12 @@ export const dynamicParams = false;
 
 const POPULAR_CLASSIFIED_CATEGORIES = [
   { name: "Name change notice", path: "/change-my-name" },
-  { name: "Matrimonial ads", path: "/matrimonial" },
   { name: "Property sale / rent", path: "/categories/property" },
-  { name: "Recruitment / jobs", path: "/categories/recruitment" },
   { name: "Lost & found / documents", path: "/categories/lost-and-found" },
-  { name: "Court & tender notices", path: "/tender-notice" },
+  { name: "Obituary & remembrance", path: "/categories/obituary" },
   { name: "Announcements", path: "/categories/announcement" },
   { name: "Vehicles classified", path: "/categories/vehicles" },
+  { name: "Statutory notices", path: "/categories/statutory" },
 ];
 
 function cityFaqs(city: string, paperCount: number, sample: string[]) {
@@ -83,21 +82,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const papers = getNewspapersByCity(city);
   const examples = papers.slice(0, 2).map((paper) => paper.name).join(", ");
-  const description = `Book newspaper classified ads online in ${city}. ${papers.length} papers incl. ${examples}. Name change, matrimonial, property & recruitment ads. Free drafting & e-paper proof.`;
+  const description = `Book newspaper classified ads online in ${city}. ${papers.length} papers incl. ${examples}. Name change, property, obituary & lost & found ads. Free drafting & e-paper proof.`;
 
   return pageMeta({
     title: `Classified Ads in ${city} — Book Online`,
-    description: description.length > 160 ? `Book newspaper classified ads online in ${city}. ${papers.length} papers incl. ${examples}. Matrimonial, property & public notices. Free drafting.` : description,
+    description: description.length > 160 ? `Book newspaper classified ads online in ${city}. ${papers.length} papers incl. ${examples}. Name change, property & lost & found ads. Free drafting.` : description,
     path: `/newspaper-classified/${slug}`,
     keywords: [
       `classified ads in ${city}`,
       `newspaper ad in ${city}`,
       `classified advertisement ${city}`,
       `book newspaper ad online ${city}`,
-      `matrimonial ad ${city}`,
       `name change ad ${city}`,
       `property classified ${city}`,
-      `public notice ${city}`,
+      `obituary ad ${city}`,
+      `lost and found notice ${city}`,
     ],
   });
 }
@@ -181,9 +180,9 @@ export default async function ClassifiedCityPage({ params }: Props) {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal sm:text-lg">
             Book a classified advertisement in {displayCity}&apos;s English and regional newspapers —
-            name change, matrimonial, property, recruitment, obituary, lost &amp; found, court and
-            public notices. {papers.length} papers publish {displayCity} editions; the desk confirms
-            the per-line or per-square-centimetre rate, GST and publication date before you pay.
+            name change, property, obituary, lost &amp; found and statutory notices. {papers.length}{" "}
+            papers publish {displayCity} editions; the desk confirms the per-line or
+            per-square-centimetre rate, GST and publication date before you pay.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal">

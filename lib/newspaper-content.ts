@@ -22,33 +22,33 @@ export const LANGUAGE_NOTES: Record<string, string> = {
   English:
     "English dailies carry national reach and are widely accepted for passport, bank, company and legal notices. They are also the usual choice when an authority asks for an English-language publication.",
   Hindi:
-    "Hindi newspapers reach the widest reader base across North and Central India. They are often the better choice for matrimonial, property, recruitment and local public notices.",
+    "Hindi newspapers reach the widest reader base across North and Central India. They are often the better choice for property, education and local public notices.",
   Marathi:
     "Marathi dailies are strong in Mumbai, Pune and the rest of Maharashtra. A regional-language notice here often reaches local families, buyers and readers more directly than an English-only run.",
   Bengali:
-    "Bengali dailies dominate Kolkata and much of West Bengal. They work well for matrimonial, property, education and statutory notices where the audience reads in Bengali.",
+    "Bengali dailies dominate Kolkata and much of West Bengal. They work well for property, education and statutory notices where the audience reads in Bengali.",
   Gujarati:
-    "Gujarati newspapers connect with readers across Gujarat and Gujarati-speaking business communities. They are commonly used for property, share, auction and matrimonial notices.",
+    "Gujarati newspapers connect with readers across Gujarat and Gujarati-speaking business communities. They are commonly used for property, share, auction and statutory notices.",
   Assamese:
     "Assamese dailies serve readers across Assam and the North-East. A regional-language notice is often required when the matter relates to a local court, registrar or municipal authority.",
   Telugu:
-    "Telugu newspapers reach readers across Telangana and Andhra Pradesh. They are effective for property, matrimonial, recruitment and public notices in Hyderabad, Vijayawada and smaller cities.",
+    "Telugu newspapers reach readers across Telangana and Andhra Pradesh. They are effective for property, education and public notices in Hyderabad, Vijayawada and smaller cities.",
   Urdu:
-    "Urdu dailies reach a dedicated readership in several states. They are often used for personal, matrimonial and legal notices where the family or authority prefers Urdu.",
+    "Urdu dailies reach a dedicated readership in several states. They are often used for personal and legal notices where the family or authority prefers Urdu.",
   Odia:
-    "Odia newspapers serve readers across Odisha. They are a practical choice for local property, education and public notices in Bhubaneswar, Cuttack and district towns.",
+    "Odia newspapers serve readers across Odisha. They are a practical choice for local property, education and statutory notices in Bhubaneswar, Cuttack and district towns.",
   Malayalam:
-    "Malayalam dailies cover Kerala and Malayalam-speaking readers elsewhere. They suit matrimonial, property, education and statutory notices with a strong local audience.",
+    "Malayalam dailies cover Kerala and Malayalam-speaking readers elsewhere. They suit property, education and statutory notices with a strong local audience.",
   Tamil:
-    "Tamil newspapers reach readers across Tamil Nadu and beyond. They are widely used for matrimonial, property, recruitment and court notices in Chennai, Coimbatore and other cities.",
+    "Tamil newspapers reach readers across Tamil Nadu and beyond. They are widely used for property, education and statutory notices in Chennai, Coimbatore and other cities.",
   Punjabi:
-    "Punjabi dailies serve Punjab and Punjabi-speaking readers. They work well for matrimonial, property, education and local announcements.",
+    "Punjabi dailies serve Punjab and Punjabi-speaking readers. They work well for property, education and local announcements.",
   Kannada:
-    "Kannada newspapers cover Karnataka and are a strong choice for Bengaluru, Mysore and district-level property, matrimonial and public notices.",
+    "Kannada newspapers cover Karnataka and are a strong choice for Bengaluru, Mysore and district-level property and statutory notices.",
   Khasi:
     "Khasi publications serve readers in Meghalaya. They are useful when a notice needs local circulation in Shillong or nearby districts.",
   Mizo:
-    "Mizo publications serve readers in Mizoram. They are appropriate for local public notices and announcements where Mizo is the preferred language.",
+    "Mizo publications serve readers in Mizoram. They are appropriate for local announcements where Mizo is the preferred language.",
 };
 
 const AD_TYPE_LABELS: Record<string, string> = {

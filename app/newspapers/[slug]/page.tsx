@@ -228,7 +228,7 @@ export default async function NewspaperDetailPage({ params }: Props) {
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal">
             Choose the city edition that covers the readers you need. A local edition is usually
-            cheaper than a national run and can respond faster for property, recruitment and public
+            cheaper than a national run and can respond faster for property, education and statutory
             notices.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -255,9 +255,9 @@ export default async function NewspaperDetailPage({ params }: Props) {
                 <h3 className="font-display text-lg text-ink">{format.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal">
                   {format.slug === "text-classified"
-                    ? "A few lines of plain text in the classified columns. The most economical option for notices, matrimonial and property ads."
+                    ? "A few lines of plain text in the classified columns. The most economical option for notices, name changes and property ads."
                     : format.slug === "classified-display"
-                      ? "A boxed ad with a logo, photo or larger type inside the classified pages. Good for offers, property and recruitment."
+                      ? "A boxed ad with a logo, photo or larger type inside the classified pages. Good for offers, property and business."
                       : "A larger display ad alongside news, priced by page, position, size and colour. Best for launches and brand campaigns."}
                 </p>
                 <Link

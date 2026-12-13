@@ -10,21 +10,9 @@ export type CategoryRoute = {
 };
 
 const CATEGORY_ROUTE_OVERRIDES: Record<string, CategoryRoute> = {
-  matrimonial: {
-    href: "/matrimonial",
-    label: "Compare matrimonial packages",
-  },
   "change-of-name": {
     href: "/change-my-name",
     label: "Start a name-change notice",
-  },
-  "court-notice": {
-    href: "/tender-notice",
-    label: "Compare tender & court notice rates",
-  },
-  recruitment: {
-    href: "/recruitment",
-    label: "Compare recruitment packages",
   },
   obituary: {
     href: "/obituary",

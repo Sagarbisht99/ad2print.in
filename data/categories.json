@@ -15,21 +15,6 @@
     ]
   },
   {
-    "slug": "matrimonial",
-    "name": "Matrimonial",
-    "icon": "heart",
-    "tint": "#C45A6A",
-    "short": "Bride / groom classifieds that get responses",
-    "description": "Book matrimonial ads in leading English and regional dailies. We help you write a clear, respectful profile and place it in the editions that get the most replies.",
-    "popular": true,
-    "group": "personal",
-    "highlights": [
-      "Sunday and weekday editions",
-      "English + regional language drafts",
-      "Photo boxed ads available"
-    ]
-  },
-  {
     "slug": "property",
     "name": "Property",
     "icon": "home",
@@ -57,21 +42,6 @@
       "Cars, two-wheelers, commercial vehicles",
       "Photo classified display option",
       "Same-week publication in most cities"
-    ]
-  },
-  {
-    "slug": "recruitment",
-    "name": "Recruitment",
-    "icon": "briefcase",
-    "tint": "#4A4B4E",
-    "short": "Jobs across city and national papers",
-    "description": "Hire faster with recruitment ads in Sunday and weekday editions. Ideal for openings that need wide, trusted print reach — from walk-ins to senior roles.",
-    "popular": true,
-    "group": "business",
-    "highlights": [
-      "Sunday pull-out and main pages",
-      "Walk-in, campus, and senior hiring",
-      "Logo boxed ads for brand roles"
     ]
   },
   {
@@ -117,21 +87,6 @@
       "Certificates, deeds, and IDs",
       "Standard legal notice wording",
       "Lowest-cost text classified option"
-    ]
-  },
-  {
-    "slug": "court-notice",
-    "name": "Public / Court Notice",
-    "icon": "scale",
-    "tint": "#1F4E79",
-    "short": "Public, court and tender notices",
-    "description": "Publish public notices, court notices, tender and e-tender invitations and auction notices in leading newspapers. Fixed minimum-size rates with online booking and publication proof.",
-    "popular": false,
-    "group": "notices",
-    "highlights": [
-      "Public, court and legal notices",
-      "Tender, e-tender and auction formats",
-      "Online payment and publication proof"
     ]
   },
   {

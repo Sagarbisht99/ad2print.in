@@ -11,7 +11,7 @@ function inr(value: number) {
 }
 
 export function PaperRanking({ catalog }: { catalog: RankingCatalog }) {
-  const [categoryId, setCategoryId] = useState(catalog[0]?.id ?? "matrimonial");
+  const [categoryId, setCategoryId] = useState(catalog[0]?.id ?? "change-of-name");
   const [citySlug, setCitySlug] = useState(catalog[0]?.cities[0]?.slug ?? "");
   const { openEnquiryWith } = useCategoryEnquiry();
 

@@ -1,14 +1,5 @@
 export const TESTIMONIALS = [
   {
-    name: "Manish Koul",
-    city: "Delhi",
-    category: "Matrimonial",
-    highlight: "Lovely customer service",
-    text: "Smooth booking experience and clear status updates. The matrimonial ad brought solid responses within a week, and the Hindi wording help was useful.",
-    rating: 5,
-    image: "https://i.pinimg.com/736x/46/88/12/468812df30ab33d9c66397e40be563af.jpg",
-  },
-  {
     name: "Prashant Gupta",
     city: "Lucknow",
     category: "Property",
@@ -18,15 +9,6 @@ export const TESTIMONIALS = [
     image: "https://i.pinimg.com/736x/89/4b/ff/894bff75c0b4ef5f34c9914377d13185.jpg",
   },
   {
-    name: "Ashok Bansal",
-    city: "Jaipur",
-    category: "Matrimonial",
-    highlight: "Hassle-free booking",
-    text: "Hassle-free matrimonial booking. They helped with Hindi wording and the proof looked right before print. Would use again for family notices.",
-    rating: 5,
-    image: "https://i.pinimg.com/1200x/f3/5d/73/f35d735fd020ce6cdaf628b90bb59694.jpg",
-  },
-  {
     name: "Devendra Pratap Singh",
     city: "Kanpur",
     category: "Property",
@@ -34,15 +16,6 @@ export const TESTIMONIALS = [
     text: "Booked a house-for-sale ad across two papers in one order. The page proof arrived on time for my records.",
     rating: 4,
     image: "https://i.pinimg.com/736x/a5/b1/59/a5b15945e509dbb0dd0504af45d2f94e.jpg",
-  },
-  {
-    name: "Sneha Rao",
-    city: "Bangalore",
-    category: "Recruitment",
-    highlight: "Fast hiring responses",
-    text: "We ran a recruitment display for our warehouse hiring drive. The estimate matched the final invoice and candidates started calling the next day.",
-    rating: 5,
-    image: "https://i.pinimg.com/736x/8c/22/6d/8c226d3bb577ee4941af6d9b4c5eaf90.jpg",
   },
   {
     name: "Imran Sheikh",
@@ -70,7 +43,7 @@ export const FAQS = [
   },
   {
     q: "Can it run in tomorrow’s paper?",
-    a: "For most editions, an ad booked and approved by about 5 PM can appear the next morning. Matrimonial and recruitment often peak on Sundays — book a day ahead for weekend editions. If it is urgent, call the desk.",
+    a: "For most editions, an ad booked and approved by about 5 PM can appear the next morning. Weekend editions often fill up early — book a day ahead for the Sunday paper. If it is urgent, call the desk.",
   },
   {
     q: "Will you help write and translate the ad?",
@@ -78,7 +51,7 @@ export const FAQS = [
   },
   {
     q: "Which newspaper should I choose?",
-    a: "Match the paper to your reader. National English titles give prestige and metro reach; regional language dailies often deliver better response for matrimonial, property, local business, and notices.",
+    a: "Match the paper to your reader. National English titles give prestige and metro reach; regional language dailies often deliver better response for property, local business, and notices.",
   },
   {
     q: "Can I book more than one paper together?",

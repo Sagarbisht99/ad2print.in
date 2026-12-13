@@ -18,7 +18,7 @@ const QUICK_LINKS = [
   {
     href: "/categories",
     title: "All categories",
-    text: "Matrimonial, property, recruitment, lost & found, and more.",
+    text: "Property, obituary, lost & found, and more.",
   },
   {
     href: "/sitemap",

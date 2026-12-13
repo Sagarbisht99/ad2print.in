@@ -41,7 +41,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Newspaper Classified Ads — Book Online",
   description:
-    "Book newspaper classified ads online in 280+ Indian papers — matrimonial, property, recruitment, lost & found, public notices. Free drafting & proof.",
+    "Book newspaper classified ads online in 280+ Indian papers — name change, property, obituary, lost & found, statutory notices. Free drafting & proof.",
   path: "/newspaper-classified",
   keywords: [
     "newspaper classified ads",
@@ -52,17 +52,17 @@ export const metadata: Metadata = pageMeta({
     "classified display ad",
     "newspaper classified rates",
     "book newspaper ad India",
-    "matrimonial classified ad",
     "name change classified ad",
     "property classified ad newspaper",
-    "public notice classified",
+    "obituary classified ad",
+    "lost and found classified ad",
   ],
 });
 
 const CLASSIFIED_FAQS = [
   {
     q: "What is a newspaper classified ad?",
-    a: "A classified ad is a short advertisement printed in the classified section of a newspaper under a category heading such as matrimonial, property, recruitment, name change or public notice. Text classifieds are priced by line, word or character, while classified display ads are priced by size.",
+    a: "A classified ad is a short advertisement printed in the classified section of a newspaper under a category heading such as name change, property, obituary, lost & found or statutory notice. Text classifieds are priced by line, word or character, while classified display ads are priced by size.",
   },
   {
     q: "How much does a newspaper classified ad cost?",
@@ -70,7 +70,7 @@ const CLASSIFIED_FAQS = [
   },
   {
     q: "Can I book a classified ad in more than one newspaper?",
-    a: "Yes. You can add a national daily and a regional-language paper to one order, pay once and track the bookings together. This is common for passport name-change combinations, matrimonial ads and multi-city public notices.",
+    a: "Yes. You can add a national daily and a regional-language paper to one order, pay once and track the bookings together. This is common for passport name-change combinations, property ads and multi-city notices.",
   },
   {
     q: "What is the difference between text classified and classified display?",
@@ -93,7 +93,7 @@ const CLASSIFIED_FAQS = [
 const CLASSIFIED_STEPS = [
   {
     name: "Choose the category and city",
-    text: "Pick from name change, matrimonial, property, recruitment, lost & found, public notice or another classified category, then choose the city edition.",
+    text: "Pick from name change, property, obituary, lost & found, statutory notice or another classified category, then choose the city edition.",
   },
   {
     name: "Select the newspaper",
@@ -113,30 +113,27 @@ const FORMAT_ROWS = [
   {
     format: "Text classified",
     charged: "Per line, word or character",
-    bestFor: "Name change, matrimonial, lost & found, public notices",
+    bestFor: "Name change, obituary, lost & found, statutory notices",
     note: "Plain text in the classified columns — the most economical option.",
   },
   {
     format: "Classified display",
     charged: "Per square centimetre",
-    bestFor: "Property, recruitment, business offers, education",
+    bestFor: "Property, business offers, education, vehicles",
     note: "A boxed ad with a logo, photo, border or larger type inside the classified pages.",
   },
   {
     format: "Main-page display",
     charged: "Per square centimetre, page and position",
-    bestFor: "Launches, festivals, brand campaigns, large public notices",
+    bestFor: "Launches, festivals, brand campaigns, large announcements",
     note: "A larger ad alongside news, priced by page, position, size and colour.",
   },
 ];
 
 const SEARCH_LINKS = [
   { href: "/change-my-name", label: "Name change ad" },
-  { href: "/matrimonial", label: "Matrimonial ad" },
-  { href: "/tender-notice", label: "Public / court notice" },
+  { href: "/property", label: "Property for sale / rent" },
   { href: "/categories/statutory#lost-share-certificate", label: "Lost share certificate" },
-  { href: "/categories/property", label: "Property for sale / rent" },
-  { href: "/categories/recruitment", label: "Recruitment ad" },
   { href: "/categories/lost-and-found", label: "Lost document notice" },
   { href: "/categories/obituary", label: "Obituary & remembrance" },
   { href: "/categories/announcement", label: "Announcement ad" },
@@ -441,10 +438,10 @@ export default function NewspaperClassifiedPage() {
                 office.
               </p>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-                Matrimonial, property and recruitment matter can be drafted and translated free.
-                Name-change and public-notice ads are published exactly as you compose them, because
-                their wording and spelling are what the receiving office checks. Every booking
-                includes a proof before print and the e-paper page after publication.
+                Property, education and business matter can be drafted and translated free.
+                Name-change and statutory-notice ads are published exactly as you compose them,
+                because their wording and spelling are what the receiving office checks. Every
+                booking includes a proof before print and the e-paper page after publication.
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -624,16 +621,16 @@ export default function NewspaperClassifiedPage() {
               Name change newspaper ad
             </Link>
             <Link
-              href="/matrimonial"
+              href="/property"
               className="rounded-full border border-line bg-paper px-3.5 py-2 text-xs font-medium text-charcoal transition hover:border-maroon/40 hover:text-maroon"
             >
-              Matrimonial packages
+              Property ads
             </Link>
             <Link
-              href="/tender-notice"
+              href="/obituary"
               className="rounded-full border border-line bg-paper px-3.5 py-2 text-xs font-medium text-charcoal transition hover:border-maroon/40 hover:text-maroon"
             >
-              Tender &amp; court notices
+              Obituary ads
             </Link>
             <Link
               href="/categories"

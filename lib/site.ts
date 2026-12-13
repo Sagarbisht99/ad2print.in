@@ -18,9 +18,9 @@ export const AD_TYPES = [
     badge: "Most economical",
     short: "Plain text in the classified columns",
     description:
-      "A few lines of plain text. What most name-change, matrimonial, and notice ads use.",
+      "A few lines of plain text. What most name-change, property, and notice ads use.",
     image: "/ads/text-classified.gif",
-    bestFor: ["Change of Name", "Matrimonial", "Lost & Found", "Court notices"],
+    bestFor: ["Change of Name", "Lost & Found", "Property notices"],
   },
   {
     slug: "classified-display",
@@ -30,7 +30,7 @@ export const AD_TYPES = [
     description:
       "A boxed ad with your logo, photograph, or custom font — stands out in the classified columns.",
     image: "/ads/classified-display.gif",
-    bestFor: ["Property", "Vehicles", "Business", "Recruitment"],
+    bestFor: ["Property", "Vehicles", "Business", "Education"],
   }
 ] as const;
 

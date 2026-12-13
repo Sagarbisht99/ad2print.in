@@ -80,58 +80,6 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     related: ["statutory", "lost-and-found", "announcement"],
   },
 
-  matrimonial: {
-    metaTitle: "Matrimonial Newspaper Ads Online",
-    metaDescription:
-      "Book matrimonial ads in English and regional Indian newspapers. Free profile drafting, photo boxed options, Sunday editions and proof after publication.",
-    h1: "Matrimonial Newspaper Ads",
-    eyebrow: "Personal classifieds",
-    intro: [
-      "Matrimonial classifieds remain one of the most trusted ways to reach families who still read the newspaper cover to cover. A clear, respectful profile in the right Sunday edition can bring more serious responses than a scattered online listing.",
-      "We help you write the profile, choose between English and regional-language papers, and decide whether a plain text line or a photo boxed ad suits your budget.",
-    ],
-    priceNote:
-      "Matrimonial ads are priced per line, per word or per box depending on the paper. Sunday and premium editions cost more than weekday runs, and a photo box adds to the base rate.",
-    highlights: [
-      "Bride and groom profiles drafted with you",
-      "English, Hindi and regional language publication",
-      "Sunday and weekday edition options",
-      "Photo boxed ads for more visibility",
-    ],
-    formats: [
-      { name: "Text classified", text: "A concise profile in the matrimonial columns — the most economical option." },
-      { name: "Classified display", text: "A bordered box with larger type, ideal for families who want more detail." },
-      { name: "Photo boxed ad", text: "Adds a photograph and a short profile, usually booked in Sunday editions." },
-    ],
-    faqs: [
-      {
-        q: "Which day is best for a matrimonial ad?",
-        a: "Sunday editions get the most readers for matrimonial classifieds in most papers. If your deadline is tight, a weekday edition can still work, but book a day earlier for the weekend.",
-      },
-      {
-        q: "Should I choose English or a regional paper?",
-        a: "It depends on the family you want to reach. English nationals carry prestige and metro reach; regional-language dailies often deliver a stronger local response. Many families book one of each.",
-      },
-      {
-        q: "Can you write the profile for me?",
-        a: "Yes. Send the basic details — age, education, profession, family background and preferences — and we will draft a clear, respectful profile for your approval.",
-      },
-      {
-        q: "Can I include a photograph?",
-        a: "Photo boxed matrimonial ads are available in many papers. Ask the desk for the sizes offered in your chosen edition and we will confirm the rate before booking.",
-      },
-    ],
-    keywords: [
-      "matrimonial newspaper ad",
-      "matrimonial classifieds online",
-      "bride groom newspaper ad",
-      "matrimonial ad in Times of India",
-      "Hindi matrimonial ad",
-      "Sunday matrimonial classified",
-    ],
-    related: ["announcement", "change-of-name", "education"],
-  },
-
   property: {
     metaTitle: "Property Newspaper Ads — Sale & Rent",
     metaDescription:
@@ -235,57 +183,6 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     related: ["property", "business", "lost-and-found"],
   },
 
-  recruitment: {
-    metaTitle: "Recruitment Newspaper Ads — Hiring",
-    metaDescription:
-      "Book recruitment ads in national and regional newspapers. Hire for walk-ins, campus drives and senior roles with logo display options and proof after print.",
-    h1: "Recruitment Newspaper Ads",
-    eyebrow: "Jobs & hiring",
-    intro: [
-      "Recruitment advertising still works best when you need a wide, trusted reach in one day. A Sunday appointment section or a city edition can fill walk-in slots faster than a job board that gets lost in search results.",
-      "We help HR teams write the ad, choose the right edition, and book a text classified or a logo display within budget.",
-    ],
-    priceNote:
-      "Recruitment ads are priced by line for text classifieds and by size for display. Sunday appointments and premium pages cost more; multi-city orders are quoted together.",
-    highlights: [
-      "Walk-in, campus and senior hiring formats",
-      "Sunday and weekday edition options",
-      "Logo, QR code and display creative support",
-      "One order across multiple cities",
-    ],
-    formats: [
-      { name: "Text classified", text: "Role, qualification, experience, location and contact details in the appointments column." },
-      { name: "Classified display", text: "A boxed ad with a logo, job summary and application instructions." },
-      { name: "Main-page display", text: "A larger brand-led hiring ad for mass recruitment and campus drives." },
-    ],
-    faqs: [
-      {
-        q: "Which edition gets the best job responses?",
-        a: "Sunday appointment sections have the largest readership in most papers. For urgent walk-ins, a weekday city edition can still deliver candidates for the next day.",
-      },
-      {
-        q: "Can you design the recruitment ad?",
-        a: "We can set clean text and logo-led classified display ads. For a full display creative, share your brand assets and we will confirm what the paper accepts.",
-      },
-      {
-        q: "How do I handle applications?",
-        a: "Include a phone number, email, WhatsApp link or walk-in address. QR codes can be added to display ads where the paper's production team supports them.",
-      },
-      {
-        q: "Can I book the same ad in several cities?",
-        a: "Yes. Send the list of cities and we will confirm the editions, sizes and combined rate before booking.",
-      },
-    ],
-    keywords: [
-      "recruitment newspaper ad",
-      "job advertisement in newspaper",
-      "walk-in interview ad",
-      "hiring display ad",
-      "Sunday appointment ads",
-    ],
-    related: ["education", "business", "announcement"],
-  },
-
   business: {
     metaTitle: "Business Newspaper Ads — Offers & Launches",
     metaDescription:
@@ -334,7 +231,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "classified display ad",
       "main page display ad",
     ],
-    related: ["recruitment", "education", "announcement"],
+    related: ["education", "announcement", "property"],
   },
 
   obituary: {
@@ -385,7 +282,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "shraddhanjali newspaper ad",
       "obituary ad online",
     ],
-    related: ["announcement", "change-of-name", "matrimonial"],
+    related: ["announcement", "change-of-name", "lost-and-found"],
   },
 
   "lost-and-found": {
@@ -439,57 +336,6 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     related: ["statutory", "change-of-name", "property"],
   },
 
-  "court-notice": {
-    metaTitle: "Court & Public Notice Newspaper Ads",
-    metaDescription:
-      "Publish court notices, public notices, tender and auction notices in leading newspapers. Fixed-format booking, online payment and publication proof.",
-    h1: "Court & Public Notice Newspaper Ads",
-    eyebrow: "Legal & public notices",
-    intro: [
-      "Court notices, public notices and tender invitations must appear in an approved newspaper in the format the authority specifies. A missing line or the wrong edition can send the process back.",
-      "We work from the exact draft supplied by your advocate or organisation, confirm the publication details, and send the printed proof once it runs.",
-    ],
-    priceNote:
-      "Public and court notices are usually charged by size or by a fixed minimum box. Rates depend on the newspaper, edition and the number of insertions ordered.",
-    highlights: [
-      "Court, public and legal notices",
-      "Tender, e-tender and auction formats",
-      "Publication in the edition specified by the authority",
-      "Proof and invoice for your records",
-    ],
-    formats: [
-      { name: "Court notice", text: "Published exactly as directed by the court or your advocate." },
-      { name: "Public notice", text: "General notices for statutory, property and administrative requirements." },
-      { name: "Tender / auction notice", text: "Invitations for tenders, e-tenders, auctions and expressions of interest." },
-    ],
-    faqs: [
-      {
-        q: "Can I supply my own notice wording?",
-        a: "Yes. Court and legal notices should be published exactly as supplied. Send the final draft and we will confirm the size and edition before booking.",
-      },
-      {
-        q: "Which newspaper should a court notice go in?",
-        a: "The court order usually specifies the newspaper or the area of circulation. Follow that direction; if it is unclear, ask your advocate before booking.",
-      },
-      {
-        q: "How is a public notice priced?",
-        a: "Most papers charge by the column centimetre or a fixed minimum size. We confirm the size, rate and GST before you pay.",
-      },
-      {
-        q: "Do you provide a publication affidavit?",
-        a: "We provide the published page and invoice. If a specific affidavit or certificate is needed, tell us before booking and we will confirm what the publication can issue.",
-      },
-    ],
-    keywords: [
-      "court notice newspaper ad",
-      "public notice publication",
-      "tender notice newspaper",
-      "auction notice ad",
-      "legal notice in newspaper",
-    ],
-    related: ["statutory", "property", "lost-and-found"],
-  },
-
   education: {
     metaTitle: "Education Newspaper Ads — Admissions",
     metaDescription:
@@ -538,7 +384,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "school admission newspaper ad",
       "result notice publication",
     ],
-    related: ["recruitment", "business", "announcement"],
+    related: ["business", "announcement", "obituary"],
   },
 
   announcement: {
@@ -642,7 +488,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "possession notice newspaper",
       "tender notice publication",
     ],
-    related: ["court-notice", "property", "lost-and-found"],
+    related: ["property", "lost-and-found", "change-of-name"],
   },
 };
 

@@ -66,7 +66,7 @@ const COST_UNITS = [
   {
     title: "Per line, word or character",
     text: "Classified text ads",
-    note: "Most notices, name changes and matrimonial ads use this unit.",
+    note: "Most notices, name changes and property ads use this unit.",
   },
   {
     title: "Per sq. cm",
@@ -106,7 +106,7 @@ const TIMING_CARDS = [
   },
   {
     title: "Sunday editions",
-    text: "Matrimonial and recruitment peak on Sunday. Book a day earlier for the weekend edition.",
+    text: "Sunday editions fill up early. Book a day earlier for the weekend edition.",
     icon: FaRegNewspaper,
   },
   {
@@ -419,10 +419,10 @@ export function WhyChoose() {
               M
             </span>
             ost people place a newspaper ad once or twice in a lifetime — for a name change, a
-            public notice, a matrimonial match, a property sale. That single booking has always
-            been the awkward part: which paper to use, which edition actually covers the town, what
-            a few lines really cost, and who to trust with the wording. AD2PRINT exists to make
-            that one booking simple.
+            property sale, an obituary, a lost document. That single booking has always been the
+            awkward part: which paper to use, which edition actually covers the town, what a few
+            lines really cost, and who to trust with the wording. AD2PRINT exists to make that one
+            booking simple.
           </p>
 
           <div className="mt-8 divide-y divide-line border-y border-line">
@@ -437,7 +437,7 @@ export function WhyChoose() {
               },
               {
                 title: "Free drafting for response ads",
-                text: "We draft and translate matrimonial, property, recruitment and announcement ads for you, free of charge.",
+                text: "We draft and translate property, education, business and announcement ads for you, free of charge.",
               },
             ].map((item) => (
               <div key={item.title} className="py-4">

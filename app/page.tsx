@@ -33,9 +33,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Book Newspaper Ads Online — 280+ Indian Newspapers",
+  title: "Book Newspaper Ads Online — National & Regional Papers",
   description:
-    "Book classified and display ads in 280+ Indian newspapers online — matrimonial, name change, property, recruitment and public notices.",
+    "Book classified and display ads in Indian newspapers online — name change, property, obituary, lost & found and statutory notices, in any city and any language.",
   path: "/",
   image: "/og/ad2print-1200x630.png",
   imageAlt:
@@ -46,11 +46,10 @@ export const metadata: Metadata = pageMeta({
     "classified ads online",
     "newspaper ad rates",
     "name change newspaper ad",
-    "matrimonial newspaper ad",
     "property classified ad",
-    "recruitment newspaper ad",
+    "obituary newspaper ad",
+    "lost and found newspaper ad",
     "statutory notice newspaper",
-    "public notice newspaper",
     "regional language newspaper ads",
     "AD2PRINT",
   ],
@@ -59,7 +58,7 @@ export const metadata: Metadata = pageMeta({
 const HOME_HOW_TO_STEPS = [
   {
     name: "Choose a category",
-    text: "Pick name change, matrimonial, property, recruitment, a statutory notice or another newspaper ad category.",
+    text: "Pick name change, property, obituary, lost & found, a statutory notice or another newspaper ad category.",
   },
   {
     name: "Pick the newspaper and city",
@@ -89,7 +88,7 @@ export default function HomePage() {
             path: "/",
             name: "Book Newspaper Ads Online in India",
             description:
-              "Book classified and display ads in 280+ Indian newspapers with free drafting, live rates and publication proof.",
+              "Book classified and display ads in Indian newspapers with free drafting, live rates and publication proof.",
           }),
           faqJsonLd(FAQS),
           serviceJsonLd({

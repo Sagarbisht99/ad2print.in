@@ -13,11 +13,9 @@ export const DEFAULT_KEYWORDS = [
   "newspaper ads",
   "book classified ads online",
   "newspaper classified ads",
-  "matrimonial newspaper ad",
   "name change newspaper notice",
   "property classified ads India",
   "display ads newspapers",
-  "public notice newspaper",
   "AD2PRINT",
   "newspaper advertising Ghaziabad",
 ];
@@ -193,11 +191,7 @@ export function organizationJsonLd() {
       "Newspaper classified advertising",
       "Newspaper display advertising",
       "Name change newspaper notices",
-      "Matrimonial newspaper ads",
       "Property classified ads",
-      "Recruitment newspaper ads",
-      "Public and court notices",
-      "Tender and auction notices",
       "Statutory notices",
     ],
     hasOfferCatalog: {
@@ -224,16 +218,8 @@ export function organizationJsonLd() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Matrimonial newspaper ad",
-            url: serviceUrl("/matrimonial"),
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Tender, court and public notice ads",
-            url: serviceUrl("/tender-notice"),
+            name: "Property newspaper ad",
+            url: serviceUrl("/property"),
           },
         },
         {

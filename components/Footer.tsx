@@ -13,7 +13,6 @@ import { SITE } from "@/lib/site";
 const explore = [
   { href: "/", label: "Home" },
   { href: "/newspaper-classified", label: "Newspaper classified ads" },
-  { href: "/recruitment", label: "Recruitment ads in Delhi" },
   { href: "/obituary", label: "Obituary ads in Delhi" },
   { href: "/property", label: "Property ads" },
   { href: "/lost-and-found", label: "Lost & found ads" },
@@ -119,16 +118,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/matrimonial" className="font-medium text-maroon-soft hover:text-white">
-                  Matrimonial packages
-                </Link>
-              </li>
-              <li>
-                <Link href="/tender-notice" className="font-medium text-maroon-soft hover:text-white">
-                  Tender &amp; court notices
-                </Link>
-              </li>
             </ul>
           </div>
 

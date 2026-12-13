@@ -57,7 +57,7 @@ export function ClassifiedHero({
             <div className="relative rotate-[-1deg] overflow-hidden rounded-sm border border-line bg-white shadow-[0_26px_60px_rgba(26,26,26,0.18)]">
               <Image
                 src="/ads/classified-page.png"
-                alt="Sample newspaper classified page showing matrimonial, property, recruitment, public notice, lost and found and vehicle classifieds"
+                alt="Sample newspaper classified page showing name change, property, obituary, lost and found and vehicle classifieds"
                 width={760}
                 height={1120}
                 priority
@@ -100,9 +100,9 @@ export function ClassifiedHero({
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg">
             AD2PRINT is the online booking desk for newspaper classified ads in 280+ Indian
-            papers — name change, matrimonial, property, recruitment, obituary, lost &amp; found,
-            public notices and more. Pick a category and city, send the wording, and the desk
-            confirms the rate before you pay.
+            papers — name change, property, obituary, lost &amp; found, statutory notices and more.
+            Pick a category and city, send the wording, and the desk confirms the rate before you
+            pay.
           </p>
 
           <form

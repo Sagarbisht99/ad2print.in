@@ -29,7 +29,7 @@ type Props = {
 
 /**
  * The long-form sections shared by /categories/[slug] and the dedicated
- * landing pages (/matrimonial, /tender-notice, /change-my-name). Keeping one
+ * landing pages (/change-my-name, /property, /obituary). Keeping one
  * implementation ensures every route shows the same formats, process,
  * newspapers, cities, FAQ and related-service components.
  */

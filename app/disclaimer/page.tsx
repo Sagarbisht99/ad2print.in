@@ -98,7 +98,7 @@ export default function DisclaimerPage() {
           <h2 className="font-display text-xl text-ink">No professional advice</h2>
           <p className="mt-3">
             Information on categories, formats, and FAQs is general guidance — not legal, tax, or
-            investment advice. For court notices and similar ads, follow the requirements of the
+            investment advice. For legal and statutory notices, follow the requirements of the
             relevant authority and newspaper.
           </p>
         </section>

@@ -11,17 +11,16 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Newspaper Ad Categories — All Services",
   description:
-    "Browse every newspaper ad category AD2PRINT books — name change, matrimonial, property, recruitment, obituary, lost & found, court and statutory notices.",
+    "Browse every newspaper ad category AD2PRINT books — name change, property, vehicles, business, education, obituary, lost & found and statutory notices.",
   path: "/categories",
   keywords: [
     "newspaper ad categories",
     "types of newspaper advertisements",
-    "matrimonial newspaper ad",
     "name change notice",
     "property classifieds",
-    "recruitment newspaper ad",
+    "obituary newspaper ad",
+    "lost and found newspaper ad",
     "statutory notice newspaper",
-    "public notice categories",
   ],
 });
 
@@ -32,7 +31,7 @@ const CHOOSE_FACTORS = [
   },
   {
     title: "Who you want to reach",
-    text: "A local buyer reads the city edition. A family looking for a matrimonial match may read the Sunday paper. Match the category and edition to the audience.",
+    text: "A local buyer reads the city edition. A family placing a notice may read the Sunday paper. Match the category and edition to the audience.",
   },
   {
     title: "How much space you need",
