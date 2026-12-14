@@ -12,13 +12,23 @@ type Option = { slug: string; name: string };
 export function ClassifiedHero({
   categories,
   cities,
+  nameChangeCities,
 }: {
   categories: Option[];
   cities: string[];
+  nameChangeCities: string[];
 }) {
   const router = useRouter();
   const [category, setCategory] = useState("");
   const [city, setCity] = useState("");
+  const cityOptions = category === "change-of-name" ? nameChangeCities : cities;
+
+  function changeCategory(next: string) {
+    setCategory(next);
+    if (next === "change-of-name" && city && !nameChangeCities.includes(city)) {
+      setCity("");
+    }
+  }
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -116,7 +126,7 @@ export function ClassifiedHero({
             <select
               id="classified-category"
               value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              onChange={(event) => changeCategory(event.target.value)}
               className="h-[54px] w-full appearance-none rounded-xl border border-line bg-white px-4 text-sm font-medium text-ink shadow-sm outline-none transition focus:border-maroon/50 focus:ring-2 focus:ring-maroon/15"
             >
               <option value="">Select category</option>
@@ -137,7 +147,7 @@ export function ClassifiedHero({
               className="h-[54px] w-full appearance-none rounded-xl border border-line bg-white px-4 text-sm font-medium text-ink shadow-sm outline-none transition focus:border-maroon/50 focus:ring-2 focus:ring-maroon/15"
             >
               <option value="">Select city (optional)</option>
-              {cities.map((item) => (
+              {cityOptions.map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>

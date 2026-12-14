@@ -89,22 +89,18 @@ function GeneralEnquiryModal({
   defaultMessage?: string;
 }) {
   return (
-    <EnquiryModalShell onClose={onClose} labelledBy="enquiry-modal-title">
-      <h3 id="enquiry-modal-title" className="pr-8 font-display text-xl text-ink">
-        Enquiry now
-      </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-charcoal">
-        Tell us what you want to publish. Share the newspaper, city and wording if you have it — the
-        desk replies with the rate and next steps.
-      </p>
-      <div className="mt-5">
-        <EnquiryForm
-          compact
-          source="contact"
-          submitLabel="Send enquiry"
-          defaultMessage={defaultMessage ?? "I want to enquire about a newspaper advertisement."}
-        />
-      </div>
+    <EnquiryModalShell
+      onClose={onClose}
+      labelledBy="enquiry-modal-title"
+      title="Enquiry now"
+      description="Tell us what you want to publish. Share the newspaper, city and wording if you have it — the desk replies with the rate and next steps."
+    >
+      <EnquiryForm
+        compact
+        source="contact"
+        submitLabel="Send enquiry"
+        defaultMessage={defaultMessage ?? "I want to enquire about a newspaper advertisement."}
+      />
     </EnquiryModalShell>
   );
 }
@@ -117,32 +113,33 @@ function CategoryEnquiryModal({
   onClose: () => void;
 }) {
   return (
-    <EnquiryModalShell onClose={onClose} labelledBy="category-enquiry-modal-title">
-      <h3 id="category-enquiry-modal-title" className="pr-8 font-display text-xl text-ink">
-        Enquire for {category}
-      </h3>
-      <p className="mt-1.5 text-sm text-charcoal">
-        Name, mobile, email, and message — we reply with the paper, wording, and next steps.
-      </p>
-      <div className="mt-5">
-        <EnquiryForm
-          key={category}
-          compact
-          source="category"
-          submitLabel="Send enquiry"
-          categoryName={category}
-          defaultMessage={`I want to book a ${category} ad.`}
-        />
-      </div>
+    <EnquiryModalShell
+      onClose={onClose}
+      labelledBy="category-enquiry-modal-title"
+      title={`Enquire for ${category}`}
+      description="Name, mobile, email, and message — we reply with the paper, wording, and next steps."
+    >
+      <EnquiryForm
+        key={category}
+        compact
+        source="category"
+        submitLabel="Send enquiry"
+        categoryName={category}
+        defaultMessage={`I want to book a ${category} ad.`}
+      />
     </EnquiryModalShell>
   );
 }
 
 function EnquiryModalShell({
+  title,
+  description,
   children,
   onClose,
   labelledBy,
 }: {
+  title: string;
+  description: string;
   children: ReactNode;
   onClose: () => void;
   labelledBy: string;
@@ -160,16 +157,27 @@ function EnquiryModalShell({
         onClick={onClose}
         aria-label="Close enquiry form"
       />
-      <div className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-white p-6 shadow-2xl sm:p-7">
+      <div className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-white p-6 shadow-2xl sm:max-w-3xl sm:p-8">
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-charcoal transition hover:bg-paper-2"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg bg-white text-charcoal transition hover:bg-paper-2"
           aria-label="Close"
         >
           ×
         </button>
-        {children}
+        <div className="grid gap-6 sm:grid-cols-[0.85fr_1.15fr] sm:gap-8">
+          <div>
+            <h3
+              id={labelledBy}
+              className="pr-8 font-display text-xl text-ink sm:pr-0 sm:text-2xl"
+            >
+              {title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal">{description}</p>
+          </div>
+          <div className="min-w-0">{children}</div>
+        </div>
       </div>
     </div>
   );

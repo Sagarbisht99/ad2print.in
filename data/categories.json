@@ -15,6 +15,21 @@
     ]
   },
   {
+    "slug": "matrimonial",
+    "name": "Matrimonial",
+    "icon": "heart",
+    "tint": "#C45A6A",
+    "short": "Bride / groom classifieds that get responses",
+    "description": "Book matrimonial ads in leading English and regional dailies. We help you write a clear, respectful profile and place it in the editions that get the most replies.",
+    "popular": true,
+    "group": "personal",
+    "highlights": [
+      "Sunday and weekday editions",
+      "English + regional language drafts",
+      "Photo boxed ads available"
+    ]
+  },
+  {
     "slug": "property",
     "name": "Property",
     "icon": "home",

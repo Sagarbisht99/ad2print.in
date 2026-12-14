@@ -27,8 +27,12 @@ export type Pricing = {
   gstRate: number;
   /** Convenience charge (3.5%) in paise, charged on base + GST. */
   conveniencePaise: number;
-  /** Base + GST + convenience charge, in paise. */
+  /** Base + GST + convenience charge, minus any coupon discount, in paise. */
   totalPaise: number;
+  /** Coupon discount in paise, already subtracted from totalPaise. */
+  discountPaise?: number;
+  /** Coupon code applied to the order, when there is one. */
+  couponCode?: string;
 };
 
 export function calculatePricing(

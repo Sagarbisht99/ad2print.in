@@ -36,7 +36,7 @@ export function Header() {
           <div className="flex flex-wrap items-center gap-3 text-white/95">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden />
-              280+ newspapers · every Indian language
+              Privileged Partners of Times of India and Hindustan Times
             </span>
             <span className="hidden items-center gap-1.5 md:inline-flex">
               <FaClock className="h-3 w-3 shrink-0 md:h-3.5 md:w-3.5" aria-hidden />

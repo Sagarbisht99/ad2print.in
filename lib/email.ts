@@ -156,6 +156,11 @@ export async function sendPaymentConfirmation(payment: {
           `Package rate: ${inr(payment.pricing.basePaise)}`,
           `GST (${Math.round(payment.pricing.gstRate * 100)}%): ${inr(payment.pricing.gstPaise)}`,
           `Convenience charge: ${inr(payment.pricing.conveniencePaise)}`,
+          ...(payment.pricing.discountPaise
+            ? [
+                `Coupon${payment.pricing.couponCode ? ` (${payment.pricing.couponCode})` : ""} discount: -${inr(payment.pricing.discountPaise)}`,
+              ]
+            : []),
         ]
       : []),
     `Total paid: ${amount}`,
@@ -220,6 +225,11 @@ export async function sendBookingToAdmin(booking: {
           `Package rate: ${inr(booking.pricing.basePaise)}`,
           `GST (${Math.round(booking.pricing.gstRate * 100)}%): ${inr(booking.pricing.gstPaise)}`,
           `Convenience charge: ${inr(booking.pricing.conveniencePaise)}`,
+          ...(booking.pricing.discountPaise
+            ? [
+                `Coupon${booking.pricing.couponCode ? ` (${booking.pricing.couponCode})` : ""} discount: -${inr(booking.pricing.discountPaise)}`,
+              ]
+            : []),
         ]
       : []),
     `Total paid: ${amount}`,
@@ -384,6 +394,7 @@ function paymentEmailHtml(payment: {
                 ${payment.pricing ? row("Package rate", inr(payment.pricing.basePaise)) : ""}
                 ${payment.pricing ? row(`GST (${Math.round(payment.pricing.gstRate * 100)}%)`, inr(payment.pricing.gstPaise)) : ""}
                 ${payment.pricing ? row("Convenience charge", inr(payment.pricing.conveniencePaise)) : ""}
+                ${payment.pricing?.discountPaise ? row(`Coupon${payment.pricing.couponCode ? ` (${escapeHtml(payment.pricing.couponCode)})` : ""} discount`, `- ${inr(payment.pricing.discountPaise)}`) : ""}
                 ${row("Total paid", payment.amount)}
                 ${row("Order ID", orderId)}
                 ${row("Payment ID", paymentId)}
@@ -461,6 +472,7 @@ function bookingEmailHtml(booking: {
                 ${booking.pricing ? row("Package rate", inr(booking.pricing.basePaise)) : ""}
                 ${booking.pricing ? row(`GST (${Math.round(booking.pricing.gstRate * 100)}%)`, inr(booking.pricing.gstPaise)) : ""}
                 ${booking.pricing ? row("Convenience charge", inr(booking.pricing.conveniencePaise)) : ""}
+                ${booking.pricing?.discountPaise ? row(`Coupon${booking.pricing.couponCode ? ` (${escapeHtml(booking.pricing.couponCode)})` : ""} discount`, `- ${inr(booking.pricing.discountPaise)}`) : ""}
                 ${row("Total paid", booking.amount)}
                 ${row("Order ID", orderId)}
                 ${row("Payment ID", paymentId)}

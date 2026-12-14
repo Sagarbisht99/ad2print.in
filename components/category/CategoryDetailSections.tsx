@@ -9,6 +9,7 @@ import { getCategoryHref } from "@/lib/category-routes";
 import {
   getCategoriesOrdered,
   getCities,
+  getNameChangeCities,
   getNewspapersByCity,
   slugifyCity,
   type Category,
@@ -48,7 +49,10 @@ export function CategoryDetailSections({
     .map((relatedSlug) => categories.find((item) => item.slug === relatedSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const papers = getPopularNewspapers(9);
-  const cities = getCities().slice(0, 24);
+  const cities = (category.slug === "change-of-name" ? getNameChangeCities() : getCities()).slice(
+    0,
+    24,
+  );
   const languageCounts = getLanguageCounts().slice(0, 8);
   const displayFaqs = faqs ?? content.faqs;
 

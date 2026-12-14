@@ -67,7 +67,7 @@ export function NameChangeCityPicker({ cities }: { cities: string[] }) {
 
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
         <h1 className="font-display text-2xl tracking-[-0.02em] text-ink sm:text-4xl">
-          Book your Name Change Ad in 4 easy steps
+          Book your Name Change Ad
         </h1>
         <p className="mt-2 text-sm text-charcoal sm:text-base">
           Choose city → Select newspaper → Fill details → Pay online

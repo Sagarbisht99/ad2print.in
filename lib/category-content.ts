@@ -80,6 +80,58 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     related: ["statutory", "lost-and-found", "announcement"],
   },
 
+  matrimonial: {
+    metaTitle: "Matrimonial Newspaper Ads Online",
+    metaDescription:
+      "Book matrimonial ads in English and regional Indian newspapers. Free profile drafting, photo boxed options, Sunday editions and proof after publication.",
+    h1: "Matrimonial Newspaper Ads",
+    eyebrow: "Personal classifieds",
+    intro: [
+      "Matrimonial classifieds remain one of the most trusted ways to reach families who still read the newspaper cover to cover. A clear, respectful profile in the right Sunday edition can bring more serious responses than a scattered online listing.",
+      "We help you write the profile, choose between English and regional-language papers, and decide whether a plain text line or a photo boxed ad suits your budget.",
+    ],
+    priceNote:
+      "Matrimonial ads are priced per line, per word or per box depending on the paper. Sunday and premium editions cost more than weekday runs, and a photo box adds to the base rate.",
+    highlights: [
+      "Bride and groom profiles drafted with you",
+      "English, Hindi and regional language publication",
+      "Sunday and weekday edition options",
+      "Photo boxed ads for more visibility",
+    ],
+    formats: [
+      { name: "Text classified", text: "A concise profile in the matrimonial columns — the most economical option." },
+      { name: "Classified display", text: "A bordered box with larger type, ideal for families who want more detail." },
+      { name: "Photo boxed ad", text: "Adds a photograph and a short profile, usually booked in Sunday editions." },
+    ],
+    faqs: [
+      {
+        q: "Which day is best for a matrimonial ad?",
+        a: "Sunday editions get the most readers for matrimonial classifieds in most papers. If your deadline is tight, a weekday edition can still work, but book a day earlier for the weekend.",
+      },
+      {
+        q: "Should I choose English or a regional paper?",
+        a: "It depends on the family you want to reach. English nationals carry prestige and metro reach; regional-language dailies often deliver a stronger local response. Many families book one of each.",
+      },
+      {
+        q: "Can you write the profile for me?",
+        a: "Yes. Send the basic details — age, education, profession, family background and preferences — and we will draft a clear, respectful profile for your approval.",
+      },
+      {
+        q: "Can I include a photograph?",
+        a: "Photo boxed matrimonial ads are available in many papers. Ask the desk for the sizes offered in your chosen edition and we will confirm the rate before booking.",
+      },
+    ],
+    keywords: [
+      "matrimonial newspaper ad",
+      "matrimonial classifieds online",
+      "bride groom newspaper ad",
+      "matrimonial ad in Times of India",
+      "Hindi matrimonial ad",
+      "Sunday matrimonial classified",
+    ],
+    related: ["announcement", "change-of-name", "education"],
+  },
+
   property: {
     metaTitle: "Property Newspaper Ads — Sale & Rent",
     metaDescription:

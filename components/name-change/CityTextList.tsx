@@ -30,7 +30,7 @@ export function CityTextList({ cities }: { cities: string[] }) {
 </a>
 </div>
         <h2 className="font-display text-xl font-bold text-ink sm:text-3xl">
-          Book your Name Change Ad in 4 easy steps
+          Book your Name Change Ad
         </h2>
        
         <div className="border-b border-line ">

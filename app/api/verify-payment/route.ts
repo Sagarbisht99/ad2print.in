@@ -2,10 +2,9 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendBookingToAdmin, sendPaymentConfirmation } from "@/lib/email";
-import { couponPricing, getCoupon } from "@/lib/coupons";
 import { Enquiry } from "@/lib/models/Enquiry";
 import { dbConnect } from "@/lib/mongodb";
-import { calculatePricing } from "@/lib/pricing";
+import { calculatePricing, formatInr, type Pricing } from "@/lib/pricing";
 import { clientIp, rateLimit, tooMany } from "@/lib/rate-limit";
 import { getRazorpayClient } from "@/lib/razorpay";
 
@@ -114,23 +113,53 @@ export async function POST(request: Request) {
     const amountPaise = Number(payment.amount);
 
     const baseRate = Number(notes.base_rate);
-    // Coupon orders are charged the coupon's flat all-inclusive price, so the
-    // receipt shows that price instead of a base + GST breakdown.
-    const coupon = getCoupon(text(notes.coupon));
+    // Coupon details travel in the Razorpay order notes, so a code deleted from
+    // the admin panel after checkout can still be reconciled here.
+    const couponCode = text(notes.coupon);
+    const hasCouponDiscount = text(notes.coupon_discount) !== "";
+    const couponDiscountPaise = Number(notes.coupon_discount);
     // New name-change orders stamp 5% GST on every edition. The order note is
     // honoured so older orders at a different rate still reconcile, and orders
     // without a note keep the 5% default.
     const notedGstRate = Number(notes.gst_rate);
-    const pricing = coupon
-      ? couponPricing(coupon)
-      : Number.isFinite(baseRate) && baseRate > 0
-        ? calculatePricing(
-            baseRate,
-            Number.isFinite(notedGstRate) && notedGstRate > 0
-              ? { gstRate: notedGstRate }
-              : undefined,
-          )
-        : null;
+    const basePricing = Number.isFinite(baseRate) && baseRate > 0
+      ? calculatePricing(
+          baseRate,
+          Number.isFinite(notedGstRate) && notedGstRate > 0
+            ? { gstRate: notedGstRate }
+            : undefined,
+        )
+      : null;
+
+    let pricing: Pricing | null = null;
+    if (couponCode && !hasCouponDiscount) {
+      // Orders from the old flat-price coupon (PRINT100) carried no discount
+      // note. Keep their receipt as the flat amount actually paid.
+      pricing = {
+        basePaise: amountPaise,
+        gstPaise: 0,
+        gstRate: 0,
+        conveniencePaise: 0,
+        totalPaise: amountPaise,
+        couponCode,
+      };
+    } else if (basePricing) {
+      pricing =
+        couponCode && Number.isFinite(couponDiscountPaise) && couponDiscountPaise > 0
+          ? {
+              ...basePricing,
+              discountPaise: couponDiscountPaise,
+              couponCode,
+              totalPaise: Math.max(100, basePricing.totalPaise - couponDiscountPaise),
+            }
+          : basePricing;
+    }
+
+    const couponLine = couponCode
+      ? `Coupon: ${couponCode}${
+          pricing?.discountPaise ? ` (-${formatInr(pricing.discountPaise)})` : ""
+        }`
+      : "";
 
     const adminMessage =
       message?.trim() ||
@@ -143,7 +172,7 @@ export async function POST(request: Request) {
         city ? `City: ${city}` : "",
         papers ? `Papers: ${papers}` : "",
         packageUnit ? `Package: ${packageUnit}` : "",
-        coupon ? `Coupon: ${coupon.code}` : "",
+        couponLine,
         `Total paid: ₹${(amountPaise / 100).toLocaleString("en-IN")}`,
         `Order ID: ${razorpay_order_id}`,
         `Payment ID: ${razorpay_payment_id}`,

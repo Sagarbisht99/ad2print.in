@@ -31,8 +31,8 @@
   --color-paper-2: var(--paper-2);
   --color-ash: var(--ash);
   --color-line: var(--line);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-space-grotesk);
 }
 
 * {
@@ -48,7 +48,7 @@ html {
 body {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
   overflow-x: clip;
 }
 

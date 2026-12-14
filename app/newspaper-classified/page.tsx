@@ -158,9 +158,10 @@ function inr(value: number) {
 export default function NewspaperClassifiedPage() {
   const categories = getCategoriesOrdered();
   const cities = getCities();
+  const nameChangeCities = getNameChangeCities();
   const popularPapers = getPopularNewspapers(10);
   const languages = getLanguageCounts().slice(0, 8);
-  const packageRates = getNameChangeCities().flatMap((city) =>
+  const packageRates = nameChangeCities.flatMap((city) =>
     getNameChangePackages(city)
       .map((pkg) => pkg.rate)
       .filter((rate): rate is number => typeof rate === "number" && rate > 0),
@@ -221,6 +222,7 @@ export default function NewspaperClassifiedPage() {
       <ClassifiedHero
         categories={categories.map(({ slug, name }) => ({ slug, name }))}
         cities={cities}
+        nameChangeCities={nameChangeCities}
       />
 
       <section className="border-b border-line bg-paper-2/50">
@@ -293,7 +295,7 @@ export default function NewspaperClassifiedPage() {
               Classified ads by city
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {getNameChangeCities().map((city) => (
+              {nameChangeCities.map((city) => (
                 <Link
                   key={city}
                   href={`/newspaper-classified/${slugifyCity(city)}`}

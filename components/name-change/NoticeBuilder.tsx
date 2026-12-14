@@ -20,7 +20,7 @@ import {
   NAME_CHANGE_CHARS_PER_LINE,
 } from "@/lib/name-change-pricing";
 import { calculatePricing, formatInr, nameChangeGstRate } from "@/lib/pricing";
-import { couponPricing, getCoupon, type Coupon } from "@/lib/coupons";
+import { applyCouponDiscount, type Coupon } from "@/lib/coupons";
 import { wrapTextLines } from "@/lib/text-lines";
 import {
   openRazorpayCheckout,
@@ -143,11 +143,13 @@ export function NoticeBuilder({
   // When set, the user has hand-edited the ad matter and it no longer follows
   // the generated wording until they reset it.
   const [customNotice, setCustomNotice] = useState<string | null>(null);
-  // Static coupon applied to the payment summary. The server re-validates the
-  // code and decides the final amount, so this is only the live preview.
+  // Coupon applied to the payment summary. The server re-reads the code from
+  // the admin-managed coupon list and decides the final amount, so this is only
+  // the live preview.
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [couponError, setCouponError] = useState("");
+  const [couponLoading, setCouponLoading] = useState(false);
 
   const rel = relationLabel(gender, guardianKind, lang);
   const edition = booking?.city;
@@ -216,8 +218,9 @@ export function NoticeBuilder({
   const pricing = adRate
     ? calculatePricing(adRate, { gstRate: nameChangeGstRate(booking?.city) })
     : null;
-  // The coupon replaces the whole payable amount with its flat price.
-  const payablePricing = appliedCoupon ? couponPricing(appliedCoupon) : pricing;
+  // The coupon is a flat discount off the final payable amount.
+  const payablePricing =
+    pricing && appliedCoupon ? applyCouponDiscount(pricing, appliedCoupon) : pricing;
 
   function setGenderAndKind(next: Gender) {
     setGender(next);
@@ -234,16 +237,39 @@ export function NoticeBuilder({
     }
   }
 
-  function applyCoupon() {
-    const coupon = getCoupon(couponInput);
-    if (!coupon) {
-      setAppliedCoupon(null);
-      setCouponError("This coupon code is not valid.");
+  async function applyCoupon() {
+    const code = couponInput.trim();
+    if (!code) {
+      setCouponError("Enter a coupon code.");
       return;
     }
-    setAppliedCoupon(coupon);
-    setCouponInput(coupon.code);
+
+    setCouponLoading(true);
     setCouponError("");
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        coupon?: Coupon;
+        error?: string;
+      };
+
+      if (!res.ok || !data.coupon) {
+        setAppliedCoupon(null);
+        setCouponError(data.error || "This coupon code is not valid.");
+        return;
+      }
+
+      setAppliedCoupon(data.coupon);
+      setCouponInput(data.coupon.code);
+    } catch {
+      setCouponError("Could not check this coupon. Please try again.");
+    } finally {
+      setCouponLoading(false);
+    }
   }
 
   function removeCoupon() {
@@ -310,8 +336,8 @@ export function NoticeBuilder({
         : "",
       pricing ? `GST: ${formatInr(pricing.gstPaise)}` : "",
       pricing ? `Convenience charge: ${formatInr(pricing.conveniencePaise)}` : "",
-      appliedCoupon && pricing
-        ? `Coupon: ${appliedCoupon.code} (-${formatInr(pricing.totalPaise - appliedCoupon.totalPaise)})`
+      appliedCoupon && payablePricing
+        ? `Coupon: ${appliedCoupon.code} (-${formatInr(payablePricing.discountPaise ?? 0)})`
         : "",
       payablePricing ? `Total payable: ${formatInr(payablePricing.totalPaise)}` : "",
       isMinor ? "Age group: Below 18 years" : "Age group: Above 18 years",
@@ -840,7 +866,7 @@ export function NoticeBuilder({
                   {appliedCoupon ? (
                     <SummaryRow
                       label={`Coupon (${appliedCoupon.code})`}
-                      value={`− ${formatInr(pricing.totalPaise - appliedCoupon.totalPaise)}`}
+                      value={`− ${formatInr(payablePricing?.discountPaise ?? 0)}`}
                     />
                   ) : null}
                 </>
@@ -854,7 +880,7 @@ export function NoticeBuilder({
                     <span>
                       Coupon <span className="font-semibold">{appliedCoupon.code}</span> applied
                       {" · "}
-                      {appliedCoupon.label}
+                      {formatInr(payablePricing?.discountPaise ?? 0)} off
                     </span>
                     <button
                       type="button"
@@ -868,7 +894,7 @@ export function NoticeBuilder({
                   <form
                     onSubmit={(event) => {
                       event.preventDefault();
-                      applyCoupon();
+                      void applyCoupon();
                     }}
                     className="flex items-stretch gap-2"
                   >
@@ -885,9 +911,10 @@ export function NoticeBuilder({
                     />
                     <button
                       type="submit"
-                      className="rounded-lg border border-maroon px-4 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white"
+                      disabled={couponLoading}
+                      className="rounded-lg border border-maroon px-4 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white disabled:opacity-60"
                     >
-                      Apply
+                      {couponLoading ? "Checking…" : "Apply"}
                     </button>
                   </form>
                 )}

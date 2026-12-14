@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { resolveBookingForService } from "@/lib/checkout";
-import { couponPricing, getCoupon } from "@/lib/coupons";
+import { applyCouponDiscount } from "@/lib/coupons";
+import { findCouponByCode } from "@/lib/coupons-db";
 import {
   calculateNameChangeLineQuote,
   NAME_CHANGE_CHARS_PER_LINE,
@@ -101,10 +102,10 @@ export async function POST(request: Request) {
     });
     const adRate = lineQuote.rate;
 
-    // A static coupon replaces the whole payable amount with its flat price
-    // (PRINT100 = ₹1). An unknown code is rejected instead of silently charging
-    // the full amount.
-    const coupon = getCoupon(couponCode);
+    // Coupons are managed in the admin panel. The server reads the code from
+    // MongoDB and applies a flat rupee discount off the order total; an unknown
+    // or deleted code is rejected instead of silently charging the full amount.
+    const coupon = couponCode ? await findCouponByCode(couponCode) : null;
     if (couponCode && !coupon) {
       return NextResponse.json(
         { error: "This coupon code is not valid." },
@@ -113,11 +114,10 @@ export async function POST(request: Request) {
     }
 
     // Name-change ads carry 5% GST in every edition.
-    const pricing = coupon
-      ? couponPricing(coupon)
-      : calculatePricing(adRate, {
-          gstRate: nameChangeGstRate(booking.city),
-        });
+    const basePricing = calculatePricing(adRate, {
+      gstRate: nameChangeGstRate(booking.city),
+    });
+    const pricing = coupon ? applyCouponDiscount(basePricing, coupon) : basePricing;
     const { client, keyId } = getRazorpayClient();
     const receipt = `ad2_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -139,7 +139,12 @@ export async function POST(request: Request) {
         extra_line_rate: String(lineQuote.extraLineRate),
         extra_line_amount: String(lineQuote.extraLineAmount),
         gst_rate: String(pricing.gstRate),
-        ...(coupon ? { coupon: coupon.code } : {}),
+        ...(coupon
+          ? {
+              coupon: coupon.code,
+              coupon_discount: String(pricing.discountPaise ?? 0),
+            }
+          : {}),
         ...(purpose ? { purpose: note(purpose, 160) ?? "" } : {}),
       },
     });
@@ -156,6 +161,7 @@ export async function POST(request: Request) {
         gstPaise: pricing.gstPaise,
         gstRate: pricing.gstRate,
         conveniencePaise: pricing.conveniencePaise,
+        discountPaise: pricing.discountPaise ?? 0,
         totalPaise: pricing.totalPaise,
       },
     });

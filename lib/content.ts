@@ -1,5 +1,23 @@
 export const TESTIMONIALS = [
   {
+    name: "Manish Koul",
+    city: "Delhi",
+    category: "Matrimonial",
+    highlight: "Lovely customer service",
+    text: "Smooth booking experience and clear status updates. The matrimonial ad brought solid responses within a week, and the Hindi wording help was useful.",
+    rating: 5,
+    image: "https://i.pinimg.com/736x/46/88/12/468812df30ab33d9c66397e40be563af.jpg",
+  },
+  {
+    name: "Ashok Bansal",
+    city: "Jaipur",
+    category: "Matrimonial",
+    highlight: "Hassle-free booking",
+    text: "Hassle-free matrimonial booking. They helped with Hindi wording and the proof looked right before print. Would use again for family notices.",
+    rating: 5,
+    image: "https://i.pinimg.com/1200x/f3/5d/73/f35d735fd020ce6cdaf628b90bb59694.jpg",
+  },
+  {
     name: "Prashant Gupta",
     city: "Lucknow",
     category: "Property",

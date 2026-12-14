@@ -1,0 +1,180 @@
+[
+  {
+    "id": "ghunghat",
+    "name": "Ghunghat",
+    "label": "Navbharat Times (Hindi)",
+    "cities": "Delhi NCR · Mumbai · Lucknow",
+    "slugs": [
+      "navbharat-times"
+    ],
+    "rate": 1350,
+    "tag": "Hindi",
+    "group": "times"
+  },
+  {
+    "id": "all-india-economic-times",
+    "name": "All India + Economic Times",
+    "label": "The Economic Times (English)",
+    "cities": "Ahmedabad · Bangalore · Chennai · Delhi · Hyderabad · Kolkata · Lucknow · Mumbai · Chandigarh · Pune",
+    "slugs": [
+      "economic-times"
+    ],
+    "rate": 2600,
+    "group": "times"
+  },
+  {
+    "id": "delhi-barat",
+    "name": "Delhi Barat",
+    "label": "Times of India + Navbharat Times + Economic Times",
+    "cities": "Delhi NCR · West UP · Gurgaon",
+    "slugs": [
+      "times-of-india",
+      "navbharat-times",
+      "economic-times"
+    ],
+    "rate": 4000,
+    "group": "times"
+  },
+  {
+    "id": "shagun",
+    "name": "Shagun",
+    "label": "Times of India + Navbharat Times (Hindi)",
+    "cities": "Delhi NCR · Chandigarh · Gurgaon · Lucknow · Jaipur",
+    "slugs": [
+      "times-of-india",
+      "navbharat-times"
+    ],
+    "rate": 4400,
+    "group": "times"
+  },
+  {
+    "id": "phere",
+    "name": "Phere",
+    "label": "Times of India (English)",
+    "cities": "Delhi NCR · Chandigarh · Gurgaon · Mumbai · Lucknow · Jaipur",
+    "slugs": [
+      "times-of-india"
+    ],
+    "rate": 4890,
+    "group": "times"
+  },
+  {
+    "id": "kangan",
+    "name": "Kangan",
+    "label": "Times of India + Navbharat Times (Hindi)",
+    "cities": "Delhi NCR · Chandigarh · Gurgaon · Mumbai · Lucknow · Jaipur",
+    "slugs": [
+      "times-of-india",
+      "navbharat-times"
+    ],
+    "rate": 5200,
+    "group": "times"
+  },
+  {
+    "id": "jeevansathi",
+    "name": "Jeevansathi",
+    "label": "Times of India (English)",
+    "cities": "Delhi NCR · Chandigarh · Gurgaon · Lucknow · Jaipur · Bangalore · Mysore · Chennai · Hyderabad · Visakhapatnam · Coimbatore",
+    "slugs": [
+      "times-of-india"
+    ],
+    "rate": 6800,
+    "group": "times"
+  },
+  {
+    "id": "sargun-sampan",
+    "name": "Sargun Sampan",
+    "label": "Times of India (English)",
+    "cities": "Delhi NCR · Mumbai · Bangalore · Kolkata · Chennai · Hyderabad",
+    "slugs": [
+      "times-of-india"
+    ],
+    "rate": 7400,
+    "bestSeller": true,
+    "group": "times"
+  },
+  {
+    "id": "life-partner",
+    "name": "Life Partner",
+    "label": "Times of India (English)",
+    "cities": "Delhi NCR · Chandigarh · Gurgaon · Mumbai · Bangalore · Kolkata · Chennai · Pune · Hyderabad · Mysore",
+    "slugs": [
+      "times-of-india"
+    ],
+    "rate": 8200,
+    "group": "times"
+  },
+  {
+    "id": "vivah",
+    "name": "Vivah",
+    "label": "Times of India + Navbharat Times + Ei Samay",
+    "cities": "Delhi NCR · Gurgaon · Mumbai · Bangalore · Chennai · Hyderabad · Kolkata",
+    "slugs": [
+      "times-of-india",
+      "navbharat-times",
+      "ei-samay"
+    ],
+    "rate": 8100,
+    "group": "times"
+  },
+  {
+    "id": "all-india",
+    "name": "All India",
+    "label": "Times of India (English)",
+    "cities": "All India — more than 50 editions",
+    "slugs": [
+      "times-of-india"
+    ],
+    "rate": 8950,
+    "bestSeller": true,
+    "group": "times"
+  },
+  {
+    "id": "shenai",
+    "name": "Shenai",
+    "label": "Hindustan (Hindi)",
+    "cities": "Delhi NCR",
+    "slugs": [
+      "hindustan"
+    ],
+    "rate": 1100,
+    "tag": "Hindi",
+    "group": "hindustan"
+  },
+  {
+    "id": "saath-saath",
+    "name": "Saath Saath",
+    "label": "Hindustan Times + Hindustan (Hindi)",
+    "cities": "Delhi NCR · Chandigarh · Lucknow",
+    "slugs": [
+      "hindustan-times",
+      "hindustan"
+    ],
+    "rate": 3700,
+    "group": "hindustan"
+  },
+  {
+    "id": "sanjog-metro",
+    "name": "Sanjog Metro",
+    "label": "Hindustan Times + Hindustan (Hindi)",
+    "cities": "Delhi NCR · Mumbai · Chandigarh · Lucknow",
+    "slugs": [
+      "hindustan-times",
+      "hindustan"
+    ],
+    "rate": 4500,
+    "group": "hindustan"
+  },
+  {
+    "id": "better-half",
+    "name": "Better Half",
+    "label": "Hindustan Times + Hindustan (Hindi)",
+    "cities": "Delhi NCR · Patna · Jaipur · Chandigarh · Lucknow",
+    "slugs": [
+      "hindustan-times",
+      "hindustan"
+    ],
+    "rate": 5400,
+    "group": "hindustan"
+  }
+]

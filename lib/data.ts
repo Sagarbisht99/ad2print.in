@@ -7,13 +7,14 @@ export type Newspaper = (typeof newspapers)[number];
 
 const PRIORITY_CATEGORY_SLUGS = [
   "change-of-name",
+  "matrimonial",
   "property",
   "obituary",
   "lost-and-found",
 ] as const;
 
 /**
- * Priority categories first (the six the desk sells most), then the rest in
+ * Priority categories first (the ones the desk sells most), then the rest in
  * file order — used for every category list across the site so the order is
  * identical in the dropdown, footer, home grid, marquees and links.
  */
@@ -60,7 +61,24 @@ export function getLanguages() {
 }
 
 const METRO_CITIES = ["Delhi", "Mumbai", "Kolkata", "Chennai"];
-const NAME_CHANGE_HIDDEN_CITIES = new Set(["Goa", "Guwahati"]);
+const NAME_CHANGE_HIDDEN_CITIES = new Set([
+  "Goa",
+  "Guwahati",
+  "Ahmednagar",
+  "Amritsar",
+  "Baroda",
+  "Belgaum",
+  "Bhagalpur",
+  "Bhavnagar",
+  "Gaya",
+  "Guntur",
+  "Jamshedpur",
+  "Ludhiana",
+  "Muzaffarpur",
+  "Rajkot",
+  "Surat",
+  "Thrissur",
+]);
 
 export function getCities() {
   return [...new Set(newspapers.flatMap((n) => n.cities))].sort((a, b) => {

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import { AppShell } from "@/components/AppShell";
-import { RivaChat } from "@/components/chat/RivaChat";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd, websiteJsonLd, DEFAULT_DESCRIPTION, DEFAULT_KEYWORDS, SITE_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -11,17 +10,13 @@ import "./globals.css";
 // Fonts are self-hosted so builds never depend on a Google Fonts response.
 // (next/font/google can fail with "queries have exactly one entry" in Turbopack
 // when Google returns extensionless /l/font?kit=… URLs — see vercel/next.js#99114.)
-const display = localFont({
-  src: "./fonts/plus-jakarta-sans-latin.woff2",
-  variable: "--font-display",
-  weight: "200 800",
-  display: "swap",
-});
-
-const body = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-body",
-  weight: "100 900",
+// Space Grotesk is the single family used across the whole site. The full
+// variable font is self-hosted (not the Google latin subset) so glyphs like
+// ₹ and → render in the brand font instead of falling back to a system face.
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-variable.woff2",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
   display: "swap",
 });
 
@@ -112,7 +107,7 @@ const GTM_ID = "GTM-NQFQ5KWW";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${spaceGrotesk.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans text-ink">
         {/* Google Tag Manager — canonical snippet. It creates the single data
             layer and queues the gtm.js event before loading the container, so
@@ -136,7 +131,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AppShell>{children}</AppShell>
-        <RivaChat />
       </body>
     </html>
   );
