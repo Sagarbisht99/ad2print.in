@@ -110,7 +110,7 @@ export function HomeHero() {
             ))}
           </ul>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 hidden flex-wrap items-center gap-3 sm:flex">
             <a
               href={`tel:${SITE.phone.replace(/\s/g, "")}`}
               className="inline-flex items-center gap-2 rounded-xl border border-maroon/30 bg-white/80 px-4 py-2.5 text-sm font-semibold text-maroon backdrop-blur-sm transition hover:bg-maroon hover:text-white"

@@ -51,7 +51,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
         <FaRegNewspaper className="h-4 w-4" aria-hidden />
         <p className="text-[10px] font-bold uppercase tracking-[0.16em]">Start your ad</p>
       </div>
-      <h2 className="mt-2 font-display text-xl text-ink sm:text-2xl">Pick your edition</h2>
+      <h2 className="mt-2 font-display text-xl text-ink sm:text-2xl">Select your edition</h2>
       <p className="mt-1 text-xs leading-relaxed text-charcoal sm:text-sm">
         Select your city and newspaper, then continue to the name change ad builder.
       </p>

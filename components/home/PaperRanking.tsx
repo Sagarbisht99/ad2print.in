@@ -134,7 +134,7 @@ export function PaperRanking({ catalog }: { catalog: RankingCatalog }) {
               Every Paper. <span className="text-maroon">One Honest Rate.</span>
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-charcoal">
-              Pick your edition and slide through the packages. GST extra; the desk confirms
+              Select your edition and slide through the packages. GST extra; the desk confirms
               the final rate before the ad goes to print.
             </p>
           </div>

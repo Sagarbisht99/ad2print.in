@@ -34,9 +34,26 @@ export function Header() {
       <div className="hidden border-b border-maroon/20 bg-[linear-gradient(90deg,#8a0a1f_0%,#a80d27_45%,#c8102e_100%)] text-[11px] leading-tight text-white sm:block sm:text-[12px] md:text-[13px]">
         <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3 py-1.5 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-3 text-white/95">
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex flex-wrap items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden />
-              Privileged Partners of Times of India and Hindustan Times
+              Privileged Partners of
+              <Image
+                src="/partners/times-of-india.svg"
+                alt="Times of India"
+                width={64}
+                height={28}
+                unoptimized
+                className="h-[18px] w-auto"
+              />
+              <span className="text-white/70">and</span>
+              <Image
+                src="/partners/hindustan-times.svg"
+                alt="Hindustan Times"
+                width={28}
+                height={28}
+                unoptimized
+                className="h-[18px] w-[18px]"
+              />
             </span>
             <span className="hidden items-center gap-1.5 md:inline-flex">
               <FaClock className="h-3 w-3 shrink-0 md:h-3.5 md:w-3.5" aria-hidden />
