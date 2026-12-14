@@ -1,7 +1,39 @@
 import Image from "next/image";
 import { FaCheckCircle, FaRegNewspaper, FaWhatsapp } from "react-icons/fa";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import {
+  HeroAdLauncher,
+  type HeroLauncherCity,
+} from "@/components/home/HeroAdLauncher";
+import {
+  getNameChangeCities,
+  getNameChangePackages,
+  getNewspapersByCity,
+  slugifyCity,
+} from "@/lib/data";
 import { SITE } from "@/lib/site";
+
+function buildLauncherCities(): HeroLauncherCity[] {
+  return getNameChangeCities()
+    .map((city) => {
+      const packages = getNameChangePackages(city);
+      const options = packages.length
+        ? packages.map((pkg) => ({
+            id: pkg.id,
+            label: `${pkg.label}${pkg.rate ? ` · ₹${pkg.rate.toLocaleString("en-IN")}` : ""}`,
+            slugs: pkg.slugs,
+            rate: pkg.rate,
+          }))
+        : getNewspapersByCity(city)
+            .slice(0, 10)
+            .map((paper) => ({
+              id: paper.slug,
+              label: `${paper.name} (${paper.language})`,
+              slugs: [paper.slug],
+            }));
+      return { name: city, slug: slugifyCity(city), options };
+    })
+    .filter((city) => city.options.length > 0);
+}
 
 export function HomeHero() {
   return (
@@ -98,20 +130,8 @@ export function HomeHero() {
           <p className="mt-3 text-xs text-slate">Desk open 9 AM – 9 PM, all days.</p>
         </div>
 
-        <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_24px_60px_rgba(26,26,26,0.16)] sm:p-7">
-          <h2 className="font-display text-xl text-ink sm:text-2xl">Enquiry now</h2>
-          <p className="mt-1 text-xs leading-relaxed text-charcoal sm:text-sm">
-            Tell us what you want to publish. Share the newspaper, city and wording if you have it
-            — the desk replies with the rate and next steps.
-          </p>
-          <div className="mt-5">
-            <EnquiryForm
-              compact
-              source="popup"
-              submitLabel="Send enquiry"
-              defaultMessage="I want to enquire about a newspaper advertisement."
-            />
-          </div>
+        <div>
+          <HeroAdLauncher cities={buildLauncherCities()} />
         </div>
       </div>
     </section>
