@@ -13,7 +13,6 @@ type Option = {
   label: string;
   papers: Newspaper[];
   unit: string;
-  bestSeller?: boolean;
   tag?: string;
   rate?: number;
   mrp?: number;
@@ -179,11 +178,6 @@ export function NewspaperPicker({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-semibold text-ink">{option.label}</p>
-                    {option.bestSeller ? (
-                      <span className="border border-maroon bg-maroon px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
-                        Best seller
-                      </span>
-                    ) : null}
                     {option.tag ? (
                       <span className="border border-maroon/40 bg-maroon/8 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-maroon">
                         {option.tag}
@@ -246,8 +240,8 @@ export function NewspaperPicker({
         <div className="border border-line bg-white px-4 py-4 rounded-xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">Passport & Gazette</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal">
-            Most offices ask for one English paper and one Hindi paper. The pair marked Best seller
-            is the combination people book most often in {city}.
+            Most offices ask for one English paper and one Hindi paper. Pick the pair that
+            matches the language requirement of your office in {city}.
           </p>
         </div>
         <div className="border border-line bg-white px-4 py-4 rounded-xl">

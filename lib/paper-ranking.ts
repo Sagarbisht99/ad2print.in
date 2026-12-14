@@ -51,7 +51,7 @@ function buildNameChange(): RankingCategory {
     offers[slug] = packages.map((pkg) => ({
       id: pkg.id,
       name: pkg.papers.map((paper) => paper.name).join(" + "),
-      detail: `${languagesFor(pkg.papers)} · ${pkg.unit}${pkg.bestSeller ? " · Best seller" : ""}`,
+      detail: `${languagesFor(pkg.papers)} · ${pkg.unit}`,
       price: pkg.rate ?? 0,
       href: `/name-change/${slug}/compose?papers=${pkg.slugs.join(",")}`,
     }));
