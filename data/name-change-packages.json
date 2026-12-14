@@ -744,19 +744,6 @@
     },
     {
       "slugs": [
-        "telegraph"
-      ],
-      "label": "Telegraph",
-      "tag": "English",
-      "rate": 700,
-      "mrp": 770,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
         "the-hindu"
       ],
       "label": "Hindu (English)",
@@ -783,21 +770,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 114,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "statesman"
-      ],
-      "label": "The Statesman",
-      "tag": "English",
-      "rate": 1950,
-      "mrp": 2145,
-      "baseLines": 5,
-      "extraLineRate": 390,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 111,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
