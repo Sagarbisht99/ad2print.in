@@ -73,7 +73,7 @@ export function RivaChat() {
 
   return (
     <>
-      {/* Left side — WhatsApp + Call shortcuts, lifted just above the bottom marquee */}
+      {/* Left side — WhatsApp + Call shortcuts */}
       <div className="fixed bottom-[8.5rem] left-4 z-[60] flex flex-col gap-3 sm:left-6 lg:bottom-16">
         {/* WhatsApp */}
         <a

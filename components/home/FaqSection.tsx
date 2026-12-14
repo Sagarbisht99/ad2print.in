@@ -6,9 +6,9 @@ export function FaqSection({ limit }: { limit?: number }) {
 
   return (
     <section id="faq" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20">
-      <p className="section-kicker">FAQ</p>
+      <p className="section-kicker">Frequently asked questions</p>
       <h2 className="mt-3 max-w-xl font-display text-3xl text-ink sm:text-5xl">
-        What advertisers ask first
+        Frequently Asked Questions
       </h2>
       <div className="mt-10 divide-y divide-line border-y border-line">
         {items.map((item) => (

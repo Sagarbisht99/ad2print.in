@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaArrowRight, FaCheckCircle, FaClock, FaFileInvoiceDollar, FaPenNib, FaRegCalendarAlt, FaRegNewspaper, FaRegSquare, FaShieldAlt, FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaCheckCircle, FaClock, FaFileInvoiceDollar, FaIdCard, FaPenNib, FaRegCalendarAlt, FaRegNewspaper, FaRegSquare, FaShieldAlt, FaWhatsapp } from "react-icons/fa";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { getCategoryHref } from "@/lib/category-routes";
 import { getCategoriesOrdered, type Category } from "@/lib/data";
@@ -399,53 +399,47 @@ const GLANCE = [
   { value: "e-paper", label: "Proof", note: "View the page online after publication" },
 ];
 
+const WHY_CHOOSE_POINTS = [
+  "Simple Online Booking Process",
+  "Multiple Newspaper Options",
+  "English, Hindi & Regional Newspapers",
+  "Assistance with Advertisement Drafting",
+  "Competitive Advertising Rates",
+  "Customer Support",
+  "Publication Confirmation & Proof Assistance",
+];
+
 export function WhyChoose() {
   return (
     <section className="border-b border-line bg-paper">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         <div>
-          <p className="section-kicker">Newspaper advertising</p>
+          <p className="section-kicker">Why choose AD2PRINT?</p>
           <h2 className="mt-3 font-display text-3xl leading-[1.03] text-ink sm:text-[2.9rem]">
-            Why advertisers choose <span className="text-maroon">AD2PRINT.</span>
+            Why Customers Choose <span className="text-maroon">AD2PRINT.</span>
           </h2>
-          <p className="mt-5 max-w-2xl font-display text-lg font-medium leading-relaxed text-slate-deep sm:text-xl">
-            Booking a newspaper advertisement used to mean finding an agent, taking the rate on
-            trust and hoping it ran. AD2PRINT makes the rate visible before you pay and lets you
-            book any paper, in any city, in minutes.
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
+            From choosing the right newspaper to receiving the publication proof, one desk handles
+            the details so your advertisement is published without the usual back-and-forth.
           </p>
 
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-            <span className="float-left mr-2 mt-1 font-display text-5xl leading-[0.72] text-maroon">
-              M
-            </span>
-            ost people place a newspaper ad once or twice in a lifetime — for a name change, a
-            property sale, an obituary, a lost document. That single booking has always been the
-            awkward part: which paper to use, which edition actually covers the town, what a few
-            lines really cost, and who to trust with the wording. AD2PRINT exists to make that one
-            booking simple.
-          </p>
-
-          <div className="mt-8 divide-y divide-line border-y border-line">
-            {[
-              {
-                title: "See the rate before you pay",
-                text: "Choose the newspaper and city and the live rate route for your category is shown before you book. No hidden agent margin after the fact.",
-              },
-              {
-                title: "In the next day's paper",
-                text: "Book online before the edition cut-off and the ad runs in the next day's paper, subject to editorial approval.",
-              },
-              {
-                title: "Free drafting for response ads",
-                text: "We draft and translate property, education, business and announcement ads for you, free of charge.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="py-4">
-                <h3 className="text-sm font-bold text-ink">{item.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-charcoal">{item.text}</p>
-              </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {WHY_CHOOSE_POINTS.map((point, index) => (
+              <li
+                key={point}
+                className={`flex items-start gap-3 rounded-xl border border-line bg-white px-4 py-3.5 ${
+                  index === WHY_CHOOSE_POINTS.length - 1 ? "sm:col-span-2" : ""
+                }`}
+              >
+                <FaCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-maroon" aria-hidden />
+                <span className="text-sm font-semibold leading-snug text-ink">{point}</span>
+              </li>
             ))}
-          </div>
+          </ul>
+
+          <p className="mt-7 max-w-2xl font-display text-xl leading-snug text-maroon sm:text-2xl">
+            We Make Newspaper Advertising Simple and Convenient.
+          </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/categories" className="btn-primary">
@@ -479,6 +473,73 @@ export function WhyChoose() {
             exclude 5% GST unless stated.
           </p>
         </aside>
+      </div>
+    </section>
+  );
+}
+
+const NAME_CHANGE_DOCUMENTS = [
+  "Aadhaar",
+  "PAN card",
+  "Passport",
+  "Bank records",
+  "Educational certificates",
+  "Gazette file",
+];
+
+export function NameChangeCta() {
+  return (
+    <section className="border-b border-line bg-ink text-paper">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+        <div>
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-maroon-soft">
+            <FaIdCard className="h-3.5 w-3.5" aria-hidden />
+            Name change advertisements
+          </p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl leading-[1.04] text-paper sm:text-5xl">
+            Need to publish a name change advertisement?
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/75 sm:text-base">
+            Changed your name or need to publish a name change notice for official documentation?
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/75 sm:text-base">
+            AD2PRINT helps you explore newspaper publication options for name change
+            advertisements. Whether you need an advertisement for Aadhaar, PAN, Passport, bank
+            records or educational certificates, our team can assist you with the booking process.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 sm:p-7">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-paper/55">
+            Commonly used for
+          </p>
+          <ul className="mt-4 grid grid-cols-2 gap-2.5">
+            {NAME_CHANGE_DOCUMENTS.map((document) => (
+              <li
+                key={document}
+                className="flex items-center gap-2 rounded-lg bg-white/[0.06] px-3 py-2 text-xs font-semibold text-paper/85"
+              >
+                <FaCheckCircle className="h-3 w-3 shrink-0 text-maroon-soft" aria-hidden />
+                {document}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/change-my-name"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-maroon px-5 py-3.5 text-center text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,16,46,0.28)] transition hover:-translate-y-0.5 hover:bg-maroon-deep"
+          >
+            Book Your Name Change Advertisement Online Today
+            <FaArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          </Link>
+          <a
+            href={`https://wa.me/${SITE.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-paper/70 transition hover:text-white"
+          >
+            <FaWhatsapp className="h-4 w-4" aria-hidden /> Ask the desk first
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -522,35 +583,39 @@ export function RatesCta() {
 export function HowItWorks() {
   const steps = [
     {
-      title: "Pick category & paper",
-      text: "Choose what you are booking, then the newspaper and city edition.",
+      title: "Select Advertisement Category",
+      text: "Choose Name Change, Public Notice or another service.",
     },
     {
-      title: "Compose your matter",
-      text: "Type the ad, upload a document, or let us draft and translate it.",
+      title: "Choose Your City",
+      text: "Select your preferred publication city.",
     },
     {
-      title: "Approve & pay",
-      text: "Check the proof, confirm the date and pay securely. GST invoice included.",
+      title: "Select Newspaper",
+      text: "Choose your newspaper and edition.",
     },
     {
-      title: "It prints",
-      text: "The ad runs after editorial approval. Collect the e-paper proof after publication.",
+      title: "Submit Details & Make Payment",
+      text: "Enter your advertisement and complete payment.",
+    },
+    {
+      title: "Get Publication Confirmation",
+      text: "Receive confirmation and available publication proof.",
     },
   ];
 
   return (
     <section className="border-b border-line bg-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-        <p className="section-kicker">How it works</p>
+        <p className="section-kicker">How to book</p>
         <h2 className="mt-3 max-w-2xl font-display text-3xl text-ink sm:text-5xl">
-          Four steps, mostly done for you
+          How to Book – 5 Easy Steps
         </h2>
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => (
             <li key={step.title} className="relative rounded-xl border border-line bg-paper/60 p-5">
               <span className="font-display text-3xl text-maroon/80">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 font-display text-lg text-ink">{step.title}</h3>
+              <h3 className="mt-2 font-display text-lg leading-snug text-ink">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal">{step.text}</p>
             </li>
           ))}

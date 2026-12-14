@@ -8,7 +8,8 @@ export const SITE = {
   address: "SRA -93C, SHIPRA RIVIERA GYAN KHAND 3 INDIRAPURAM GHAZIABAD, U.P.-201014",
   hours: "Desk support: 9:00 AM – 9:00 PM IST, all days",
   cutoff: "Most editions close around 5:00–6:00 PM for next-day print",
-  tagline: "Book newspaper ads in print — every city, proof after publication.",
+  tagline:
+    "Book newspaper advertisements online across India — your advertisement, your newspaper, your choice.",
 } as const;
 
 export const AD_TYPES = [

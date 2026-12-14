@@ -48,19 +48,23 @@ export function HomeHero({
       <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-12 text-center sm:px-6 sm:pb-18 sm:pt-16 lg:pt-20">
         <p className="inline-flex items-center gap-2 rounded-full bg-maroon/[0.07] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon sm:text-xs">
           <FaRegNewspaper className="h-3.5 w-3.5" aria-hidden />
-          Instant online booking · any city · any language
+          Newspaper advertising across India
         </p>
 
-        <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2.45rem] leading-[1.02] tracking-[-0.045em] text-ink sm:text-[3.4rem] lg:text-[3.9rem]">
-          One desk for
-          <br className="hidden sm:block" />{" "}
-          <span className="text-maroon">every newspaper ad.</span>
+        <h1 className="mx-auto mt-6 max-w-5xl font-display text-[2.45rem] leading-[1.02] tracking-[-0.045em] text-ink sm:text-[3.4rem] lg:text-[3.9rem]">
+          Your Advertisement.
+          <br className="hidden sm:block" /> Your Newspaper.{" "}
+          <span className="text-maroon">Your Choice.</span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-charcoal sm:text-lg">
-          AD2PRINT is the online booking desk for classified and display ads in Indian
-          newspapers — name change, property, obituary, lost &amp; found, statutory and more, in
-          any city and any language.
+        <p className="mx-auto mt-5 max-w-3xl font-display text-lg font-medium leading-snug text-slate-deep sm:text-2xl">
+          Book Newspaper Advertisements Online Across India
+        </p>
+
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-charcoal sm:text-lg">
+          Publish your Name Change, Lost &amp; Found, Public Notice, Recruitment,
+          Matrimonial and Remembrance/Obituary advertisements in leading newspapers
+          across India.
         </p>
 
         <form
@@ -111,15 +115,14 @@ export function HomeHero({
         </form>
 
         <p className="mt-3 text-xs text-slate">
-          Pick a category to see formats, newspapers and the live rate route. No payment until
-          you approve the proof.
+          Select your category and city to begin. No payment until you approve the proof.
         </p>
 
         <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
           {[
-            "National & regional papers",
-            "Free drafting & translation",
-            "Proof after print",
+            "Easy Online Booking",
+            "Multiple Newspaper Options",
+            "Customer Assistance",
           ].map((item) => (
             <li key={item} className="inline-flex items-center gap-2 text-charcoal">
               <FaCheckCircle className="h-4 w-4 shrink-0 text-maroon" aria-hidden />

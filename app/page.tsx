@@ -9,6 +9,7 @@ import {
   CostAndTiming,
   HomeCategoryLinks,
   HowItWorks,
+  NameChangeCta,
   RatesCta,
   ServiceHighlights,
   StatutoryNotices,
@@ -33,22 +34,26 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Book Newspaper Ads Online — National & Regional Papers",
+  title: "Book Newspaper Advertisements Online Across India",
   description:
-    "Book classified and display ads in Indian newspapers online — name change, property, obituary, lost & found and statutory notices, in any city and any language.",
+    "Book newspaper advertisements online across India — name change, lost & found, public notice, recruitment, matrimonial, remembrance and obituary ads in leading English, Hindi and regional newspapers.",
   path: "/",
   image: "/og/ad2print-1200x630.png",
   imageAlt:
-    "Book newspaper ads online with AD2PRINT — choose a category, newspaper and city, then publish with proof.",
+    "Book newspaper advertisements online with AD2PRINT — choose your category, newspaper and city, then publish with proof.",
   keywords: [
-    "book newspaper ads online",
+    "book newspaper advertisements online",
     "newspaper advertisement booking India",
     "classified ads online",
     "newspaper ad rates",
     "name change newspaper ad",
-    "property classified ad",
-    "obituary newspaper ad",
     "lost and found newspaper ad",
+    "public notice newspaper",
+    "recruitment newspaper ad",
+    "matrimonial newspaper ad",
+    "remembrance newspaper ad",
+    "obituary newspaper ad",
+    "property classified ad",
     "statutory notice newspaper",
     "regional language newspaper ads",
     "AD2PRINT",
@@ -57,27 +62,48 @@ export const metadata: Metadata = pageMeta({
 
 const HOME_HOW_TO_STEPS = [
   {
-    name: "Choose a category",
-    text: "Pick name change, property, obituary, lost & found, a statutory notice or another newspaper ad category.",
+    name: "Select advertisement category",
+    text: "Choose Name Change, Public Notice or another service.",
   },
   {
-    name: "Pick the newspaper and city",
-    text: "Choose the national or regional paper and the city edition that reaches the readers you need.",
+    name: "Choose your city",
+    text: "Select your preferred publication city.",
   },
   {
-    name: "Draft or upload the matter",
-    text: "Write the ad yourself, upload a document, or ask the desk to draft and translate it for free.",
+    name: "Select newspaper",
+    text: "Choose your newspaper and edition.",
   },
   {
-    name: "Approve, pay and publish",
-    text: "Approve the proof, confirm the date and pay online. The ad prints after editorial approval and you get the e-paper proof.",
+    name: "Submit details & make payment",
+    text: "Enter your advertisement and complete payment.",
   },
+  {
+    name: "Get publication confirmation",
+    text: "Receive confirmation and available publication proof.",
+  },
+];
+
+const FEATURED_PAPER_SLUGS: string[] = [
+  "times-of-india",
+  "hindustan-times",
+  "the-hindu",
+  "dainik-jagran",
+  "hindustan",
+  "navbharat-times",
+  "maharashtra-times",
+  "amar-ujala",
 ];
 
 export default function HomePage() {
   const categories = getCategoriesOrdered();
   const cities = getCities();
   const papers = [...getNewspapers()].sort((a, b) => a.name.localeCompare(b.name));
+  const featuredPapers = papers
+    .filter((paper) => FEATURED_PAPER_SLUGS.includes(paper.slug))
+    .sort(
+      (a, b) =>
+        FEATURED_PAPER_SLUGS.indexOf(a.slug) - FEATURED_PAPER_SLUGS.indexOf(b.slug),
+    );
   const rankingCatalog = buildRankingCatalog();
 
   return (
@@ -86,21 +112,21 @@ export default function HomePage() {
         data={[
           webPageJsonLd({
             path: "/",
-            name: "Book Newspaper Ads Online in India",
+            name: "Book Newspaper Advertisements Online Across India",
             description:
-              "Book classified and display ads in Indian newspapers with free drafting, live rates and publication proof.",
+              "Publish name change, lost & found, public notice, recruitment, matrimonial, remembrance and obituary advertisements in leading Indian newspapers.",
           }),
           faqJsonLd(FAQS),
           serviceJsonLd({
             name: "Newspaper advertisement booking",
             description:
-              "Online booking for classified, classified display and main-page display ads in national and regional Indian newspapers, with drafting, translation and publication proof.",
+              "Online booking for newspaper advertisements in national and regional Indian newspapers, with drafting, translation and publication proof.",
             path: "/",
           }),
           howToJsonLd({
-            name: "How to book a newspaper ad online",
+            name: "How to book a newspaper advertisement online",
             description:
-              "Choose a category, newspaper and city, draft the matter, approve the proof and pay online to publish your newspaper advertisement.",
+              "Select a category, choose your city and newspaper, submit the advertisement, make payment and receive publication confirmation.",
             url: absoluteUrl("/"),
             steps: HOME_HOW_TO_STEPS,
           }),
@@ -139,14 +165,34 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="section-kicker">280 newspapers · 15 languages</p>
+              <p className="section-kicker">English, Hindi &amp; regional newspapers</p>
               <h2 className="mt-3 font-display text-3xl text-ink sm:text-5xl">
-                Book any paper — national or regional
+                Choose from Leading Newspapers Across India
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-                Regional and language dailies are where most local ads actually convert. Search
-                yours, filter by language, or open a paper to see its editions and formats.
+                Find the right newspaper for your advertisement. Choose from English, Hindi and
+                regional language newspapers across multiple cities.
               </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {featuredPapers.map((paper) => (
+                  <li key={paper.slug}>
+                    <Link
+                      href={`/newspapers/${paper.slug}`}
+                      className="inline-flex rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-charcoal transition hover:border-maroon/40 hover:text-maroon"
+                    >
+                      {paper.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/newspapers"
+                    className="inline-flex rounded-full border border-maroon/30 bg-maroon/[0.04] px-3 py-1.5 text-xs font-semibold text-maroon transition hover:border-maroon/60"
+                  >
+                    and more
+                  </Link>
+                </li>
+              </ul>
             </div>
             <Link
               href="/newspapers"
@@ -156,7 +202,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8">
+          <p className="mt-7 font-display text-lg leading-snug text-maroon sm:text-xl">
+            Select Your City. Choose Your Newspaper. Book Your Advertisement.
+          </p>
+
+          <div className="mt-6">
             <NewspaperDirectory papers={papers} scrollable maxHeight={620} />
           </div>
         </div>
@@ -167,6 +217,8 @@ export default function HomePage() {
       <HowItWorks />
 
       <WhyChoose />
+
+      <NameChangeCta />
 
       <RatesCta />
 

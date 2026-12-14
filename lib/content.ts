@@ -30,31 +30,31 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    q: "How much does a newspaper ad cost?",
-    a: "It depends on format, category, paper, and edition. Share the newspaper and city with the desk — we confirm the amount, including GST, before you pay.",
+    q: "How can I book a newspaper advertisement?",
+    a: "Choose your advertisement category and city, select the newspaper and edition, submit your ad matter and make the payment online. The desk confirms the publication date and shares the proof after publication.",
   },
   {
-    q: "How do I get my ad published?",
-    a: "Pick your category, choose the paper and city, compose or send your matter, select the publish date, and pay online. You get an invoice, a proof to approve, and the ad runs after editorial approval.",
+    q: "Which newspapers are available in my city?",
+    a: "We work with leading English, Hindi and regional newspapers across cities in India. Share your city and advertisement category and the desk will confirm the available newspapers, editions and publication dates.",
   },
   {
-    q: "What ad formats can I book?",
-    a: "Text classified (plain lines), classified display (boxed with logo or photo), and display ads on main pages. Choose based on budget and how much you need to stand out next to the news.",
+    q: "What are the charges for a Name Change Advertisement?",
+    a: "Name change ads are usually charged per line or per word. The exact amount depends on the newspaper, city edition and number of lines — share your city and paper preference and we will confirm the rate, including GST, before you pay.",
   },
   {
-    q: "Can it run in tomorrow’s paper?",
-    a: "For most editions, an ad booked and approved by about 5 PM can appear the next morning. Weekend editions often fill up early — book a day ahead for the Sunday paper. If it is urgent, call the desk.",
+    q: "Can I publish a Public Notice?",
+    a: "Yes. We publish public notices for lost documents, property matters, name changes, company requirements and other official announcements in the newspaper and edition required.",
   },
   {
-    q: "Will you help write and translate the ad?",
-    a: "Yes. Send a few details — even a photo of handwritten matter — and we draft and translate into Hindi, Bengali, Tamil, Telugu, Malayalam, Gujarati, Marathi, Kannada, and more. You approve a proof before anything prints.",
+    q: "Can I get help with advertisement drafting?",
+    a: "Yes. Send your details — even a photo of handwritten matter — and our team will draft the advertisement in the format the newspaper accepts and translate it into English, Hindi or a regional language. You approve the wording before it is submitted.",
   },
   {
-    q: "Which newspaper should I choose?",
-    a: "Match the paper to your reader. National English titles give prestige and metro reach; regional language dailies often deliver better response for property, local business, and notices.",
+    q: "When will I receive publication proof?",
+    a: "Once the advertisement is published, we share the e-paper page or publication proof for the edition, usually on the same day. A hard copy can be arranged on request where available.",
   },
   {
-    q: "Can I book more than one paper together?",
-    a: "Yes. Add multiple newspapers in one order, pay once, and track them together. Useful when you need both a national and a regional edition.",
+    q: "Do you provide Gazette-related assistance?",
+    a: "We assist with the newspaper advertisement that is commonly required before a Gazette application. We do not issue or process Gazette notifications, but our desk can guide you on the newspaper notice usually needed for your file.",
   },
 ] as const;
