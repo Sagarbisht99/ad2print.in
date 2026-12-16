@@ -5189,21 +5189,6 @@
     },
     {
       "slugs": [
-        "times-of-india",
-        "punyanagari"
-      ],
-      "label": "Times of India (English) + PunyaNagri (Marathi)",
-      "rate": 799,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 653,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 878.9
-    },
-    {
-      "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
