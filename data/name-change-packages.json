@@ -5261,48 +5261,6 @@
       "sourceId": 33,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 539
-    },
-    {
-      "slugs": [
-        "lokmat"
-      ],
-      "label": "Lokmat",
-      "rate": 960,
-      "baseLines": 5,
-      "extraLineRate": 192,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 32,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1056
-    },
-    {
-      "slugs": [
-        "pudhari"
-      ],
-      "label": "Pudhari",
-      "rate": 500,
-      "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 31,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 550
-    },
-    {
-      "slugs": [
-        "sakal"
-      ],
-      "label": "Sakal",
-      "rate": 1850,
-      "baseLines": 5,
-      "extraLineRate": 370,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 29,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 2035
     }
   ],
   "Ahmednagar": [
