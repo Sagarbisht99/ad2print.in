@@ -10,21 +10,34 @@ const nameSchema = z
   .regex(/^[a-zA-Z][a-zA-Z .'-]*$/, "Name can only contain letters");
 
 const emailSchema = z
-  .email("Enter a valid email")
+  .email("Enter a valid email address")
   .max(160, "Email is too long")
   .transform((value) => value.trim().toLowerCase());
+
+export const MOBILE_FORMAT_ERROR = "Enter a valid 10-digit Indian mobile number";
+export const EMAIL_FORMAT_ERROR = "Enter a valid email address";
+
+export function normalizeMobile(value: string) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("91") && digits.length === 12) digits = digits.slice(2);
+  if (digits.startsWith("0") && digits.length === 11) digits = digits.slice(1);
+  return digits;
+}
+
+export function isValidIndianMobile(value: string) {
+  return /^[6-9]\d{9}$/.test(normalizeMobile(value));
+}
+
+export function isValidEmail(value: string) {
+  return emailSchema.safeParse(value).success;
+}
 
 const mobileSchema = z
   .string()
   .trim()
   .min(1, "Enter your mobile number")
-  .transform((value) => {
-    let digits = value.replace(/\D/g, "");
-    if (digits.startsWith("91") && digits.length === 12) digits = digits.slice(2);
-    if (digits.startsWith("0") && digits.length === 11) digits = digits.slice(1);
-    return digits;
-  })
-  .refine((digits) => /^[6-9]\d{9}$/.test(digits), "Enter a valid 10-digit mobile number");
+  .transform(normalizeMobile)
+  .refine((digits) => /^[6-9]\d{9}$/.test(digits), MOBILE_FORMAT_ERROR);
 
 const messageSchema = z
   .string()

@@ -14,7 +14,12 @@ import {
 } from "@/lib/datalayer";
 import type { Newspaper } from "@/lib/data";
 import { postEnquiry } from "@/lib/enquiry-api";
-import { parseEnquiry, type EnquiryFieldErrors } from "@/lib/enquiry-schema";
+import {
+  isValidEmail,
+  isValidIndianMobile,
+  parseEnquiry,
+  type EnquiryFieldErrors,
+} from "@/lib/enquiry-schema";
 import {
   calculateNameChangeLineQuote,
   NAME_CHANGE_CHARS_PER_LINE,
@@ -69,11 +74,10 @@ type GuardianKind = "father" | "mother" | "husband";
 type AgeGroup = "adult" | "minor";
 type Lang = "english" | "hindi";
 
-const SAMPLE = {
-  oldName: "Sagar Singh",
-  newName: "Sagar Singh Bisht",
-  guardian: "Raghuvir Singh",
-  address: "Your locality, City - Pincode",
+const PLACEHOLDER = {
+  oldName: "Previous name",
+  newName: "New name",
+  address: "House no., street, city, pincode",
 };
 
 const inputClass =
@@ -158,9 +162,15 @@ export function NoticeBuilder({
     status.kind === "saving" || status.kind === "paying" || status.kind === "verifying";
 
   const generatedNotice = useMemo(() => {
-    const oldN = oldName.trim() || SAMPLE.oldName;
-    const newN = newName.trim() || SAMPLE.newName;
-    const addr = address.trim() || edition || SAMPLE.address;
+    const oldN = oldName.trim();
+    const newN = newName.trim();
+    const addr = address.trim() || edition || "";
+    const guard = guardian.trim();
+
+    // Don't show a sample person's notice by default — wait until the user
+    // fills the required details so the preview stays generic and empty.
+    if (!oldN || !newN || !guard || !addr) return "";
+
     // Delhi editions require the "for all purposes" wording; other cities keep
     // the shorter notice. Applied only to the auto-generated matter — the user
     // can still edit the ad matter directly.
@@ -169,7 +179,7 @@ export function NoticeBuilder({
     const hindiPurpose = includePurpose ? ", सभी प्रयोजनों के लिए" : "";
 
     if (isMinor) {
-      const parent = guardian.trim() || SAMPLE.guardian;
+      const parent = guard;
       const child = childNoun(gender, lang);
 
       if (lang === "hindi") {
@@ -178,8 +188,6 @@ export function NoticeBuilder({
 
       return `I, ${parent}, R/o ${addr}, have changed my minor ${child}'s name from ${oldN} to ${newN}${englishPurpose}.`;
     }
-
-    const guard = guardian.trim() || SAMPLE.guardian;
 
     if (lang === "hindi") {
       return `मैं, ${oldN}, ${rel.short} ${guard}, निवासी ${addr}, ने अपना नाम बदलकर ${newN} रख लिया है${hindiPurpose}।`;
@@ -278,11 +286,61 @@ export function NoticeBuilder({
     setCouponError("");
   }
 
+  function updateMobile(raw: string) {
+    const digits = raw.replace(/\D/g, "").slice(0, 10);
+    setContact((c) => ({ ...c, mobile: digits }));
+    setFieldErrors((f) => ({
+      ...f,
+      mobile: f.mobile
+        ? /^[6-9]\d{9}$/.test(digits)
+          ? undefined
+          : "Enter a valid 10-digit Indian mobile number"
+        : undefined,
+    }));
+  }
+
+  function validateMobile() {
+    const value = contact.mobile.trim();
+    if (!value) {
+      setFieldErrors((f) => ({ ...f, mobile: "Enter your mobile number" }));
+      return;
+    }
+    if (!isValidIndianMobile(value)) {
+      setFieldErrors((f) => ({
+        ...f,
+        mobile: "Enter a valid 10-digit Indian mobile number",
+      }));
+      return;
+    }
+    setFieldErrors((f) => ({ ...f, mobile: undefined }));
+  }
+
+  function updateEmail(value: string) {
+    setContact((c) => ({ ...c, email: value }));
+    setFieldErrors((f) => ({
+      ...f,
+      email: f.email ? (isValidEmail(value) ? undefined : "Enter a valid email address") : undefined,
+    }));
+  }
+
+  function validateEmail() {
+    const value = contact.email.trim();
+    if (!value) {
+      setFieldErrors((f) => ({ ...f, email: "Enter your email address" }));
+      return;
+    }
+    if (!isValidEmail(value)) {
+      setFieldErrors((f) => ({ ...f, email: "Enter a valid email address" }));
+      return;
+    }
+    setFieldErrors((f) => ({ ...f, email: undefined }));
+  }
+
   async function submit() {
     setError("");
 
     if (!oldName.trim() || !newName.trim() || !address.trim()) {
-      setError("Please fill the old name, new name and address.");
+      setError("Please fill the previous name, new name and address.");
       return;
     }
 
@@ -340,8 +398,10 @@ export function NoticeBuilder({
         ? `Coupon: ${appliedCoupon.code} (-${formatInr(payablePricing.discountPaise ?? 0)})`
         : "",
       payablePricing ? `Total payable: ${formatInr(payablePricing.totalPaise)}` : "",
-      isMinor ? "Age group: Below 18 years" : "Age group: Above 18 years",
-      isMinor ? `Child's old name: ${details.oldName}` : `Old name: ${details.oldName}`,
+      isMinor
+        ? "Applicant type / Age category: Minor (Below 18 years)"
+        : "Applicant type / Age category: Adult (18+ years)",
+      isMinor ? `Child's previous name: ${details.oldName}` : `Previous name: ${details.oldName}`,
       isMinor ? `Child's new name: ${details.newName}` : `New name: ${details.newName}`,
       `Gender: ${gender === "female" ? "Female" : "Male"}`,
       relationLine,
@@ -546,13 +606,13 @@ export function NoticeBuilder({
         <div className="mt-6 space-y-4">
           <fieldset>
             <legend className="mb-1.5 text-[15px] font-bold text-ink">
-              Advertisement for <span className="text-maroon">*</span>
+              Applicant type / Age category <span className="text-maroon">*</span>
             </legend>
             <div className="flex flex-wrap gap-5 text-sm text-ink">
               <Radio
                 checked={ageGroup === "adult"}
                 onChange={() => setAgeGroup("adult")}
-                label="Above 18 Years"
+                label="Adult (18+ years)"
               />
               <Radio
                 checked={ageGroup === "minor"}
@@ -560,7 +620,7 @@ export function NoticeBuilder({
                   setAgeGroup("minor");
                   if (guardianKind === "husband") setGuardianKind("father");
                 }}
-                label="Below 18 Years"
+                label="Minor (Below 18 years)"
               />
             </div>
             <p className="mt-1.5 text-[13px] text-charcoal">
@@ -570,11 +630,11 @@ export function NoticeBuilder({
             </p>
           </fieldset>
 
-          <Field label={isMinor ? "Child's old name" : "Old name"} required>
+          <Field label={isMinor ? "Child's previous name" : "Previous name"} required>
             <input
               value={oldName}
               onChange={(e) => setOldName(e.target.value)}
-              placeholder={SAMPLE.oldName}
+              placeholder={PLACEHOLDER.oldName}
               maxLength={80}
               className={inputClass}
             />
@@ -583,7 +643,7 @@ export function NoticeBuilder({
             <input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              placeholder={SAMPLE.newName}
+              placeholder={PLACEHOLDER.newName}
               maxLength={80}
               className={inputClass}
             />
@@ -626,7 +686,7 @@ export function NoticeBuilder({
             <input
               value={guardian}
               onChange={(e) => setGuardian(e.target.value)}
-              placeholder={SAMPLE.guardian}
+              placeholder={guardianFieldLabel(guardianKind)}
               maxLength={80}
               aria-label={guardianFieldLabel(guardianKind)}
               className={`${inputClass} mt-3`}
@@ -637,38 +697,38 @@ export function NoticeBuilder({
             <textarea
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              placeholder={booking?.city || SAMPLE.address}
+              placeholder={PLACEHOLDER.address}
               maxLength={200}
               rows={4}
               className={`${inputClass} resize-y`}
             />
           </Field>
 
-          <Field label="Mobile no." required error={fieldErrors.mobile}>
+          <Field label="Mobile Number" required error={fieldErrors.mobile}>
             <input
               value={contact.mobile}
-              onChange={(e) => {
-                setContact((c) => ({ ...c, mobile: e.target.value }));
-                setFieldErrors((f) => ({ ...f, mobile: undefined }));
-              }}
+              onChange={(e) => updateMobile(e.target.value)}
+              onBlur={validateMobile}
               type="tel"
               inputMode="numeric"
               autoComplete="tel"
-              maxLength={14}
+              placeholder="10-digit mobile number"
+              maxLength={10}
+              aria-invalid={Boolean(fieldErrors.mobile)}
               className={`${inputClass} ${fieldErrors.mobile ? "border-maroon" : ""}`}
             />
           </Field>
 
-          <Field label="Email-id" required error={fieldErrors.email}>
+          <Field label="Email address" required error={fieldErrors.email}>
             <input
               value={contact.email}
-              onChange={(e) => {
-                setContact((c) => ({ ...c, email: e.target.value }));
-                setFieldErrors((f) => ({ ...f, email: undefined }));
-              }}
+              onChange={(e) => updateEmail(e.target.value)}
+              onBlur={validateEmail}
               type="email"
               autoComplete="email"
+              placeholder="name@example.com"
               maxLength={160}
+              aria-invalid={Boolean(fieldErrors.email)}
               className={`${inputClass} ${fieldErrors.email ? "border-maroon" : ""}`}
             />
           </Field>
@@ -684,7 +744,7 @@ export function NoticeBuilder({
             />
           </Field>
           <p className="text-[13px] leading-relaxed text-charcoal">
-            (Next Day Booking is accepted till 5:00 PM)
+            Next-day publication deadline: 5:00 PM
           </p>
 
           <p className="text-[13px] leading-relaxed text-charcoal">
@@ -840,8 +900,8 @@ export function NoticeBuilder({
             <dl className="mt-5 text-sm">
               <SummaryRow label="Date of Release" value={formatDate(releaseDate)} />
               <SummaryRow label="Name" value={newName.trim() || oldName.trim() || "—"} />
-              <SummaryRow label="Email" value={contact.email || "—"} />
-              <SummaryRow label="Phone No." value={contact.mobile || "—"} />
+              <SummaryRow label="Email address" value={contact.email || "—"} />
+              <SummaryRow label="Mobile Number" value={contact.mobile || "—"} />
               {pricing ? (
                 <>
                   <SummaryRow

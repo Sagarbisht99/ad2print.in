@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import {
+  isValidEmail,
+  isValidIndianMobile,
   parseEnquiry,
   type EnquiryFieldErrors,
   type EnquiryInput,
@@ -123,8 +125,31 @@ export function EnquiryForm({
             type="tel"
             inputMode="numeric"
             autoComplete="tel"
-            maxLength={14}
-            onChange={() => clearField("mobile")}
+            placeholder="10-digit mobile number"
+            maxLength={10}
+            aria-invalid={Boolean(fields.mobile)}
+            onChange={(e) => {
+              const next = e.currentTarget.value.replace(/\D/g, "").slice(0, 10);
+              e.currentTarget.value = next;
+              setFields((prev) => ({
+                ...prev,
+                mobile: prev.mobile
+                  ? /^[6-9]\d{9}$/.test(next)
+                    ? undefined
+                    : "Enter a valid 10-digit Indian mobile number"
+                  : undefined,
+              }));
+              setError("");
+            }}
+            onBlur={(e) => {
+              const value = e.currentTarget.value.trim();
+              if (value && !isValidIndianMobile(value)) {
+                setFields((prev) => ({
+                  ...prev,
+                  mobile: "Enter a valid 10-digit Indian mobile number",
+                }));
+              }
+            }}
             className={`${compact ? compactFieldClass : fieldClass} ${fields.mobile ? errorClass : ""}`}
           />
         </Field>
@@ -134,8 +159,19 @@ export function EnquiryForm({
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="name@example.com"
           maxLength={160}
+          aria-invalid={Boolean(fields.email)}
           onChange={() => clearField("email")}
+          onBlur={(e) => {
+            const value = e.currentTarget.value.trim();
+            if (value && !isValidEmail(value)) {
+              setFields((prev) => ({
+                ...prev,
+                email: "Enter a valid email address",
+              }));
+            }
+          }}
           className={`${compact ? compactFieldClass : fieldClass} ${fields.email ? errorClass : ""}`}
         />
       </Field>
