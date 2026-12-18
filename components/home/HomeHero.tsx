@@ -127,7 +127,7 @@ export function HomeHero() {
             </a>
           </div>
 
-          <p className="mt-3 text-xs text-slate">Desk open 9 AM – 9 PM, all days.</p>
+          <p className="mt-3 text-xs text-slate">Desk open 10 AM – 7 PM, all days.</p>
         </div>
 
         <div>

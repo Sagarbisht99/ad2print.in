@@ -6,7 +6,7 @@ export const SITE = {
   email: "info@ad2print.in",
   gstin: "09GKOPP2232M1ZI",
   address: "SRA -93C, SHIPRA RIVIERA GYAN KHAND 3 INDIRAPURAM GHAZIABAD, U.P.-201014",
-  hours: "Desk support: 9:00 AM – 9:00 PM IST, all days",
+  hours: "Desk support: 10:00 AM – 7:00 PM IST, all days",
   cutoff: "Most editions close around 5:00–6:00 PM for next-day print",
   tagline:
     "Book newspaper advertisements online across India — your advertisement, your newspaper, your choice.",

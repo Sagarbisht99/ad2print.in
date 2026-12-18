@@ -138,7 +138,7 @@ export function organizationJsonLd() {
       longitude: 77.3708,
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
-    openingHours: "Mo-Su 09:00-21:00",
+    openingHours: "Mo-Su 10:00-19:00",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -151,8 +151,8 @@ export function organizationJsonLd() {
           "Saturday",
           "Sunday",
         ],
-        opens: "09:00",
-        closes: "21:00",
+        opens: "10:00",
+        closes: "19:00",
       },
     ],
     areaServed: {

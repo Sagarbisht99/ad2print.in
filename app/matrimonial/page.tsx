@@ -317,7 +317,7 @@ export default function MatrimonialPage() {
               >
                 {SITE.phone}
               </a>{" "}
-              · desk open 9 AM – 9 PM, all days.
+              · desk open 10 AM – 7 PM, all days.
             </p>
           </div>
 
