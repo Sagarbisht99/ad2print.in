@@ -4,35 +4,14 @@ import {
   HeroAdLauncher,
   type HeroLauncherCity,
 } from "@/components/home/HeroAdLauncher";
-import {
-  getNameChangeCities,
-  getNameChangePackages,
-  getNewspapersByCity,
-  slugifyCity,
-} from "@/lib/data";
+import { getNameChangeCities, slugifyCity } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
 function buildLauncherCities(): HeroLauncherCity[] {
-  return getNameChangeCities()
-    .map((city) => {
-      const packages = getNameChangePackages(city);
-      const options = packages.length
-        ? packages.map((pkg) => ({
-            id: pkg.id,
-            label: `${pkg.label}${pkg.rate ? ` · ₹${pkg.rate.toLocaleString("en-IN")}` : ""}`,
-            slugs: pkg.slugs,
-            rate: pkg.rate,
-          }))
-        : getNewspapersByCity(city)
-            .slice(0, 10)
-            .map((paper) => ({
-              id: paper.slug,
-              label: `${paper.name} (${paper.language})`,
-              slugs: [paper.slug],
-            }));
-      return { name: city, slug: slugifyCity(city), options };
-    })
-    .filter((city) => city.options.length > 0);
+  return getNameChangeCities().map((city) => ({
+    name: city,
+    slug: slugifyCity(city),
+  }));
 }
 
 export function HomeHero() {
