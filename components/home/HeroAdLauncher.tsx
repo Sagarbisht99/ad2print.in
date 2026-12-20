@@ -18,18 +18,18 @@ const fieldClass =
   "h-11 w-full cursor-pointer appearance-none rounded-lg border border-white/20 bg-white pl-10 pr-8 text-sm font-medium text-ink outline-none transition focus:border-maroon/50 focus:ring-2 focus:ring-maroon/30";
 
 export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
-  const [citySlug, setCitySlug] = useState(cities[0]?.slug ?? "");
+  const [citySlug, setCitySlug] = useState("");
 
-  const city = cities.find((item) => item.slug === citySlug) ?? cities[0];
+  const city = cities.find((item) => item.slug === citySlug);
 
-  if (!city) return null;
+  if (cities.length === 0) return null;
 
   return (
     <div className="relative z-10 rounded-2xl border border-white/10 bg-[linear-gradient(135deg,#1a1a1a_0%,#2b2e33_100%)] p-4 shadow-[0_24px_60px_rgba(26,26,26,0.28)] sm:p-5">
       <div className="flex items-center gap-2.5">
         <FaMapMarkerAlt className="h-4 w-4 text-maroon-soft sm:h-5 sm:w-5" aria-hidden />
         <h2 className="font-display text-lg text-white sm:text-xl">
-          Book Your Newspaper Advertisement
+          Book Your Change of Name Advertisement
         </h2>
       </div>
       <p className="mt-1 text-xs text-white/80 sm:text-sm">
@@ -44,7 +44,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
               aria-hidden
             />
             <select
-              value={city.slug}
+              value={citySlug}
               onChange={(event) => setCitySlug(event.target.value)}
               className={fieldClass}
             >
@@ -65,7 +65,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
         </div>
 
         <Link
-          href={`/name-change/${city.slug}`}
+          href={city ? `/name-change/${city.slug}` : "/change-my-name"}
           className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-maroon px-6 text-sm font-bold text-white shadow-[0_8px_20px_rgba(200,16,46,0.35)] transition hover:bg-maroon-deep sm:w-auto"
         >
           Explore Packages <FaArrowRight className="h-3.5 w-3.5" aria-hidden />
