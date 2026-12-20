@@ -18,7 +18,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <CategoryEnquiryProvider>
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <div className="pb-9">
+        <Footer />
+      </div>
       <FloatingActions />
     </CategoryEnquiryProvider>
   );
