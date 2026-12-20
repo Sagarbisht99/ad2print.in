@@ -29,7 +29,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
       <div className="flex items-center gap-2.5">
         <FaMapMarkerAlt className="h-4 w-4 text-maroon-soft sm:h-5 sm:w-5" aria-hidden />
         <h2 className="font-display text-lg text-white sm:text-xl">
-          Book Your Change of Name Advertisement
+          Book Your Name Change Advertisement
         </h2>
       </div>
       <p className="mt-1 text-xs text-white/80 sm:text-sm">
