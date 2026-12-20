@@ -32,7 +32,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
       </div>
       <h2 className="mt-2 font-display text-xl text-ink sm:text-2xl">Select your city</h2>
       <p className="mt-1 text-xs leading-relaxed text-charcoal sm:text-sm">
-        Pick your city and browse every newspaper edition available there.
+        Pick your city and explore the packages available there.
       </p>
 
       <label className="mt-5 block">
@@ -66,7 +66,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
         href={`/name-change/${city.slug}`}
         className="mt-5 flex w-full items-center justify-between gap-2 rounded-xl bg-maroon px-4 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-maroon-deep"
       >
-        All {city.name} newspapers <FaArrowRight className="h-3 w-3" aria-hidden />
+        Explore packages <FaArrowRight className="h-3 w-3" aria-hidden />
       </Link>
 
       <p className="mt-3 text-[10px] leading-relaxed text-slate">
