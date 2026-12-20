@@ -733,7 +733,7 @@ export function NoticeBuilder({
             />
           </Field>
 
-          <Field label="Release Date / (प्रकाशन की तारीख)" required>
+          <Field label="Date of Release" required>
             <input
               value={releaseDate}
               onChange={(e) => setReleaseDate(e.target.value)}
