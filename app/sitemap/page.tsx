@@ -28,7 +28,6 @@ export default function SitemapPage() {
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { href: "/", label: "Home" },
-            { href: "/change-my-name", label: "Change my name newspaper ad" },
             { href: "/newspapers", label: "Newspaper directory" },
             { href: "/categories", label: "Categories" },
             { href: "/about", label: "About" },

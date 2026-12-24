@@ -72,13 +72,15 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
     };
   }, [anyOpen, close]);
 
-  // Matrimonial has no dedicated page — any click on a matrimonial link opens
-  // the enquiry form popup instead of navigating.
+  // Matrimonial and Change of Name have no dedicated landing pages — any click
+  // on their links opens the enquiry form popup instead of navigating.
   useEffect(() => {
-    const matrimonialPaths = new Set([
-      "/matrimonial",
-      "/matrimonial/book",
-      "/categories/matrimonial",
+    const popupPaths = new Map<string, string>([
+      ["/matrimonial", "matrimonial"],
+      ["/matrimonial/book", "matrimonial"],
+      ["/categories/matrimonial", "matrimonial"],
+      ["/change-my-name", "change-of-name"],
+      ["/categories/change-of-name", "change-of-name"],
     ]);
 
     function onDocumentClick(event: MouseEvent) {
@@ -98,29 +100,36 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
       const href = anchor?.getAttribute("href");
       if (!href) return;
 
+      let categorySlug: string | undefined;
       try {
         const url = new URL(href, window.location.origin);
         if (url.origin !== window.location.origin) return;
         const pathname = url.pathname.replace(/\/$/, "") || "/";
-        if (!matrimonialPaths.has(pathname)) return;
+        categorySlug = popupPaths.get(pathname);
+        if (!categorySlug) return;
       } catch {
         return;
       }
 
       event.preventDefault();
-      openCategory("matrimonial");
+      openCategory(categorySlug);
     }
 
     document.addEventListener("click", onDocumentClick, true);
     return () => document.removeEventListener("click", onDocumentClick, true);
   }, [openCategory]);
 
-  // Old /matrimonial URLs redirect here with ?matrimonial=1 so the popup opens.
+  // Old page URLs redirect here with ?enquiry=... so the popup opens.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const wantsMatrimonial =
-      params.get("matrimonial") === "1" || params.get("enquiry") === "matrimonial";
-    if (!wantsMatrimonial) return;
+    const enquiry = params.get("enquiry");
+    const openSlug =
+      enquiry === "matrimonial" || enquiry === "change-of-name"
+        ? enquiry
+        : params.get("matrimonial") === "1"
+          ? "matrimonial"
+          : null;
+    if (!openSlug) return;
 
     params.delete("matrimonial");
     params.delete("enquiry");
@@ -131,7 +140,7 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
       `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
     );
 
-    const timer = window.setTimeout(() => openCategory("matrimonial"), 0);
+    const timer = window.setTimeout(() => openCategory(openSlug), 0);
     return () => window.clearTimeout(timer);
   }, [openCategory]);
 
@@ -175,17 +184,27 @@ function CategoryEnquiryModal({
   category: string;
   onClose: () => void;
 }) {
-  const isMatrimonial = category.toLowerCase() === "matrimonial";
+  const normalized = category.toLowerCase();
+  const isMatrimonial = normalized === "matrimonial";
+  const isNameChange = normalized === "change of name";
 
   return (
     <EnquiryModalShell
       onClose={onClose}
       labelledBy="category-enquiry-modal-title"
-      title={isMatrimonial ? "Book Matrimonial Ad" : `Enquire for ${category}`}
+      title={
+        isMatrimonial
+          ? "Book Matrimonial Ad"
+          : isNameChange
+            ? "Book Change of Name Ad"
+            : `Enquire for ${category}`
+      }
       description={
         isMatrimonial
           ? "Share your requirement — the desk will reply with matrimonial packages, wording help and the next available publication date."
-          : "Name, mobile, email, and message — we reply with the paper, wording, and next steps."
+          : isNameChange
+            ? "Share your requirement — the desk will reply with newspaper options, packages, wording help and the next available publication date."
+            : "Name, mobile, email, and message — we reply with the paper, wording, and next steps."
       }
     >
       <EnquiryForm
@@ -197,7 +216,9 @@ function CategoryEnquiryModal({
         defaultMessage={
           isMatrimonial
             ? "I want to book a matrimonial ad. Please share the packages and next steps."
-            : `I want to book a ${category} ad.`
+            : isNameChange
+              ? "I want to book a change of name ad. Please share the newspaper options and next steps."
+              : `I want to book a ${category} ad.`
         }
       />
     </EnquiryModalShell>
