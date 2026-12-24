@@ -4,13 +4,9 @@ import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import {
   FaArrowRight,
-  FaBolt,
-  FaLock,
   FaMapMarkerAlt,
-  FaNewspaper,
   FaSearch,
   FaShieldAlt,
-  FaStar,
   FaWhatsapp,
 } from "react-icons/fa";
 import { cityDisplayName } from "@/lib/city-images";
@@ -37,29 +33,7 @@ const TRENDING_CITIES = [
   { city: "Pune", label: "Pune" },
   { city: "Hyderabad", label: "Hyderabad" },
   { city: "Kolkata", label: "Kolkata" },
-];
-
-const HERO_HIGHLIGHTS = [
-  {
-    icon: FaStar,
-    title: "Commonly Used For",
-    subtitle: "(Passport, Gazette, Banks)",
-  },
-  {
-    icon: FaNewspaper,
-    title: "150+ Leading National",
-    subtitle: "& Regional Newspapers",
-  },
-  {
-    icon: FaBolt,
-    title: "Quick 3-Step Booking",
-    subtitle: "& Instant E-Receipt",
-  },
-  {
-    icon: FaLock,
-    title: "Safe & Secure",
-    subtitle: "Government Compliant",
-  },
+  { city: "Chennai", label: "Chennai" },
 ];
 
 const HERO_STEPS = [
@@ -237,33 +211,6 @@ export function CitySearchHero({
                 </span>
               </span>
             ))}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-start justify-center gap-x-3 gap-y-3 sm:gap-x-4">
-            {HERO_HIGHLIGHTS.map((highlight, index) => {
-              const Icon = highlight.icon;
-              return (
-                <div key={highlight.title} className="flex items-start gap-3 sm:gap-4">
-                  {index > 0 ? (
-                    <span
-                      aria-hidden
-                      className="mt-1 hidden h-8 w-px shrink-0 bg-line sm:block"
-                    />
-                  ) : null}
-                  <span className="inline-flex items-start gap-1.5 text-left">
-                    <Icon className="mt-0.5 h-3 w-3 shrink-0 text-maroon" aria-hidden />
-                    <span>
-                      <span className="block text-[10px] font-bold leading-tight text-ink sm:text-[11px]">
-                        {highlight.title}
-                      </span>
-                      <span className="mt-0.5 block text-[9px] leading-tight text-charcoal sm:text-[10px]">
-                        {highlight.subtitle}
-                      </span>
-                    </span>
-                  </span>
-                </div>
-              );
-            })}
           </div>
 
           <form
