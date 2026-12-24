@@ -220,9 +220,24 @@ export function CitySearchHero({
             Ad Online
           </h1>
 
-          <p className="mt-2 text-xs font-medium text-slate-deep sm:text-sm md:text-base">
-            Choose your city. Select a newspaper. Make payment online.
-          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6">
+            {HERO_STEPS.map((step, index) => (
+              <span key={step} className="inline-flex items-center gap-1.5">
+                <span className="font-display text-base font-extrabold leading-none text-ink sm:text-lg">
+                  {index + 1}
+                </span>
+                <span
+                  aria-hidden
+                  className="text-[9px] leading-none text-ink sm:text-[10px]"
+                >
+                  ▶
+                </span>
+                <span className="font-display text-xs font-bold leading-tight text-maroon sm:text-sm lg:text-base">
+                  {step}
+                </span>
+              </span>
+            ))}
+          </div>
 
           <div className="mt-4 flex flex-wrap items-start justify-center gap-x-3 gap-y-3 sm:gap-x-4">
             {HERO_HIGHLIGHTS.map((highlight, index) => {
@@ -299,24 +314,6 @@ export function CitySearchHero({
             ))}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line/60 pt-4 sm:gap-x-6">
-            {HERO_STEPS.map((step, index) => (
-              <span key={step} className="inline-flex items-center gap-1.5">
-                <span className="font-display text-base font-extrabold leading-none text-ink sm:text-lg">
-                  {index + 1}
-                </span>
-                <span
-                  aria-hidden
-                  className="text-[9px] leading-none text-ink sm:text-[10px]"
-                >
-                  ▶
-                </span>
-                <span className="font-display text-xs font-bold leading-tight text-maroon sm:text-sm lg:text-base">
-                  {step}
-                </span>
-              </span>
-            ))}
-          </div>
         </div>
 
         <div className="relative mt-7 flex items-center justify-center sm:mt-8">
