@@ -621,7 +621,7 @@ export function NoticeBuilder({
     <div id="compose-fields" className="mx-auto w-full max-w-4xl min-w-0 scroll-mt-24">
       <div>
         <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-          Compose Your Name Change Ad
+          Draft Your Name Change Ad
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
           Fill in the details below. Your legal advertisement matter updates automatically in the
