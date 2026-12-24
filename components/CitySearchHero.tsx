@@ -34,9 +34,9 @@ const TRENDING_CITIES = [
 ];
 
 const HERO_HIGHLIGHTS = [
-  "100% Accepted by Passport & Govt Offices",
-  "Book in Top National & Regional Newspapers",
-  "3 Easy Steps • Same-Day Print",
+  "Trusted by Thousands",
+  "Easy Online Booking",
+  "Multiple Newspaper Options",
 ];
 
 function heroCityName(city: string) {
