@@ -28,7 +28,7 @@ const POPULAR_CITY_ORDER = POPULAR_CITY_ROWS.flat();
 
 const HERO_STEPS = [
   "Choose Your City",
-  "Choose Newspaper",
+  "Select Newspaper",
   "Fill Your Details",
   "Make The Payment Online",
 ];
