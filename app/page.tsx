@@ -4,6 +4,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, FaqSection } from "@/components/home/FaqSection";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeRatePanel } from "@/components/home/HomeRatePanel";
 import {
   CategoryGrid,
   CostAndTiming,
@@ -19,7 +20,12 @@ import {
 import { NewspaperDirectory } from "@/components/home/NewspaperDirectory";
 import { PaperRanking } from "@/components/home/PaperRanking";
 import { Testimonials } from "@/components/home/Testimonials";
-import { getCategoriesOrdered, getNewspapers } from "@/lib/data";
+import {
+  getCategoriesOrdered,
+  getNameChangeCities,
+  getNameChangePackages,
+  getNewspapers,
+} from "@/lib/data";
 import { getCategoryHref } from "@/lib/category-routes";
 import { buildRankingCatalog } from "@/lib/paper-ranking";
 import { FAQS } from "@/lib/content";
@@ -103,6 +109,11 @@ export default function HomePage() {
         FEATURED_PAPER_SLUGS.indexOf(a.slug) - FEATURED_PAPER_SLUGS.indexOf(b.slug),
     );
   const rankingCatalog = buildRankingCatalog();
+  const homeRatePackages = Object.fromEntries(
+    getNameChangeCities()
+      .map((city) => [city, getNameChangePackages(city).slice(0, 6)] as const)
+      .filter(([, packages]) => packages.length > 0),
+  );
 
   return (
     <>
@@ -145,6 +156,29 @@ export default function HomePage() {
       <HomeHero />
 
       <CategoryGrid />
+
+      {Object.keys(homeRatePackages).length > 0 ? (
+        <section id="packages" className="scroll-mt-24 border-b border-line bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="section-kicker">Popular packages</p>
+                <h2 className="mt-3 font-display text-3xl text-ink sm:text-5xl">
+                  Compare Name-Change Packages
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
+                  Select your city, choose an English + regional newspaper package, and continue
+                  to compose your ad and pay online.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <HomeRatePanel packagesByCity={homeRatePackages} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <CostAndTiming />
 

@@ -74,7 +74,7 @@ export function CitySearchHero({
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10">
         <div className="text-center">
           <h1 className="font-display text-[clamp(1.9rem,5vw,3.15rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
-            Book Your <span className="text-maroon">Newspaper</span> Ad Online
+            Book Your <span className="text-maroon">Name Change</span> Ad Online
           </h1>
           <div className="mx-auto mt-3 flex max-w-3xl items-center gap-3 sm:gap-5">
             <span

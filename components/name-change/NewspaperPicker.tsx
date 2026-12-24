@@ -2,26 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FaCheckCircle, FaTrophy } from "react-icons/fa";
-import { NewspaperLogo } from "@/components/NewspaperWall";
+import { RatePanel, type RateOption } from "@/components/name-change/RatePanel";
 import type { Newspaper } from "@/lib/data";
 import { getNameChangePackages, slugifyCity } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-type Option = {
-  id: string;
-  slugs: string[];
-  label: string;
-  papers: Newspaper[];
-  unit: string;
-  tag?: string;
-  rate?: number;
-  mrp?: number;
-};
-
-function inr(value: number) {
-  return `₹${value.toLocaleString("en-IN")}`;
-}
+type Option = RateOption;
 
 function buildFallbackOptions(papers: Newspaper[]): Option[] {
   const english = papers.filter((p) => p.language === "English");
@@ -31,9 +17,7 @@ function buildFallbackOptions(papers: Newspaper[]): Option[] {
 
   for (let i = 0; i < Math.min(firsts.length, 4); i += 1) {
     const first = firsts[i];
-    const second = regional.length
-      ? (regional[i] ?? regional[0])
-      : papers[i + 1];
+    const second = regional.length ? (regional[i] ?? regional[0]) : papers[i + 1];
     if (!first || !second || second.slug === first.slug) continue;
     const pair = [first, second];
     combos.push({
@@ -121,39 +105,15 @@ export function NewspaperPicker({
   const options = useMemo(() => buildOptions(city, papers), [city, papers]);
   const [selected, setSelected] = useState<string>(options[0]?.id ?? "");
   const [error, setError] = useState("");
-  const [kind, setKind] = useState<"all" | "duo" | "single">("all");
   const pairHint = PAIR_HINTS[city] ?? DEFAULT_PAIR_HINT;
-  const topDealId = options[0]?.id;
-  const bestValue = options
-    .filter((option) => typeof option.rate === "number" && option.rate > 0)
-    .sort((a, b) => (a.rate ?? 0) - (b.rate ?? 0))[0];
-  const visibleOptions = options.filter((option) =>
-    kind === "all" ? true : kind === "duo" ? option.slugs.length > 1 : option.slugs.length === 1,
-  );
-  const hasSingles = options.some((option) => option.slugs.length === 1);
-  const hasDuos = options.some((option) => option.slugs.length > 1);
 
   function toggle(id: string) {
     setError("");
     setSelected(id);
   }
 
-  function chooseKind(next: "all" | "duo" | "single") {
-    setKind(next);
-    const matching = options.filter((option) =>
-      next === "all"
-        ? true
-        : next === "duo"
-          ? option.slugs.length > 1
-          : option.slugs.length === 1,
-    );
-    if (matching.length > 0 && !matching.some((option) => option.id === selected)) {
-      setSelected(matching[0].id);
-    }
-  }
-
-  function proceed() {
-    const option = options.find((item) => item.id === selected);
+  function proceed(optionId = selected) {
+    const option = options.find((item) => item.id === optionId);
     if (!option) {
       setError("Select a newspaper to continue.");
       return;
@@ -165,7 +125,7 @@ export function NewspaperPicker({
 
   return (
     <div>
-      <div className="border border-maroon/25 bg-maroon/8 px-4 py-3 text-sm text-ink">
+      <div className="rounded-xl border border-maroon/25 bg-maroon/8 px-4 py-3 text-sm text-ink">
         {pairHint}
       </div>
 
@@ -179,192 +139,23 @@ export function NewspaperPicker({
       </div>
 
       <div className="mt-6 flex justify-center">
-        <button type="button" onClick={proceed} className="btn-primary w-full sm:w-auto">
+        <button type="button" onClick={() => proceed()} className="btn-primary w-full sm:w-auto">
           Proceed to compose ad →
         </button>
       </div>
       {error ? <p className="mt-2 text-center text-sm text-maroon">{error}</p> : null}
 
-      <div className="mt-6 rounded-2xl border border-line bg-paper/70 p-3 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-              Compare Packages
-            </span>
-            <div
-              role="group"
-              aria-label="Filter packages by newspaper count"
-              className="inline-flex items-center gap-0.5 rounded-full border border-line bg-white p-0.5"
-            >
-              {[
-                ...(hasDuos || !hasSingles ? [{ id: "all" as const, label: "All" }] : []),
-                ...(hasDuos ? [{ id: "duo" as const, label: "Duo" }] : []),
-                ...(hasSingles ? [{ id: "single" as const, label: "Single" }] : []),
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={kind === item.id}
-                  onClick={() => chooseKind(item.id)}
-                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition ${
-                    kind === item.id
-                      ? "bg-maroon text-white"
-                      : "text-charcoal hover:text-maroon"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {bestValue?.rate ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c77a] bg-[#fdf3dd] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#8a5a12]">
-              <FaTrophy className="h-3 w-3 text-[#c4881a]" aria-hidden />
-              Best Value
-              <span className="text-maroon">From {inr(bestValue.rate)}</span>
-            </span>
-          ) : null}
-        </div>
-
-        <div className="mt-5 space-y-4">
-          {visibleOptions.length > 0 ? (
-            visibleOptions.map((option) => {
-              const active = selected === option.id;
-              const isTopDeal = topDealId === option.id;
-
-              return (
-                <div key={option.id} className="relative">
-                  {isTopDeal ? (
-                    <span className="absolute -top-2.5 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-maroon px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_6px_14px_rgba(200,16,46,0.25)]">
-                      Top Deal
-                      <span className="text-white/50">|</span>
-                      <span className="normal-case tracking-normal">Popular package</span>
-                    </span>
-                  ) : null}
-
-                  <div
-                    role="radio"
-                    aria-checked={active}
-                    aria-label={`Select ${option.label}`}
-                    tabIndex={0}
-                    onClick={() => toggle(option.id)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        toggle(option.id);
-                      }
-                    }}
-                    className={`${isTopDeal ? "mt-2.5" : "mt-1"} flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white transition sm:flex-row ${
-                      active
-                        ? "border-maroon/70 shadow-[0_14px_34px_rgba(200,16,46,0.12)]"
-                        : "border-line hover:border-maroon/35 hover:shadow-[0_10px_24px_rgba(26,27,30,0.07)]"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 px-4 py-4 sm:px-5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-display text-base font-bold leading-snug text-ink sm:text-lg">
-                          {option.label}
-                        </p>
-                        {option.tag ? (
-                          <span className="rounded-full border border-maroon/30 bg-maroon/[0.06] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-maroon">
-                            {option.tag}
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="mt-1 text-xs text-charcoal">{option.unit}</p>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-2">
-                        {option.papers.map((paper, index) => (
-                          <span key={paper.slug} className="contents">
-                            {index > 0 ? (
-                              <span className="text-sm font-bold text-charcoal/70" aria-hidden>
-                                +
-                              </span>
-                            ) : null}
-                            <span className="inline-flex h-11 max-w-[9.5rem] items-center justify-center rounded-lg border border-line bg-white px-2.5 shadow-sm sm:h-12 sm:min-w-[8.5rem]">
-                              <NewspaperLogo
-                                paper={paper}
-                                className="h-8 max-w-full object-contain object-center sm:h-9"
-                              />
-                            </span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div
-                      className={`flex shrink-0 items-center justify-between gap-4 border-t px-4 py-3.5 sm:w-44 sm:flex-col sm:justify-center sm:border-l sm:border-t-0 sm:px-5 sm:py-5 ${
-                        active
-                          ? "border-maroon/40 bg-[linear-gradient(150deg,#8a0a1f_0%,#c8102e_100%)] text-white"
-                          : "border-line bg-[#f3f5f7] text-ink"
-                      }`}
-                    >
-                      <div className="text-left sm:text-center">
-                        {option.rate ? (
-                          <p
-                            className={`font-display text-2xl font-bold leading-none sm:text-3xl ${
-                              active ? "text-white" : "text-maroon"
-                            }`}
-                          >
-                            {inr(option.rate)}
-                          </p>
-                        ) : (
-                          <p
-                            className={`text-xs font-semibold ${
-                              active ? "text-white" : "text-charcoal"
-                            }`}
-                          >
-                            Rate on request
-                          </p>
-                        )}
-                        {option.mrp && option.mrp > (option.rate ?? 0) ? (
-                          <p
-                            className={`mt-1 text-[10px] font-semibold line-through ${
-                              active ? "text-white/65" : "text-slate"
-                            }`}
-                          >
-                            {inr(option.mrp)}
-                          </p>
-                        ) : null}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          if (active) {
-                            proceed();
-                          } else {
-                            toggle(option.id);
-                          }
-                        }}
-                        className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-[11px] font-bold transition sm:w-full ${
-                          active
-                            ? "bg-white text-maroon shadow-[0_6px_16px_rgba(26,26,26,0.18)] hover:bg-paper"
-                            : "bg-maroon text-white shadow-[0_6px_16px_rgba(200,16,46,0.24)] hover:bg-maroon-deep"
-                        }`}
-                      >
-                        {active ? "Choose Package" : "Select"}
-                        {active ? (
-                          <FaCheckCircle className="h-3.5 w-3.5" aria-hidden />
-                        ) : null}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })
-          ) : (
-            <p className="rounded-xl border border-dashed border-line bg-white px-4 py-8 text-center text-sm text-charcoal">
-              No packages match this filter.
-            </p>
-          )}
-        </div>
+      <div className="mt-6">
+        <RatePanel
+          options={options}
+          selectedId={selected}
+          onSelect={toggle}
+          onProceed={(id) => proceed(id)}
+        />
       </div>
 
       <div className="mt-6 flex justify-center">
-        <button type="button" onClick={proceed} className="btn-primary w-full sm:w-auto">
+        <button type="button" onClick={() => proceed()} className="btn-primary w-full sm:w-auto">
           Proceed to compose ad →
         </button>
       </div>
@@ -376,14 +167,14 @@ export function NewspaperPicker({
       </p>
 
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="border border-line bg-white px-4 py-4 rounded-xl">
+        <div className="rounded-xl border border-line bg-white px-4 py-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">Passport & Gazette</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal">
             Most offices ask for one English paper and one Hindi paper. Pick the pair that
             matches the language requirement of your office in {city}.
           </p>
         </div>
-        <div className="border border-line bg-white px-4 py-4 rounded-xl">
+        <div className="rounded-xl border border-line bg-white px-4 py-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">Amount</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal">
             Rates shown are the package rate for the first 5 lines. Every extra line — even a
@@ -392,7 +183,7 @@ export function NewspaperPicker({
             date on WhatsApp before publishing.
           </p>
         </div>
-        <div className="border border-line bg-white px-4 py-4 sm:col-span-2 lg:col-span-1 rounded-xl">
+        <div className="rounded-xl border border-line bg-white px-4 py-4 sm:col-span-2 lg:col-span-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">Next step</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal">
             Select a paper, then compose the notice: old name, new name, address and release date.
