@@ -26,16 +26,6 @@ const POPULAR_CITY_ROWS = [
 
 const POPULAR_CITY_ORDER = POPULAR_CITY_ROWS.flat();
 
-const TRENDING_CITIES = [
-  { city: "Delhi", label: "Delhi NCR" },
-  { city: "Mumbai", label: "Mumbai" },
-  { city: "Bangalore", label: "Bengaluru" },
-  { city: "Pune", label: "Pune" },
-  { city: "Hyderabad", label: "Hyderabad" },
-  { city: "Kolkata", label: "Kolkata" },
-  { city: "Chennai", label: "Chennai" },
-];
-
 const HERO_STEPS = [
   "Choose Your City",
   "Choose Newspaper",
@@ -245,21 +235,6 @@ export function CitySearchHero({
               </button>
             </div>
           </form>
-
-          <p className="mt-3 text-[11px] font-medium text-charcoal sm:text-xs">
-            Popular:{" "}
-            {TRENDING_CITIES.map((item, index) => (
-              <span key={item.city}>
-                {index > 0 ? <span className="mx-1 text-charcoal/40">•</span> : null}
-                <Link
-                  href={`${basePath}/${slugifyCity(item.city)}`}
-                  className="font-semibold text-maroon transition hover:underline"
-                >
-                  {item.label}
-                </Link>
-              </span>
-            ))}
-          </p>
 
         </div>
 
