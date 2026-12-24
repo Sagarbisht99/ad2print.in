@@ -75,7 +75,7 @@ export default async function NameChangeCityPage({ params }: Props) {
 
       <div className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <BookingSteps current={2} citySlug={slug} />
+          <BookingSteps current={2} citySlug={slug} city={city} />
           <div className="flex items-center gap-4">
             <Link
               href={`/newspaper-classified/${slug}`}

@@ -11,7 +11,23 @@ import {
   slugifyCity,
 } from "@/lib/data";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+
+const PACKAGE_SHORT_NAMES: Record<string, string> = {
+  "hindustan-times": "HT",
+  hindustan: "Hindustan",
+  "times-of-india": "TOI",
+  "economic-times": "ET",
+  "indian-express": "Indian Express",
+  jansatta: "Jansatta",
+  savera: "Savera",
+};
+
+function shortPackageLabel(papers: Array<{ slug: string; abbr?: string; name: string }>) {
+  return papers
+    .slice(0, 2)
+    .map((paper) => PACKAGE_SHORT_NAMES[paper.slug] ?? paper.abbr ?? paper.name)
+    .join(" + ");
+}
 
 type Props = {
   params: Promise<{ city: string }>;
@@ -64,42 +80,41 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
       />
 
       <div className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <BookingSteps current={3} citySlug={slug} />
-          <p className="text-sm text-charcoal">
-            Need help? Call{" "}
-            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="font-semibold text-maroon">
-              {SITE.phone}
-            </a>
-          </p>
+        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-5">
+          <BookingSteps
+            current={3}
+            citySlug={slug}
+            city={city}
+            packageLabel={shortPackageLabel(selection.papers)}
+          />
         </div>
       </div>
 
-      <nav aria-label="Breadcrumb" className="border-b border-line bg-white/70">
-        <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-4 py-3 text-xs text-charcoal sm:px-6 sm:text-sm">
+      <nav aria-label="Breadcrumb" className="bg-paper/60">
+        <ol className="mx-auto flex max-w-4xl flex-wrap items-center gap-1.5 px-4 py-3 text-xs text-charcoal sm:px-6 sm:text-sm">
           <li>
-            <Link href="/#name-change" className="hover:text-maroon">
-              Name change
+            <Link href="/#home-cities" className="hover:text-maroon">
+              Name Change
             </Link>
           </li>
-          <li aria-hidden className="text-line">
-            /
+          <li aria-hidden className="text-charcoal/40">
+            ›
           </li>
           <li>
             <Link href={`/name-change/${slug}`} className="hover:text-maroon">
-              {city}
+              {city} Edition
             </Link>
           </li>
-          <li aria-hidden className="text-line">
-            /
+          <li aria-hidden className="text-charcoal/40">
+            ›
           </li>
-          <li className="font-medium text-ink">
-            <span aria-current="page">Compose ad</span>
+          <li className="font-medium text-maroon">
+            <span aria-current="page">Compose Ad</span>
           </li>
         </ol>
       </nav>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
         <NoticeBuilder
           cities={cities}
           booking={{
