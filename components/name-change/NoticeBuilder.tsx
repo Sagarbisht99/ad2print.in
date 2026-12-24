@@ -720,7 +720,9 @@ export function NoticeBuilder({
               <PillRadio
                 checked={guardianKind === "father"}
                 onChange={() => setGuardianKind("father")}
-                label="Father's Name (S/o or D/o)"
+                label={
+                  gender === "female" ? "Father's Name (D/o)" : "Father's Name (S/o)"
+                }
               />
               <PillRadio
                 checked={guardianKind === "mother"}
