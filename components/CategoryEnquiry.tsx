@@ -72,6 +72,69 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
     };
   }, [anyOpen, close]);
 
+  // Matrimonial has no dedicated page — any click on a matrimonial link opens
+  // the enquiry form popup instead of navigating.
+  useEffect(() => {
+    const matrimonialPaths = new Set([
+      "/matrimonial",
+      "/matrimonial/book",
+      "/categories/matrimonial",
+    ]);
+
+    function onDocumentClick(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target as Element | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      const href = anchor?.getAttribute("href");
+      if (!href) return;
+
+      try {
+        const url = new URL(href, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+        const pathname = url.pathname.replace(/\/$/, "") || "/";
+        if (!matrimonialPaths.has(pathname)) return;
+      } catch {
+        return;
+      }
+
+      event.preventDefault();
+      openCategory("matrimonial");
+    }
+
+    document.addEventListener("click", onDocumentClick, true);
+    return () => document.removeEventListener("click", onDocumentClick, true);
+  }, [openCategory]);
+
+  // Old /matrimonial URLs redirect here with ?matrimonial=1 so the popup opens.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wantsMatrimonial =
+      params.get("matrimonial") === "1" || params.get("enquiry") === "matrimonial";
+    if (!wantsMatrimonial) return;
+
+    params.delete("matrimonial");
+    params.delete("enquiry");
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
+    );
+
+    const timer = window.setTimeout(() => openCategory("matrimonial"), 0);
+    return () => window.clearTimeout(timer);
+  }, [openCategory]);
+
   return (
     <CategoryEnquiryContext.Provider value={{ openCategory, openEnquiry, openEnquiryWith }}>
       {children}
@@ -112,12 +175,18 @@ function CategoryEnquiryModal({
   category: string;
   onClose: () => void;
 }) {
+  const isMatrimonial = category.toLowerCase() === "matrimonial";
+
   return (
     <EnquiryModalShell
       onClose={onClose}
       labelledBy="category-enquiry-modal-title"
-      title={`Enquire for ${category}`}
-      description="Name, mobile, email, and message — we reply with the paper, wording, and next steps."
+      title={isMatrimonial ? "Book Matrimonial Ad" : `Enquire for ${category}`}
+      description={
+        isMatrimonial
+          ? "Share your requirement — the desk will reply with matrimonial packages, wording help and the next available publication date."
+          : "Name, mobile, email, and message — we reply with the paper, wording, and next steps."
+      }
     >
       <EnquiryForm
         key={category}
@@ -125,7 +194,11 @@ function CategoryEnquiryModal({
         source="category"
         submitLabel="Send enquiry"
         categoryName={category}
-        defaultMessage={`I want to book a ${category} ad.`}
+        defaultMessage={
+          isMatrimonial
+            ? "I want to book a matrimonial ad. Please share the packages and next steps."
+            : `I want to book a ${category} ad.`
+        }
       />
     </EnquiryModalShell>
   );

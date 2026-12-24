@@ -4,7 +4,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["mongoose"],
   async redirects() {
     return [
-      { source: "/categories/matrimonial", destination: "/matrimonial", permanent: true },
+      { source: "/categories/matrimonial", destination: "/?matrimonial=1", permanent: true },
+      { source: "/matrimonial", destination: "/?matrimonial=1", permanent: false },
+      { source: "/matrimonial/book", destination: "/?matrimonial=1", permanent: false },
       { source: "/categories/change-of-name", destination: "/change-my-name", permanent: true },
       { source: "/categories/obituary", destination: "/obituary", permanent: true },
       { source: "/categories/property", destination: "/property", permanent: true },

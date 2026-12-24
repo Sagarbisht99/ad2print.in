@@ -29,7 +29,6 @@ export default function SitemapPage() {
           {[
             { href: "/", label: "Home" },
             { href: "/change-my-name", label: "Change my name newspaper ad" },
-            { href: "/matrimonial", label: "Matrimonial newspaper ad" },
             { href: "/newspapers", label: "Newspaper directory" },
             { href: "/categories", label: "Categories" },
             { href: "/about", label: "About" },

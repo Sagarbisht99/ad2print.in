@@ -12,7 +12,6 @@ export default function robots(): MetadataRoute.Robots {
           "/admin/",
           "/api/",
           "/book",
-          "/matrimonial/book",
           "/obituary/book",
           "/property/book",
           "/lost-and-found/book",

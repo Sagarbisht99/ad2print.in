@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/newspapers",
     "/categories",
     "/change-my-name",
-    "/matrimonial",
     "/obituary",
     "/property",
     "/lost-and-found",
@@ -42,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? 1
         : path === "/newspaper-classified"
           ? 0.96
-          : path === "/change-my-name" || path === "/matrimonial" || path === "/obituary" || path === "/property" || path === "/lost-and-found"
+          : path === "/change-my-name" || path === "/obituary" || path === "/property" || path === "/lost-and-found"
             ? 0.94
             : path === "/newspapers" || path === "/categories" || path === "/contact"
               ? 0.9
