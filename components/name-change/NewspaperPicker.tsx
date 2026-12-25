@@ -140,7 +140,7 @@ export function NewspaperPicker({
 
       <div className="mt-6 flex justify-center">
         <button type="button" onClick={() => proceed()} className="btn-primary w-full sm:w-auto">
-          Proceed to compose ad →
+          Continue to create ad →
         </button>
       </div>
       {error ? <p className="mt-2 text-center text-sm text-maroon">{error}</p> : null}
@@ -156,7 +156,7 @@ export function NewspaperPicker({
 
       <div className="mt-6 flex justify-center">
         <button type="button" onClick={() => proceed()} className="btn-primary w-full sm:w-auto">
-          Proceed to compose ad →
+          Continue to create ad →
         </button>
       </div>
       <p className="mt-4 text-center text-sm text-charcoal">
