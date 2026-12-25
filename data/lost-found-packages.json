@@ -234,19 +234,6 @@
     "group": "single"
   },
   {
-    "id": "4-23",
-    "city": "Mumbai",
-    "cityId": 4,
-    "name": "Lokmat",
-    "slugs": [
-      "lokmat"
-    ],
-    "rate": 1120,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "4-150",
     "city": "Mumbai",
     "cityId": 4,
@@ -351,19 +338,6 @@
     "group": "single"
   },
   {
-    "id": "33-120",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Daily Thanthi",
-    "slugs": [
-      "daily-thanthi"
-    ],
-    "rate": 1200,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "33-129",
     "city": "Chennai",
     "cityId": 33,
@@ -385,45 +359,6 @@
       "rajasthan-patrika"
     ],
     "rate": 490,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-131",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Mathrubhumi",
-    "slugs": [
-      "mathrubhumi"
-    ],
-    "rate": 500,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-132",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Business Line",
-    "slugs": [
-      "business-line"
-    ],
-    "rate": 600,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-133",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Eenadu",
-    "slugs": [
-      "eenadu"
-    ],
-    "rate": 510,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -494,58 +429,6 @@
     "group": "single"
   },
   {
-    "id": "33-125",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Dinamalar",
-    "slugs": [
-      "dinamalar"
-    ],
-    "rate": 900,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-126",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Dinamani",
-    "slugs": [
-      "dinamani"
-    ],
-    "rate": 500,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-127",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "The New Indian Express",
-    "slugs": [
-      "new-indian-express"
-    ],
-    "rate": 500,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "33-128",
-    "city": "Chennai",
-    "cityId": 33,
-    "name": "Malayala Manorama",
-    "slugs": [
-      "malayala-manorama"
-    ],
-    "rate": 1060,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "30-155",
     "city": "Hyderabad",
     "cityId": 30,
@@ -567,19 +450,6 @@
       "deccan-chronicle"
     ],
     "rate": 1050,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "30-108",
-    "city": "Hyderabad",
-    "cityId": 30,
-    "name": "Eenadu",
-    "slugs": [
-      "eenadu"
-    ],
-    "rate": 850,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -632,32 +502,6 @@
       "times-of-india"
     ],
     "rate": 500,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "30-112",
-    "city": "Hyderabad",
-    "cityId": 30,
-    "name": "The Siasat Daily",
-    "slugs": [
-      "the-siasat-daily"
-    ],
-    "rate": 800,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "30-113",
-    "city": "Hyderabad",
-    "cityId": 30,
-    "name": "Business Line",
-    "slugs": [
-      "business-line"
-    ],
-    "rate": 675,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -832,32 +676,6 @@
     "group": "single"
   },
   {
-    "id": "5-25",
-    "city": "Nagpur",
-    "cityId": 5,
-    "name": "Lokmat",
-    "slugs": [
-      "lokmat"
-    ],
-    "rate": 750,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "5-26",
-    "city": "Nagpur",
-    "cityId": 5,
-    "name": "Sakal",
-    "slugs": [
-      "sakal"
-    ],
-    "rate": 205,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "32-118",
     "city": "Jaipur",
     "cityId": 32,
@@ -879,19 +697,6 @@
       "rajasthan-patrika"
     ],
     "rate": 1109,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "32-116",
-    "city": "Jaipur",
-    "cityId": 32,
-    "name": "Dainik Bhaskar",
-    "slugs": [
-      "dainik-bhaskar"
-    ],
-    "rate": 2321,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -1131,19 +936,6 @@
     "group": "single"
   },
   {
-    "id": "25-78",
-    "city": "Hisar",
-    "cityId": 25,
-    "name": "Dainik Bhaskar",
-    "slugs": [
-      "dainik-bhaskar"
-    ],
-    "rate": 800,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "26-85",
     "city": "Panipat",
     "cityId": 26,
@@ -1165,19 +957,6 @@
       "dainik-jagran"
     ],
     "rate": 1250,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "26-82",
-    "city": "Panipat",
-    "cityId": 26,
-    "name": "Dainik Bhaskar",
-    "slugs": [
-      "dainik-bhaskar"
-    ],
-    "rate": 800,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -1222,19 +1001,6 @@
     "group": "single"
   },
   {
-    "id": "18-50",
-    "city": "Bhavnagar",
-    "cityId": 18,
-    "name": "Gujarat Samachar",
-    "slugs": [
-      "gujarat-message"
-    ],
-    "rate": 310,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "18-52",
     "city": "Bhavnagar",
     "cityId": 18,
@@ -1248,32 +1014,6 @@
     "group": "single"
   },
   {
-    "id": "20-63",
-    "city": "Belgaum",
-    "cityId": 20,
-    "name": "Kannada Prabha",
-    "slugs": [
-      "kannada-prabha"
-    ],
-    "rate": 700,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "28-88",
-    "city": "Guwahati",
-    "cityId": 28,
-    "name": "Dainik Jugasankha",
-    "slugs": [
-      "dainik-jugasankha"
-    ],
-    "rate": 900,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "28-89",
     "city": "Guwahati",
     "cityId": 28,
@@ -1282,45 +1022,6 @@
       "assam-tribune"
     ],
     "rate": 640,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "28-90",
-    "city": "Guwahati",
-    "cityId": 28,
-    "name": "Asomiya Pratidin",
-    "slugs": [
-      "asomiya-pratidin"
-    ],
-    "rate": 790,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "28-91",
-    "city": "Guwahati",
-    "cityId": 28,
-    "name": "The Telegraph",
-    "slugs": [
-      "telegraph"
-    ],
-    "rate": 520,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "17-47",
-    "city": "Rajkot",
-    "cityId": 17,
-    "name": "Gujarat Samachar",
-    "slugs": [
-      "gujarat-message"
-    ],
-    "rate": 410,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -1391,19 +1092,6 @@
     "group": "single"
   },
   {
-    "id": "15-39",
-    "city": "Baroda",
-    "cityId": 15,
-    "name": "Gujarat Samachar",
-    "slugs": [
-      "gujarat-message"
-    ],
-    "rate": 475,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "15-40",
     "city": "Baroda",
     "cityId": 15,
@@ -1412,32 +1100,6 @@
       "sandesh"
     ],
     "rate": 500,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "12-10",
-    "city": "Ahmednagar",
-    "cityId": 12,
-    "name": "Sakal",
-    "slugs": [
-      "sakal"
-    ],
-    "rate": 290,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "12-11",
-    "city": "Ahmednagar",
-    "cityId": 12,
-    "name": "Lokmat",
-    "slugs": [
-      "lokmat"
-    ],
-    "rate": 305,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -1456,19 +1118,6 @@
     "group": "single"
   },
   {
-    "id": "12-14",
-    "city": "Ahmednagar",
-    "cityId": 12,
-    "name": "Pudhari",
-    "slugs": [
-      "pudhari"
-    ],
-    "rate": 180,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "29-100",
     "city": "Patna",
     "cityId": 29,
@@ -1477,19 +1126,6 @@
       "hindustan"
     ],
     "rate": 700,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "29-101",
-    "city": "Patna",
-    "cityId": 29,
-    "name": "Prabhat Khabar",
-    "slugs": [
-      "prabhat-khabar"
-    ],
-    "rate": 650,
     "lines": 5,
     "unitType": "lines",
     "group": "single"
@@ -1521,19 +1157,6 @@
     "group": "single"
   },
   {
-    "id": "29-104",
-    "city": "Patna",
-    "cityId": 29,
-    "name": "Inext",
-    "slugs": [
-      "inext"
-    ],
-    "rate": 579,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "29-106",
     "city": "Patna",
     "cityId": 29,
@@ -1560,38 +1183,12 @@
     "group": "single"
   },
   {
-    "id": "31-115",
-    "city": "Panaji /Goa",
-    "cityId": 31,
-    "name": "Lokmat",
-    "slugs": [
-      "lokmat"
-    ],
-    "rate": 570,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "34-136",
     "city": "Coimbatore",
     "cityId": 34,
     "name": "Dinakaran",
     "slugs": [
       "dinakaran"
-    ],
-    "rate": 299,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "34-137",
-    "city": "Coimbatore",
-    "cityId": 34,
-    "name": "Daily Thanthi",
-    "slugs": [
-      "daily-thanthi"
     ],
     "rate": 299,
     "lines": 5,
@@ -1638,45 +1235,6 @@
     "group": "single"
   },
   {
-    "id": "34-140",
-    "city": "Coimbatore",
-    "cityId": 34,
-    "name": "The New Indian Express",
-    "slugs": [
-      "new-indian-express"
-    ],
-    "rate": 499,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "34-141",
-    "city": "Coimbatore",
-    "cityId": 34,
-    "name": "Dinamani",
-    "slugs": [
-      "dinamani"
-    ],
-    "rate": 499,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "34-135",
-    "city": "Coimbatore",
-    "cityId": 34,
-    "name": "Dinamalar",
-    "slugs": [
-      "dinamalar"
-    ],
-    "rate": 499,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
     "id": "34-142",
     "city": "Coimbatore",
     "cityId": 34,
@@ -1685,19 +1243,6 @@
       "deccan-chronicle"
     ],
     "rate": 499,
-    "lines": 5,
-    "unitType": "lines",
-    "group": "single"
-  },
-  {
-    "id": "34-143",
-    "city": "Coimbatore",
-    "cityId": 34,
-    "name": "Business Line",
-    "slugs": [
-      "business-line"
-    ],
-    "rate": 699,
     "lines": 5,
     "unitType": "lines",
     "group": "single"

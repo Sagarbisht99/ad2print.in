@@ -960,36 +960,6 @@
     },
     {
       "slugs": [
-        "malayala-manorama"
-      ],
-      "label": "Malayala Manorama",
-      "tag": "Malayalam",
-      "rate": 1999,
-      "mrp": 2198.9,
-      "baseLines": 5,
-      "extraLineRate": 400,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 164,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "mathrubhumi"
-      ],
-      "label": "Mathrubhumi",
-      "tag": "Malayalam",
-      "rate": 1899,
-      "mrp": 2088.9,
-      "baseLines": 5,
-      "extraLineRate": 380,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 163,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "dinakaran"
       ],
       "label": "Dinakaran",
@@ -1061,21 +1031,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 668,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "daily-thanthi"
-      ],
-      "label": "Daily Thanthi",
-      "tag": "Tamil",
-      "rate": 1790,
-      "mrp": 1969,
-      "baseLines": 5,
-      "extraLineRate": 358,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 143,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
@@ -1375,21 +1330,6 @@
     },
     {
       "slugs": [
-        "times-of-india",
-        "punyanagari"
-      ],
-      "label": "Times of India + Punya Nagari",
-      "rate": 799,
-      "mrp": 878.9,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 655,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "indian-express",
         "loksatta"
       ],
@@ -1401,36 +1341,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 334,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "punyanagari"
-      ],
-      "label": "Punya Nagari",
-      "tag": "Marathi",
-      "rate": 499,
-      "mrp": 548.9,
-      "baseLines": 5,
-      "extraLineRate": 100,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 25,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "sakal"
-      ],
-      "label": "Sakal",
-      "tag": "Marathi",
-      "rate": 595,
-      "mrp": 654.5,
-      "baseLines": 5,
-      "extraLineRate": 119,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 26,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -1602,21 +1512,6 @@
     },
     {
       "slugs": [
-        "inext"
-      ],
-      "label": "Inext",
-      "tag": "English",
-      "rate": 699,
-      "mrp": 768.9,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 296,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "hindustan-times"
       ],
       "label": "Hindustan Times",
@@ -1684,32 +1579,6 @@
       "mrp": 1760,
       "baseLines": 5,
       "extraLineRate": 320,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "malayala-manorama"
-      ],
-      "label": "Malayala Manorama",
-      "tag": "Malayalam",
-      "rate": 3700,
-      "mrp": 4070,
-      "baseLines": 5,
-      "extraLineRate": 740,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "mathrubhumi"
-      ],
-      "label": "Mathrubhumi",
-      "tag": "Malayalam",
-      "rate": 3200,
-      "mrp": 3520,
-      "baseLines": 5,
-      "extraLineRate": 640,
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base"
     },
@@ -1906,21 +1775,6 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 127,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "dainik-bhaskar"
-      ],
-      "label": "Dainik Bhaskar",
-      "tag": "Hindi",
-      "rate": 2500,
-      "mrp": 2750,
-      "baseLines": 5,
-      "extraLineRate": 500,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 129,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
   "Gurugram": [
@@ -2057,20 +1911,6 @@
     },
     {
       "slugs": [
-        "telegraph",
-        "hindustan"
-      ],
-      "label": "Telegraph + Hindustan Hindi",
-      "bestSeller": true,
-      "rate": 1300,
-      "mrp": 1430,
-      "baseLines": 5,
-      "extraLineRate": 260,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
         "times-of-india",
         "dainik-jagran"
       ],
@@ -2144,63 +1984,6 @@
     },
     {
       "slugs": [
-        "telegraph"
-      ],
-      "label": "Telegraph",
-      "tag": "English",
-      "rate": 900,
-      "mrp": 990,
-      "baseLines": 5,
-      "extraLineRate": 180,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "prabhat-khabar"
-      ],
-      "label": "Times of India + Prabhat Khabhar",
-      "rate": 1559,
-      "baseLines": 5,
-      "extraLineRate": 312,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 350,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1714.9
-    },
-    {
-      "slugs": [
-        "hindustan-times",
-        "prabhat-khabar"
-      ],
-      "label": "Hindustan Times + Prabhat Khabhar",
-      "rate": 1399,
-      "baseLines": 5,
-      "extraLineRate": 280,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 394,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1538.9
-    },
-    {
-      "slugs": [
-        "rashtriya-sahara"
-      ],
-      "label": "Rashtriya Sahara",
-      "rate": 550,
-      "baseLines": 5,
-      "extraLineRate": 110,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 395,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 605
-    },
-    {
-      "slugs": [
         "hindustan-times"
       ],
       "label": "Hindustan Times",
@@ -2212,35 +1995,6 @@
       "sourceId": 349,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 438.9
-    },
-    {
-      "slugs": [
-        "rashtriya-sahara",
-        "hindustan-times"
-      ],
-      "label": "Rashtriya Sahara + Hindustan Times",
-      "rate": 750,
-      "baseLines": 5,
-      "extraLineRate": 150,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 396,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 825
-    },
-    {
-      "slugs": [
-        "prabhat-khabar"
-      ],
-      "label": "Prabhat Khabar",
-      "rate": 1100,
-      "baseLines": 5,
-      "extraLineRate": 220,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 137,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 1210
     }
   ],
   "Agra": [
@@ -2357,20 +2111,6 @@
       "sourceId": 272,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 825
-    },
-    {
-      "slugs": [
-        "inext"
-      ],
-      "label": "Inext",
-      "rate": 529,
-      "baseLines": 5,
-      "extraLineRate": 106,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 273,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 581.9
     },
     {
       "slugs": [
@@ -2499,36 +2239,10 @@
     },
     {
       "slugs": [
-        "the-pioneer",
-        "amar-ujala"
-      ],
-      "label": "The Pioneer + Amar Ujala",
-      "rate": 1200,
-      "mrp": 1320,
-      "baseLines": 5,
-      "extraLineRate": 240,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
         "hindustan-times",
         "dainik-jagran"
       ],
       "label": "Hindustan Times + Dainik Jagran",
-      "rate": 1200,
-      "mrp": 1320,
-      "baseLines": 5,
-      "extraLineRate": 240,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "the-pioneer",
-        "dainik-jagran"
-      ],
-      "label": "The Pioneer + Dainik Jagran",
       "rate": 1200,
       "mrp": 1320,
       "baseLines": 5,
@@ -2559,19 +2273,6 @@
       "mrp": 660,
       "baseLines": 5,
       "extraLineRate": 120,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base"
-    },
-    {
-      "slugs": [
-        "the-pioneer"
-      ],
-      "label": "The Pioneer",
-      "tag": "English",
-      "rate": 700,
-      "mrp": 770,
-      "baseLines": 5,
-      "extraLineRate": 140,
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base"
     },
@@ -2705,20 +2406,6 @@
       "sourceId": 303,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 880
-    },
-    {
-      "slugs": [
-        "inext"
-      ],
-      "label": "Inext",
-      "rate": 529,
-      "baseLines": 5,
-      "extraLineRate": 106,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 305,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 581.9
     }
   ],
   "Mangalore": [
@@ -3535,66 +3222,6 @@
     },
     {
       "slugs": [
-        "times-of-india",
-        "punyanagari"
-      ],
-      "label": "Times of India + Punyanagari",
-      "rate": 799,
-      "mrp": 878.9,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 654,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "lokmat"
-      ],
-      "label": "Lokmat",
-      "tag": "Marathi",
-      "rate": 1150,
-      "mrp": 1265,
-      "baseLines": 5,
-      "extraLineRate": 230,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 251,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "sakal"
-      ],
-      "label": "Sakal",
-      "tag": "Marathi",
-      "rate": 805,
-      "mrp": 885.5,
-      "baseLines": 5,
-      "extraLineRate": 161,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 252,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "divya-marathi"
-      ],
-      "label": "Divya Marathi",
-      "tag": "Marathi",
-      "rate": 880,
-      "mrp": 968,
-      "baseLines": 5,
-      "extraLineRate": 176,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 253,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "maharashtra-times"
       ],
       "label": "Maharashtra Times",
@@ -3610,21 +3237,6 @@
     },
     {
       "slugs": [
-        "punyanagari"
-      ],
-      "label": "Punyanagari",
-      "tag": "Marathi",
-      "rate": 510,
-      "mrp": 561,
-      "baseLines": 5,
-      "extraLineRate": 102,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 250,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
@@ -3636,21 +3248,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 256,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "pudhari"
-      ],
-      "label": "Pudhari",
-      "tag": "Marathi",
-      "rate": 550,
-      "mrp": 605,
-      "baseLines": 5,
-      "extraLineRate": 110,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 255,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
@@ -3832,21 +3429,6 @@
     },
     {
       "slugs": [
-        "daily-thanthi"
-      ],
-      "label": "Daily Thanthi",
-      "tag": "Tamil",
-      "rate": 560,
-      "mrp": 616,
-      "baseLines": 5,
-      "extraLineRate": 112,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 152,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "dinakaran"
       ],
       "label": "Dinakaran",
@@ -3858,36 +3440,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 153,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "malayala-manorama"
-      ],
-      "label": "Malayala Manorama",
-      "tag": "Malayalam",
-      "rate": 1999,
-      "mrp": 2198.9,
-      "baseLines": 5,
-      "extraLineRate": 400,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 600,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "mathrubhumi"
-      ],
-      "label": "Mathrubhumi",
-      "tag": "Malayalam",
-      "rate": 1899,
-      "mrp": 2088.9,
-      "baseLines": 5,
-      "extraLineRate": 380,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 599,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -3922,21 +3474,6 @@
     }
   ],
   "Amritsar": [
-    {
-      "slugs": [
-        "dainik-bhaskar"
-      ],
-      "label": "Dainik Bhaskar",
-      "tag": "Hindi",
-      "rate": 960,
-      "mrp": 1056,
-      "baseLines": 5,
-      "extraLineRate": 192,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 257,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
     {
       "slugs": [
         "tribune"
@@ -4058,21 +3595,6 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 183,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "business-line"
-      ],
-      "label": "Business Line",
-      "tag": "English",
-      "rate": 675,
-      "mrp": 742.5,
-      "baseLines": 5,
-      "extraLineRate": 135,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 188,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
   "Ludhiana": [
@@ -4170,21 +3692,6 @@
     },
     {
       "slugs": [
-        "gujarat-message"
-      ],
-      "label": "Gujarat Message",
-      "tag": "Gujarati",
-      "rate": 895,
-      "mrp": 984.5,
-      "baseLines": 5,
-      "extraLineRate": 179,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 99,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "rajasthan-patrika"
       ],
       "label": "Rajasthan Patrika",
@@ -4232,21 +3739,6 @@
     },
     {
       "slugs": [
-        "dainik-bhaskar"
-      ],
-      "label": "Dainik Bhaskar",
-      "tag": "Hindi",
-      "rate": 3000,
-      "mrp": 3300,
-      "baseLines": 5,
-      "extraLineRate": 600,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 222,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
@@ -4274,21 +3766,6 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 225,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "dainik-bhaskar"
-      ],
-      "label": "The Times Of India + Dainik bhasker",
-      "rate": 3900,
-      "baseLines": 5,
-      "extraLineRate": 780,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 651,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 4290
     }
   ],
   "Bhopal": [
@@ -4305,36 +3782,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 386,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "times-of-india",
-        "dainik-bhaskar"
-      ],
-      "label": "Times of India + Dainik Bhaskar",
-      "rate": 1599,
-      "mrp": 1758.9,
-      "baseLines": 5,
-      "extraLineRate": 320,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 650,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "dainik-bhaskar"
-      ],
-      "label": "Dainik Bhaskar",
-      "tag": "Hindi",
-      "rate": 1710,
-      "mrp": 1881,
-      "baseLines": 5,
-      "extraLineRate": 342,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 213,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -4490,21 +3937,6 @@
     },
     {
       "slugs": [
-        "prabhat-khabar"
-      ],
-      "label": "Prabhat Khabar",
-      "tag": "Hindi",
-      "rate": 900,
-      "mrp": 990,
-      "baseLines": 5,
-      "extraLineRate": 180,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 170,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "dainik-jagran"
       ],
       "label": "Dainik Jagran",
@@ -4548,21 +3980,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 391,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "telegraph"
-      ],
-      "label": "Telegraph",
-      "tag": "English",
-      "rate": 700,
-      "mrp": 770,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 173,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -4616,21 +4033,6 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 175,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "prabhat-khabar"
-      ],
-      "label": "Prabhat Khabar",
-      "tag": "Hindi",
-      "rate": 900,
-      "mrp": 990,
-      "baseLines": 5,
-      "extraLineRate": 180,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 176,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
   "Varanasi": [
@@ -4681,21 +4083,6 @@
     },
     {
       "slugs": [
-        "inext"
-      ],
-      "label": "I-Next",
-      "tag": "English",
-      "rate": 579,
-      "mrp": 636.9,
-      "baseLines": 5,
-      "extraLineRate": 116,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 309,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "times-of-india"
       ],
       "label": "Times of India",
@@ -4724,36 +4111,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 658,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "rashtriya-sahara",
-        "hindustan-times"
-      ],
-      "label": "Rashtriya Sahara + Hindustan Times",
-      "rate": 800,
-      "mrp": 880,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 660,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "hindustan-times",
-        "prabhat-khabar"
-      ],
-      "label": "Hindustan Times + Prabhat Khabar",
-      "rate": 1399,
-      "mrp": 1538.9,
-      "baseLines": 5,
-      "extraLineRate": 280,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 659,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -4805,21 +4162,6 @@
     },
     {
       "slugs": [
-        "hindustan-times",
-        "prabhat-khabar"
-      ],
-      "label": "Hindustan Times + Prabhat Khabar",
-      "rate": 1499,
-      "mrp": 1648.9,
-      "baseLines": 5,
-      "extraLineRate": 300,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 663,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "hindustan-times"
       ],
       "label": "Hindustan Times",
@@ -4831,21 +4173,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 665,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "prabhat-khabar"
-      ],
-      "label": "Prabhat Khabar",
-      "tag": "Hindi",
-      "rate": 1199,
-      "mrp": 1318.9,
-      "baseLines": 5,
-      "extraLineRate": 240,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 664,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
@@ -4863,36 +4190,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 645,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "rashtriya-sahara",
-        "hindustan-times"
-      ],
-      "label": "Rashtriya Sahara + Hindustan Times",
-      "rate": 800,
-      "mrp": 880,
-      "baseLines": 5,
-      "extraLineRate": 160,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 649,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "hindustan-times",
-        "prabhat-khabar"
-      ],
-      "label": "Hindustan Times + Prabhat Khabar",
-      "rate": 1399,
-      "mrp": 1538.9,
-      "baseLines": 5,
-      "extraLineRate": 280,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 647,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
@@ -4942,21 +4239,6 @@
     },
     {
       "slugs": [
-        "rashtriya-sahara"
-      ],
-      "label": "Rashtriya Sahara",
-      "tag": "Hindi",
-      "rate": 550,
-      "mrp": 605,
-      "baseLines": 5,
-      "extraLineRate": 110,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 648,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "hindustan-times"
       ],
       "label": "Hindustan Times",
@@ -4969,39 +4251,9 @@
       "pricingSource": "derived_percent_of_base",
       "sourceId": 646,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "prabhat-khabar"
-      ],
-      "label": "Prabhat Khabar",
-      "tag": "Hindi",
-      "rate": 1099,
-      "mrp": 1208.9,
-      "baseLines": 5,
-      "extraLineRate": 220,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 643,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
   "Visakhapatnam": [
-    {
-      "slugs": [
-        "times-of-india",
-        "eenadu"
-      ],
-      "label": "Times of India + Eenadu",
-      "rate": 1540,
-      "mrp": 1694,
-      "baseLines": 5,
-      "extraLineRate": 308,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 321,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
     {
       "slugs": [
         "times-of-india",
@@ -5079,36 +4331,6 @@
     },
     {
       "slugs": [
-        "business-line"
-      ],
-      "label": "Business Line",
-      "tag": "English",
-      "rate": 675,
-      "mrp": 742.5,
-      "baseLines": 5,
-      "extraLineRate": 135,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 200,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "eenadu"
-      ],
-      "label": "Eenadu",
-      "tag": "Telugu",
-      "rate": 810,
-      "mrp": 891,
-      "baseLines": 5,
-      "extraLineRate": 162,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 211,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "sakshi"
       ],
       "label": "Sakshi",
@@ -5120,21 +4342,6 @@
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
       "sourceId": 195,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
-        "the-samaj"
-      ],
-      "label": "The Samaj",
-      "tag": "Odia",
-      "rate": 810,
-      "mrp": 891,
-      "baseLines": 5,
-      "extraLineRate": 162,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 212,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     }
   ],
@@ -5251,34 +4458,6 @@
   "Ahmednagar": [
     {
       "slugs": [
-        "sakal"
-      ],
-      "label": "Sakal",
-      "rate": 508,
-      "baseLines": 5,
-      "extraLineRate": 102,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 10,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 558.8
-    },
-    {
-      "slugs": [
-        "lokmat"
-      ],
-      "label": "Lokmat",
-      "rate": 605,
-      "baseLines": 5,
-      "extraLineRate": 121,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 11,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 665.5
-    },
-    {
-      "slugs": [
         "loksatta"
       ],
       "label": "Loksatta",
@@ -5290,109 +4469,9 @@
       "sourceId": 13,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 478.5
-    },
-    {
-      "slugs": [
-        "pudhari"
-      ],
-      "label": "Pudhari",
-      "rate": 480,
-      "baseLines": 5,
-      "extraLineRate": 96,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 14,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 528
-    },
-    {
-      "slugs": [
-        "divya-marathi"
-      ],
-      "label": "Divya Marathi",
-      "rate": 545,
-      "baseLines": 5,
-      "extraLineRate": 109,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 233,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 599.5
-    },
-    {
-      "slugs": [
-        "punyanagari"
-      ],
-      "label": "Punnya Nagari",
-      "rate": 460,
-      "baseLines": 5,
-      "extraLineRate": 92,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 234,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 506
-    }
-  ],
-  "Belgaum": [
-    {
-      "slugs": [
-        "kannada-prabha"
-      ],
-      "label": "Kannada Prabha",
-      "rate": 700,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 63,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 770
     }
   ],
   "Thrissur": [
-    {
-      "slugs": [
-        "malayala-manorama"
-      ],
-      "label": "Malayala Manorama",
-      "rate": 3700,
-      "baseLines": 5,
-      "extraLineRate": 740,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 201,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 4070
-    },
-    {
-      "slugs": [
-        "mathrubhumi"
-      ],
-      "label": "Mathrubhumi",
-      "rate": 3200,
-      "baseLines": 5,
-      "extraLineRate": 640,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 202,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 3520
-    },
-    {
-      "slugs": [
-        "deshabhimani"
-      ],
-      "label": "Deshabhimani",
-      "rate": 1900,
-      "baseLines": 5,
-      "extraLineRate": 380,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 210,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 2090
-    },
     {
       "slugs": [
         "times-of-india"
@@ -5464,20 +4543,6 @@
       "sourceId": 343,
       "lastSyncedAt": "2026-11-19T18:40:45.702Z",
       "mrp": 990
-    },
-    {
-      "slugs": [
-        "inext"
-      ],
-      "label": "Inext",
-      "rate": 699,
-      "baseLines": 5,
-      "extraLineRate": 140,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 288,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "mrp": 768.9
     }
   ],
   "Guntur": [
