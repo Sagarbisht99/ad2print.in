@@ -106,7 +106,7 @@ export function HomeHero() {
         </div>
 
         {/* Right: sample ad + how to book + documents card */}
-        <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_rgba(26,26,26,0.14)]">
+        <div className="hidden overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_rgba(26,26,26,0.14)] lg:block">
           <div className="relative h-36 sm:h-44">
             <Image
               src="/ads/newspapers-bg.jpg"
