@@ -160,7 +160,7 @@ export default function NameChangePage() {
       </section>
 
       {/* City search + popular cities (same hero block as home, below the main hero) */}
-      <CitySearchHero cities={cities} basePath="/name-change" id="cities" headingLevel={2} />
+      <CitySearchHero cities={cities} basePath="/name-change" id="cities" headingLevel={2} linkSuffix="#packages" />
 
       {Object.keys(packagesByCity).length > 0 ? (
         <section id="packages" className="scroll-mt-24 border-b border-line bg-white">

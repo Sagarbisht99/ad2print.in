@@ -43,11 +43,13 @@ export function CitySearchHero({
   basePath,
   id = "cities",
   headingLevel = 1,
+  linkSuffix = "",
 }: {
   cities: string[];
   basePath: string;
   id?: string;
   headingLevel?: 1 | 2;
+  linkSuffix?: string;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h1";
   const [query, setQuery] = useState("");
@@ -256,7 +258,7 @@ export function CitySearchHero({
               return (
                 <Link
                   key={city}
-                  href={`${basePath}/${slugifyCity(city)}`}
+                  href={`${basePath}/${slugifyCity(city)}${linkSuffix}`}
                   className="group flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-3 shadow-[0_4px_14px_rgba(26,27,30,0.06)] transition hover:-translate-y-0.5 hover:border-maroon/40 hover:shadow-[0_14px_30px_rgba(200,16,46,0.12)] sm:px-5 sm:py-3.5"
                   aria-label={`Explore newspapers in ${name}`}
                 >

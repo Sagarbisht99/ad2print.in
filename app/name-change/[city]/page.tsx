@@ -79,6 +79,7 @@ export default async function NameChangeCityPage({ params }: Props) {
         basePath="/name-change"
         id="other-cities"
         headingLevel={2}
+        linkSuffix="#packages"
       />
 
       <div className="border-b border-line bg-white">
@@ -180,7 +181,10 @@ export default async function NameChangeCityPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div
+        id="packages"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 py-8 sm:px-6 sm:py-12"
+      >
         <p className="text-sm text-charcoal">
           Choose a newspaper in {displayCity}. The desk confirms the booking before print.
         </p>
