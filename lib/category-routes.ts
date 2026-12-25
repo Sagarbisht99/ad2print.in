@@ -15,7 +15,7 @@ const CATEGORY_ROUTE_OVERRIDES: Record<string, CategoryRoute> = {
     label: "Compare matrimonial packages",
   },
   "change-of-name": {
-    href: "/change-my-name",
+    href: "/name-change",
     label: "Start a name-change notice",
   },
   obituary: {
