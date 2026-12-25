@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { JsonLd } from "@/components/JsonLd";
+import { DeskSection } from "@/components/home/DeskSection";
 import { CtaBand, FaqSection } from "@/components/home/FaqSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeRatePanel } from "@/components/home/HomeRatePanel";
@@ -244,6 +245,8 @@ export default function HomePage() {
       <HowItWorks />
 
       <WhyChoose />
+
+      <DeskSection />
 
       <NameChangeCta />
 
