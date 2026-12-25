@@ -74,7 +74,7 @@ const CATEGORY_CARDS = [
   {
     title: "Name Change (Passport & Records)",
     text: "Notices for passport reissue, spelling updates, and official record alignment.",
-    href: "/name-change",
+    href: "/change-name",
   },
   {
     title: "Recruitment",
@@ -312,7 +312,7 @@ export default function AboutPage() {
             ))}
           </div>
           <Link
-            href="/name-change"
+            href="/change-name"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-maroon hover:underline"
           >
             Start a name-change notice →

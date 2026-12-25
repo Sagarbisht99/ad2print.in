@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
           "/obituary/book",
           "/property/book",
           "/lost-and-found/book",
-          "/name-change/*/compose",
+          "/change-name/*/compose",
         ],
       },
     ],

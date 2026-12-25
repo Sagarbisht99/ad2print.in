@@ -43,7 +43,7 @@ export function ClassifiedHero({
     const href = getCategoryHref(category);
 
     if (category === "change-of-name" && city) {
-      router.push(`/name-change/${slugifyCity(city)}`);
+      router.push(`/change-name/${slugifyCity(city)}`);
       return;
     }
 

@@ -525,7 +525,7 @@ export function NameChangeCta() {
             ))}
           </ul>
           <Link
-            href="/change-my-name"
+            href="/change-name"
             className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-maroon px-5 py-3.5 text-center text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,16,46,0.28)] transition hover:-translate-y-0.5 hover:bg-maroon-deep"
           >
             Book Your Name Change Advertisement Online Today

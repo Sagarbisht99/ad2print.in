@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: `Name Change Newspaper Ad in ${city}`,
     description: `Choose newspapers for a change of name notice in ${city}. Pick English or regional papers, then compose your advertisement.`,
-    path: `/name-change/${slug}`,
+    path: `/change-name/${slug}`,
     image: "/ads/hero.jpg",
     imageAlt: `Change of name newspaper ad booking for ${city}`,
     keywords: [
@@ -57,11 +57,11 @@ export default async function NameChangeCityPage({ params }: Props) {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Name change newspaper ad", path: "/change-my-name" },
-            { name: city, path: `/name-change/${slug}` },
+            { name: "Name change newspaper ad", path: "/change-name" },
+            { name: city, path: `/change-name/${slug}` },
           ]),
           webPageJsonLd({
-            path: `/name-change/${slug}`,
+            path: `/change-name/${slug}`,
             name: `Name Change Newspaper Ad in ${city}`,
             description: `Select newspapers in ${city} for a change of name classified notice.`,
             image: "/ads/hero.jpg",
@@ -69,14 +69,14 @@ export default async function NameChangeCityPage({ params }: Props) {
           serviceJsonLd({
             name: `Change of Name newspaper advertisement in ${city}`,
             description: `Book a name change classified in ${city} newspapers, with drafting and publication proof.`,
-            path: `/name-change/${slug}`,
+            path: `/change-name/${slug}`,
           }),
         ]}
       />
 
       <CitySearchHero
         cities={getNameChangeCities().filter((item) => item !== city)}
-        basePath="/name-change"
+        basePath="/change-name"
         id="other-cities"
         headingLevel={2}
         linkSuffix="/packages"
@@ -116,7 +116,7 @@ export default async function NameChangeCityPage({ params }: Props) {
                 /
               </li>
               <li>
-                <Link href="/change-my-name" className="hover:text-maroon">
+                <Link href="/change-name" className="hover:text-maroon">
                   Change my name
                 </Link>
               </li>

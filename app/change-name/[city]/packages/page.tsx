@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: `Name Change Packages in ${city}`,
     description: `Choose a newspaper package for a change of name notice in ${city}, then compose your ad and pay online.`,
-    path: `/name-change/${slug}/packages`,
+    path: `/change-name/${slug}/packages`,
     noIndex: true,
   });
 }
@@ -46,7 +46,7 @@ export default async function NameChangePackagesPage({ params }: Props) {
           <BookingSteps current={2} citySlug={slug} city={city} />
           <div className="flex items-center gap-4">
             <Link
-              href={`/name-change/${slug}`}
+              href={`/change-name/${slug}`}
               className="text-xs font-semibold text-maroon hover:underline sm:text-sm"
             >
               About {city} editions
@@ -74,7 +74,7 @@ export default async function NameChangePackagesPage({ params }: Props) {
               /
             </li>
             <li>
-              <Link href="/name-change" className="hover:text-maroon">
+              <Link href="/change-name" className="hover:text-maroon">
                 Name change
               </Link>
             </li>
@@ -82,7 +82,7 @@ export default async function NameChangePackagesPage({ params }: Props) {
               /
             </li>
             <li>
-              <Link href={`/name-change/${slug}`} className="hover:text-maroon">
+              <Link href={`/change-name/${slug}`} className="hover:text-maroon">
                 {displayCity}
               </Link>
             </li>

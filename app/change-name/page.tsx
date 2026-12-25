@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   title: "Name Change Newspaper Ad — Book Online",
   description:
     "Book a change of name newspaper advertisement online. Choose your city, pick an English, Hindi or regional newspaper package, compose your notice and pay online.",
-  path: "/name-change",
+  path: "/change-name",
   image: "/ads/hero-bg.jpg",
   imageAlt: "Book a name change newspaper advertisement online with AD2PRINT",
   keywords: [
@@ -36,10 +36,10 @@ export default function NameChangePage() {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Name change newspaper ad", path: "/name-change" },
+            { name: "Name change newspaper ad", path: "/change-name" },
           ]),
           webPageJsonLd({
-            path: "/name-change",
+            path: "/change-name",
             name: "Name Change Newspaper Ad",
             description:
               "Book a change of name classified notice in Indian newspapers for passport, PAN, Aadhaar, bank and Gazette records.",
@@ -49,7 +49,7 @@ export default function NameChangePage() {
             name: "Change of Name newspaper advertisement",
             description:
               "Book a name-change classified notice in one or two Indian newspapers, with standard drafting and publication proof.",
-            path: "/name-change",
+            path: "/change-name",
             category: "Change of Name",
             serviceType: "Name change newspaper classified advertising",
           }),
@@ -57,7 +57,7 @@ export default function NameChangePage() {
       />
 
       {/* City search + popular cities — page starts directly here */}
-      <CitySearchHero cities={cities} basePath="/name-change" id="cities" linkSuffix="/packages" />
+      <CitySearchHero cities={cities} basePath="/change-name" id="cities" linkSuffix="/packages" />
 
       {Object.keys(packagesByCity).length > 0 ? (
         <section id="packages" className="scroll-mt-24 border-b border-line bg-white">

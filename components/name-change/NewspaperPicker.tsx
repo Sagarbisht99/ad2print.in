@@ -120,7 +120,7 @@ export function NewspaperPicker({
     }
     const citySlug = slugifyCity(city);
     const query = new URLSearchParams({ papers: option.slugs.join(",") });
-    router.push(`/name-change/${citySlug}/compose?${query.toString()}`);
+    router.push(`/change-name/${citySlug}/compose?${query.toString()}`);
   }
 
   return (

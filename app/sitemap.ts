@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const nameChangeCityEntries: MetadataRoute.Sitemap = getNameChangeCities().map((city) => ({
-    url: `${SITE_URL}/name-change/${slugifyCity(city)}`,
+    url: `${SITE_URL}/change-name/${slugifyCity(city)}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,

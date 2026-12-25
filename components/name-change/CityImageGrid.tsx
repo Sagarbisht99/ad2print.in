@@ -45,7 +45,7 @@ export function CityImageGrid({
             return (
               <Link
                 key={city}
-                href={`/name-change/${slugifyCity(city)}`}
+                href={`/change-name/${slugifyCity(city)}`}
                 className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-xl border border-line bg-ink"
               >
                 {image ? (

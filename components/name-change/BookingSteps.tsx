@@ -23,7 +23,7 @@ export function BookingSteps({
       number: 2,
       kicker: "Step 2",
       title: packageLabel || "Choose newspaper",
-      href: current === 3 && citySlug ? `/name-change/${citySlug}` : undefined,
+      href: current === 3 && citySlug ? `/change-name/${citySlug}` : undefined,
     },
     {
       number: 3,

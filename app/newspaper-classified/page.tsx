@@ -131,7 +131,7 @@ const FORMAT_ROWS = [
 ];
 
 const SEARCH_LINKS = [
-  { href: "/change-my-name", label: "Name change ad" },
+  { href: "/change-name", label: "Name change ad" },
   { href: "/property", label: "Property for sale / rent" },
   { href: "/categories/statutory#lost-share-certificate", label: "Lost share certificate" },
   { href: "/categories/lost-and-found", label: "Lost document notice" },
@@ -617,7 +617,7 @@ export default function NewspaperClassifiedPage() {
               All newspapers
             </Link>
             <Link
-              href="/change-my-name"
+              href="/change-name"
               className="rounded-full border border-line bg-paper px-3.5 py-2 text-xs font-medium text-charcoal transition hover:border-maroon/40 hover:text-maroon"
             >
               Name change newspaper ad

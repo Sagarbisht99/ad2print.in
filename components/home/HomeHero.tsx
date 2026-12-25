@@ -80,7 +80,7 @@ export function HomeHero() {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/name-change"
+              href="/change-name"
               className="inline-flex items-center gap-2 rounded-xl bg-maroon px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,16,46,0.28)] transition hover:-translate-y-0.5 hover:bg-maroon-deep"
             >
               Explore Packages <FaArrowRight className="h-3.5 w-3.5" aria-hidden />

@@ -36,7 +36,7 @@ export async function generateStaticParams() {
 export const dynamicParams = false;
 
 const POPULAR_CLASSIFIED_CATEGORIES = [
-  { name: "Name change notice", path: "/change-my-name" },
+  { name: "Name change notice", path: "/change-name" },
   { name: "Property sale / rent", path: "/categories/property" },
   { name: "Lost & found / documents", path: "/categories/lost-and-found" },
   { name: "Obituary & remembrance", path: "/categories/obituary" },
@@ -111,7 +111,7 @@ export default async function ClassifiedCityPage({ params }: Props) {
   const languages = new Set(papers.map((paper) => paper.language));
   const faqItems = cityFaqs(city, papers.length, papers.map((paper) => paper.name));
   const shownPapers = papers.slice(0, 15);
-  const popularNameChangeHref = `/name-change/${slug}`;
+  const popularNameChangeHref = `/change-name/${slug}`;
 
   return (
     <>

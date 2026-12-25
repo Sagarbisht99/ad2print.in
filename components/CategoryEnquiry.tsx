@@ -79,7 +79,7 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
       ["/matrimonial", "matrimonial"],
       ["/matrimonial/book", "matrimonial"],
       ["/categories/matrimonial", "matrimonial"],
-      ["/change-my-name", "change-of-name"],
+      ["/change-name", "change-of-name"],
       ["/categories/change-of-name", "change-of-name"],
     ]);
 

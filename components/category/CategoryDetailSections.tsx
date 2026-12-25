@@ -178,7 +178,7 @@ export function CategoryDetailSections({
               key={city}
               href={
                 category.slug === "change-of-name"
-                  ? `/name-change/${slugifyCity(city)}`
+                  ? `/change-name/${slugifyCity(city)}`
                   : `/newspapers?q=${encodeURIComponent(city)}`
               }
               className="rounded-full border border-line bg-white px-3.5 py-2 text-xs font-medium text-charcoal transition hover:border-maroon/40 hover:text-maroon"

@@ -72,7 +72,7 @@ export function CityTextList({ cities }: { cities: string[] }) {
             {filtered.map((city) => (
               <li key={city}>
                 <Link
-                  href={`/name-change/${slugifyCity(city)}`}
+                  href={`/change-name/${slugifyCity(city)}`}
                   className="flex items-center gap-2.5 border border-line bg-white px-2.5 py-2 transition hover:bg-paper-2 sm:gap-3 sm:px-3 sm:py-2.5 rounded-xl"
                 >
                   <span className="inline-flex h-14 w-24 shrink-0 overflow-hidden rounded-md bg-paper-2 sm:h-16 sm:w-28">

@@ -82,7 +82,7 @@ export default function SitemapPage() {
           {getNameChangeCities().map((city) => (
             <li key={city}>
               <Link
-                href={`/name-change/${slugifyCity(city)}`}
+                href={`/change-name/${slugifyCity(city)}`}
                 className="text-sm text-maroon hover:underline"
               >
                 Name change ad in {city}

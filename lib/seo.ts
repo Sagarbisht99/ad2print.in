@@ -211,7 +211,7 @@ export function organizationJsonLd() {
           itemOffered: {
             "@type": "Service",
             name: "Name change newspaper ad",
-            url: serviceUrl("/change-my-name"),
+            url: serviceUrl("/change-name"),
           },
         },
         {

@@ -182,7 +182,7 @@ export function Footer() {
               {footerCities.map((city) => (
                 <li key={city}>
                   <Link
-                    href={`/name-change/${slugifyCity(city)}`}
+                    href={`/change-name/${slugifyCity(city)}`}
                     className="transition-colors hover:text-white"
                   >
                     {city}

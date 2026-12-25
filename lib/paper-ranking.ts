@@ -47,13 +47,13 @@ function buildNameChange(): RankingCategory {
     if (packages.length === 0) continue;
 
     cities.push({ name: city, slug });
-    seeAll[slug] = `/name-change/${slug}`;
+    seeAll[slug] = `/change-name/${slug}`;
     offers[slug] = packages.map((pkg) => ({
       id: pkg.id,
       name: pkg.papers.map((paper) => paper.name).join(" + "),
       detail: `${languagesFor(pkg.papers)} · ${pkg.unit}`,
       price: pkg.rate ?? 0,
-      href: `/name-change/${slug}/compose?papers=${pkg.slugs.join(",")}`,
+      href: `/change-name/${slug}/compose?papers=${pkg.slugs.join(",")}`,
     }));
   }
 

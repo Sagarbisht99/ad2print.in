@@ -595,7 +595,7 @@ export function NoticeBuilder({
         amount: String(Math.round(total * 100)),
       });
       thanks.set("mail", verified.emailSent ? "1" : "0");
-      router.push(`/name-change/thank-you?${thanks.toString()}`);
+      router.push(`/change-name/thank-you?${thanks.toString()}`);
     } catch (err) {
       if (err instanceof PaymentCancelledError) {
         if (placedOrder) trackPaymentAbandoned(placedOrder);

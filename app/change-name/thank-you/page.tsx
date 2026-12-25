@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
   title: "Thank you — name-change ad booking confirmed",
   description:
     "Your name-change ad booking and payment are confirmed. View your reference, booking details and what happens next.",
-  path: "/name-change/thank-you",
+  path: "/change-name/thank-you",
   noIndex: true,
 });
 
@@ -97,8 +97,8 @@ export default async function NameChangeThankYouPage({ searchParams }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Name change newspaper ad", path: "/change-my-name" },
-          { name: "Thank you", path: "/name-change/thank-you" },
+          { name: "Name change newspaper ad", path: "/change-name" },
+          { name: "Thank you", path: "/change-name/thank-you" },
         ])}
       />
 
@@ -230,7 +230,7 @@ export default async function NameChangeThankYouPage({ searchParams }: Props) {
           </div>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/change-my-name" className="btn-primary inline-flex items-center gap-2">
+            <Link href="/change-name" className="btn-primary inline-flex items-center gap-2">
               Book another name change <FaArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
             <Link

@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: `Compose Name Change Ad in ${city}`,
     description: `Fill your change of name details for ${city} newspapers. Live English or Hindi preview, then send the draft to AD2PRINT.`,
-    path: `/name-change/${slug}/compose`,
+    path: `/change-name/${slug}/compose`,
     noIndex: true,
   });
 }
@@ -63,7 +63,7 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
   const selection = getNameChangeSelection(slugs, city);
 
   if (!selection) {
-    redirect(`/name-change/${slug}`);
+    redirect(`/change-name/${slug}`);
   }
 
   const cities = getNameChangeCities();
@@ -74,8 +74,8 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Name change newspaper ad", path: "/#name-change" },
-          { name: city, path: `/name-change/${slug}` },
-          { name: "Compose advertisement", path: `/name-change/${slug}/compose` },
+          { name: city, path: `/change-name/${slug}` },
+          { name: "Compose advertisement", path: `/change-name/${slug}/compose` },
         ])}
       />
 
@@ -101,7 +101,7 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
             ›
           </li>
           <li>
-            <Link href={`/name-change/${slug}`} className="hover:text-maroon">
+            <Link href={`/change-name/${slug}`} className="hover:text-maroon">
               {city} Edition
             </Link>
           </li>

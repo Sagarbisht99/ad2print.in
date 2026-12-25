@@ -36,7 +36,7 @@ export function HomeRatePanel({
     const option = options.find((item) => item.id === optionId);
     if (!option) return;
     const query = new URLSearchParams({ papers: option.slugs.join(",") });
-    router.push(`/name-change/${slugifyCity(city)}/compose?${query.toString()}`);
+    router.push(`/change-name/${slugifyCity(city)}/compose?${query.toString()}`);
   }
 
   if (cities.length === 0) return null;
@@ -61,7 +61,7 @@ export function HomeRatePanel({
         </label>
 
         <Link
-          href={`/name-change/${slugifyCity(city)}`}
+          href={`/change-name/${slugifyCity(city)}`}
           className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-maroon hover:underline"
         >
           View all {cityLabel(city)} packages{" "}
