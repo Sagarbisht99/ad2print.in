@@ -26,7 +26,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "change-of-name": {
     metaTitle: "Change of Name Newspaper Ad Online",
     metaDescription:
-      "Book a change of name newspaper ad online for passport, PAN, Aadhaar, bank or Gazette records. Free drafting in English and Hindi, proof after publication. 280+ Indian newspapers.",
+      "Book a change of name newspaper ad online for passport, PAN, Aadhaar, bank or Gazette records. Free drafting in English and Hindi, proof after publication. 50+ Indian newspapers.",
     h1: "Change of Name Newspaper Ad",
     eyebrow: "Personal & legal notices",
     intro: [

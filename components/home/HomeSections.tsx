@@ -391,7 +391,7 @@ export function WhyFeatures() {
 }
 
 const GLANCE = [
-  { value: "280+", label: "Newspapers", note: "National and regional, across Indian languages" },
+  { value: "50+", label: "Newspapers", note: "National and regional, across Indian languages" },
   { value: "15", label: "Languages", note: "Drafting and translation included" },
   { value: "Live", label: "Rates", note: "The real cost, shown before you pay" },
   { value: "Next-day", label: "Publication", note: "Book before the edition cut-off" },

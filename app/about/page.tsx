@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "About Our Newspaper Ad Booking Desk",
   description:
-    "AD2PRINT is an online newspaper ad booking desk in Indirapuram, Ghaziabad. Book classified and display ads in 280+ Indian papers. Proof after print.",
+    "AD2PRINT is an online newspaper ad booking desk in Indirapuram, Ghaziabad. Book classified and display ads in 50+ Indian papers. Proof after print.",
   path: "/about",
   keywords: [
     "about AD2PRINT",
@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const STATS = [
-  { value: "280+", label: "Newspapers" },
+  { value: "50+", label: "Newspapers" },
   { value: "15", label: "Languages" },
   { value: "1.5L+", label: "Ads booked" },
   { value: "Next-day", label: "Publication*" },
@@ -45,7 +45,7 @@ export default function AboutPage() {
             path: "/about",
             name: "About AD2PRINT newspaper ad booking desk",
             description:
-              "AD2PRINT books classified and display ads in 280+ Indian newspapers from its Indirapuram, Ghaziabad desk.",
+              "AD2PRINT books classified and display ads in 50+ Indian newspapers from its Indirapuram, Ghaziabad desk.",
           }),
           {
             "@context": "https://schema.org",
@@ -108,7 +108,7 @@ export default function AboutPage() {
 
       <h2 className="mt-14 font-display text-3xl text-ink">Where we book</h2>
       <p className="mt-4 text-base leading-relaxed text-charcoal">
-        The booking network covers 280+ newspapers and 15 Indian languages, from national English
+        The booking network covers 50+ newspapers and 15 Indian languages, from national English
         dailies to city and district editions in Hindi, Marathi, Bengali, Gujarati, Tamil, Telugu,
         Kannada, Malayalam, Punjabi, Odia and Urdu. If a title or edition is not listed on the
         website, call the desk — we can usually still confirm availability and the rate.

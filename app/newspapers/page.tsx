@@ -23,7 +23,7 @@ type Props = {
 };
 
 export const metadata: Metadata = pageMeta({
-  title: "All Newspapers — Book Ads in 280+ Indian Papers",
+  title: "All Newspapers — Book Ads in 50+ Indian Papers",
   description:
     "Browse newspaper ad booking pages by title and language. See editions, available ad formats and how to book classified or display ads in each Indian newspaper.",
   path: "/newspapers",
@@ -122,7 +122,7 @@ export default async function NewspapersPage({ searchParams }: Props) {
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-charcoal sm:text-lg">
             Browse the {papers.length} titles listed here across {languages.length} languages. Our
-            wider booking network covers 280+ newspapers and 15 Indian languages. Open a paper to
+            wider booking network covers 50+ newspapers and 15 Indian languages. Open a paper to
             see its city editions, accepted ad formats and the route to a confirmed rate. Need a
             title that is not listed? Call the desk — we can usually still book it.
           </p>

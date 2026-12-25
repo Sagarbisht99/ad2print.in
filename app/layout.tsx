@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: "/og/ad2print-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "AD2PRINT — book newspaper ads in 280+ Indian papers",
+        alt: "AD2PRINT — book newspaper ads in 50+ Indian papers",
       },
     ],
   },

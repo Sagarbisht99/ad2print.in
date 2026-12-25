@@ -41,7 +41,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Newspaper Classified Ads — Book Online",
   description:
-    "Book newspaper classified ads online in 280+ Indian papers — name change, property, obituary, lost & found, statutory notices. Free drafting & proof.",
+    "Book newspaper classified ads online in 50+ Indian papers — name change, property, obituary, lost & found, statutory notices. Free drafting & proof.",
   path: "/newspaper-classified",
   keywords: [
     "newspaper classified ads",
@@ -143,7 +143,7 @@ const SEARCH_LINKS = [
 ];
 
 const AT_A_GLANCE = [
-  { value: "280+", label: "Newspapers", note: "National and regional, one booking window" },
+  { value: "50+", label: "Newspapers", note: "National and regional, one booking window" },
   { value: "Per line", label: "Text classified", note: "Priced by line, word or character" },
   { value: "Per sq cm", label: "Classified display", note: "Boxed ads with logo, photo or colour" },
   { value: "Next-day", label: "Publication", note: "Book before the edition cut-off" },
@@ -180,7 +180,7 @@ export default function NewspaperClassifiedPage() {
             path: "/newspaper-classified",
             name: "Newspaper classified ads booking",
             description:
-              "Book newspaper classified ads online in 280+ Indian papers, with per-line and per-square-centimetre rates, free drafting and e-paper proof.",
+              "Book newspaper classified ads online in 50+ Indian papers, with per-line and per-square-centimetre rates, free drafting and e-paper proof.",
             image: "/og/ad2print-1200x630.png",
           }),
           serviceJsonLd({
@@ -228,7 +228,7 @@ export default function NewspaperClassifiedPage() {
       <section className="border-b border-line bg-paper-2/50">
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6">
           <p className="text-center text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal sm:text-[11px]">
-            Trusted to book in 280+ newspapers — national &amp; every regional language
+            Trusted to book in 50+ newspapers — national &amp; every regional language
           </p>
           <div className="mt-5 grid grid-cols-2 items-center gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
             {popularPapers.map((paper) => (
@@ -485,7 +485,7 @@ export default function NewspaperClassifiedPage() {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-charcoal">
-                The wider booking network covers 280+ newspapers and 15 Indian languages. If your
+                The wider booking network covers 50+ newspapers and 15 Indian languages. If your
                 title is not listed, call the desk — we can usually still book it.
               </p>
 

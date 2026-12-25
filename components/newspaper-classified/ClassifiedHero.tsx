@@ -78,7 +78,7 @@ export function ClassifiedHero({
 
             <div className="absolute -bottom-1 right-0 w-[180px] rotate-2 rounded-lg border border-line bg-white p-3 shadow-[0_16px_36px_rgba(26,26,26,0.16)] sm:right-2">
               <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-maroon">
-                280+ papers
+                50+ papers
               </p>
               <p className="mt-1 text-[11px] font-semibold text-ink">Every Indian language</p>
               <div className="mt-2 flex flex-wrap gap-1">
@@ -109,7 +109,7 @@ export function ClassifiedHero({
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg">
-            AD2PRINT is the online booking desk for newspaper classified ads in 280+ Indian
+            AD2PRINT is the online booking desk for newspaper classified ads in 50+ Indian
             papers — name change, property, obituary, lost &amp; found, statutory notices and more.
             Pick a category and city, send the wording, and the desk confirms the rate before you
             pay.
@@ -172,7 +172,7 @@ export function ClassifiedHero({
 
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             {[
-              "280+ newspapers",
+              "50+ newspapers",
               "Free drafting & translation",
               "e-paper proof after print",
             ].map((item) => (

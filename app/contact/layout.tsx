@@ -6,7 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, pageMeta, SITE_URL, webPageJs
 export const metadata: Metadata = pageMeta({
   title: "Contact Our Newspaper Ad Desk",
   description:
-    "Contact AD2PRINT in Indirapuram, Ghaziabad. Call +91 79829 36243, WhatsApp, or send an enquiry to book a classified or display ad in 280+ Indian newspapers.",
+    "Contact AD2PRINT in Indirapuram, Ghaziabad. Call +91 79829 36243, WhatsApp, or send an enquiry to book a classified or display ad in 50+ Indian newspapers.",
   path: "/contact",
   keywords: [
     "contact AD2PRINT",

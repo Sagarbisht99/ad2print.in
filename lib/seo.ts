@@ -7,7 +7,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ad2print.i
 );
 
 export const DEFAULT_DESCRIPTION =
-  "Book classified and display ads across 280+ Indian newspapers with AD2PRINT. Free drafting and translation, proof after print. Ghaziabad desk.";
+  "Book classified and display ads across 50+ Indian newspapers with AD2PRINT. Free drafting and translation, proof after print. Ghaziabad desk.";
 
 export const DEFAULT_KEYWORDS = [
   "newspaper ads",
