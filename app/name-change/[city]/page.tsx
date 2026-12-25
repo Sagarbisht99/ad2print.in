@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CitySearchHero } from "@/components/CitySearchHero";
 import { JsonLd } from "@/components/JsonLd";
 import { BookingSteps } from "@/components/name-change/BookingSteps";
 import { CityImageGrid } from "@/components/name-change/CityImageGrid";
@@ -71,6 +72,13 @@ export default async function NameChangeCityPage({ params }: Props) {
             path: `/name-change/${slug}`,
           }),
         ]}
+      />
+
+      <CitySearchHero
+        cities={getNameChangeCities().filter((item) => item !== city)}
+        basePath="/name-change"
+        id="other-cities"
+        headingLevel={2}
       />
 
       <div className="border-b border-line bg-white">

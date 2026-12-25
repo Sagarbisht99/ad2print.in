@@ -42,11 +42,14 @@ export function CitySearchHero({
   cities,
   basePath,
   id = "cities",
+  headingLevel = 1,
 }: {
   cities: string[];
   basePath: string;
   id?: string;
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h1";
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const q = query.trim().toLowerCase();
@@ -162,7 +165,7 @@ export function CitySearchHero({
             India&apos;s Trusted Name Change Portal
           </p>
 
-          <h1 className="mt-2.5 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
+          <Heading className="mt-2.5 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
             Book Your{" "}
             <span className="relative inline-block text-maroon">
               Name Change
@@ -182,7 +185,7 @@ export function CitySearchHero({
               </svg>
             </span>{" "}
             Ad Online
-          </h1>
+          </Heading>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6">
             {HERO_STEPS.map((step, index) => (
