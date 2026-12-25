@@ -49,9 +49,6 @@ export function HomeHero() {
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-maroon" />
               Newspaper Advertising • 2026
             </p>
-            <p className="text-xs font-medium text-slate sm:text-sm">
-              By AD2PRINT Desk Team · Indirapuram, Ghaziabad
-            </p>
           </div>
 
           <h1 className="mt-5 font-display text-[clamp(2rem,6vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
