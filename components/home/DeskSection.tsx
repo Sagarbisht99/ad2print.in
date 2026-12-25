@@ -2,6 +2,77 @@ import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { SITE } from "@/lib/site";
 
+const SAMPLE_CUTTINGS = [
+  {
+    kicker: "Matrimonial",
+    title: "Groom / Bride Wanted",
+    text: "Alliance invited for graduate professional, NCR based. Well-settled family. Contact desk.",
+  },
+  {
+    kicker: "Remembrance",
+    title: "In Loving Memory",
+    text: "Fondly remembered by family members. Prayer meeting details & tribute box.",
+  },
+  {
+    kicker: "Public Notice",
+    title: "Legal / Objection Notice",
+    text: "Notice regarding misplaced document plot papers. Objections within 15 days.",
+  },
+  {
+    kicker: "Name Change",
+    title: "2-Newspaper Format",
+    text: "Change of name declared vide affidavit for Passport & official records.",
+  },
+];
+
+const CATEGORY_CARDS = [
+  {
+    title: "Matrimonial",
+    text: "Clean drafting for classified text, highlight ticks, and Sunday or daily alliances.",
+    href: "/categories/matrimonial",
+  },
+  {
+    title: "Remembrance / Obituary",
+    text: "Condolence notices, prayer gatherings, and annual memorial boxes.",
+    href: "/obituary",
+  },
+  {
+    title: "Public Notice / Legal",
+    text: "Objection invites, auctions, and statutory notices for advocates, societies, and builders.",
+    href: "/categories/statutory",
+  },
+  {
+    title: "Name Change (Passport & Records)",
+    text: "Notices for passport reissue, spelling updates, and official record alignment.",
+    href: "/name-change",
+  },
+  {
+    title: "Recruitment",
+    text: "Situation Vacant and Wanted listings for schools, clinics, factories, and offices.",
+    href: "/categories/recruitment",
+  },
+  {
+    title: "Property & Business",
+    text: "Flats, plots, commercial rentals, dealer alerts, and corporate announcements.",
+    href: "/property",
+  },
+];
+
+const PASSPORT_CHECKS = [
+  {
+    title: "1. Exact Spelling Alignment",
+    text: "Former names, new names, parent or spouse names, and initials are matched against your affidavit or application.",
+  },
+  {
+    title: "2. Address & Reference Check",
+    text: "Residential addresses, postal codes, and date references are kept consistent across both editions.",
+  },
+  {
+    title: "3. Pre-Print Proof Approval",
+    text: "We request your sign-off before press release so there are no surprises after publication.",
+  },
+];
+
 const STEPS = [
   {
     step: "Step 1",
@@ -25,7 +96,7 @@ const STEPS = [
   },
 ];
 
-const TRUST_POINTS = [
+const TRUST_CARDS = [
   {
     title: "Clear Communication",
     text: "No opaque jargon—drafts, editions, and cutoff windows are explained upfront.",
@@ -40,80 +111,212 @@ const TRUST_POINTS = [
   },
 ];
 
+const cardClass = "rounded-xl border border-line bg-white p-6 sm:p-8";
+const kickerClass =
+  "text-[11px] font-bold uppercase tracking-[0.16em] text-maroon";
+const headingClass = "mt-2 font-display text-2xl text-ink sm:text-3xl";
+const bodyText =
+  "mt-4 max-w-3xl text-sm leading-relaxed text-charcoal sm:text-base";
+
 export function DeskSection() {
   return (
     <section id="desk" className="scroll-mt-24 border-b border-line bg-paper">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-        <div className="rounded-2xl border border-line bg-white p-6 sm:p-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-maroon">
-            About ad2print.in • Print Media Advertising Desk
+      <div className="mx-auto max-w-5xl space-y-6 px-4 py-14 sm:px-6 sm:py-20">
+        {/* Intro */}
+        <div className={cardClass}>
+          <p className={kickerClass}>About ad2print.in • Print Media Advertising Desk</p>
+          <h2 className="mt-2 font-display text-3xl leading-[1.08] text-ink sm:text-4xl">
+            A Dependable Desk for Newspaper Ad Booking and Drafting
+          </h2>
+          <p className={bodyText}>
+            <strong className="font-semibold text-ink">ad2print (ad2print.in)</strong> is a
+            dedicated print-media advertising desk helping individuals, families, advocates,
+            housing societies, and businesses publish advertisements across regional and
+            national newspapers in India. Our work goes beyond reserving space—we focus on
+            draft formatting, spelling verification, edition selection, and proof checks
+            before publication.
           </p>
-          <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <div>
-              <h2 className="font-display text-3xl leading-[1.08] text-ink sm:text-4xl">
-                A Dependable Desk for Newspaper Ad Booking and Drafting
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-                <strong className="font-semibold text-ink">ad2print (ad2print.in)</strong>{" "}
-                is a dedicated print-media advertising desk helping individuals, families,
-                advocates, housing societies, and businesses publish advertisements across
-                regional and national newspapers in India. Our work goes beyond reserving
-                space—we focus on draft formatting, spelling verification, edition selection,
-                and proof checks before publication.
-              </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-                Every publication enforces its own word or line rules, and evening and Sunday
-                editions close on different schedules. We bridge that gap with plain-English
-                guidance, clean drafts, and accurate edition coordination.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-maroon px-5 py-3 text-sm font-semibold text-white transition hover:bg-maroon-deep"
-                >
-                  Request Quote / Callback
-                </Link>
-                <a
-                  href={`https://wa.me/${SITE.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#0b6b37]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#0b6b37] transition hover:border-[#0b6b37]/50"
-                >
-                  <FaWhatsapp className="h-4 w-4" aria-hidden /> WhatsApp the desk
-                </a>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition hover:border-maroon/40 hover:text-maroon"
-                >
-                  More about the desk
-                </Link>
-              </div>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl bg-maroon px-5 py-3 text-sm font-semibold text-white transition hover:bg-maroon-deep"
+            >
+              Request Quote / Callback
+            </Link>
+            <a
+              href="#desk-process"
+              className="inline-flex items-center gap-2 rounded-xl border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition hover:border-maroon/40 hover:text-maroon"
+            >
+              See 4-Step Desk Process
+            </a>
+            <a
+              href={`https://wa.me/${SITE.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#0b6b37]/25 bg-white px-4 py-3 text-sm font-semibold text-[#0b6b37] transition hover:border-[#0b6b37]/50"
+            >
+              <FaWhatsapp className="h-4 w-4" aria-hidden /> WhatsApp the desk
+            </a>
+          </div>
+        </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {TRUST_POINTS.map((point) => (
-                <div
-                  key={point.title}
-                  className="rounded-lg border border-line bg-paper p-4 last:sm:col-span-2"
+        {/* Our story */}
+        <div className={cardClass}>
+          <p className={kickerClass}>Our Story</p>
+          <h2 className={headingClass}>Why We Built ad2print</h2>
+          <p className={bodyText}>
+            Publishing a newspaper advertisement for the first time—whether for a{" "}
+            <strong className="font-semibold text-ink">Passport Name Change</strong>, a{" "}
+            <strong className="font-semibold text-ink">Matrimonial</strong> listing, a{" "}
+            <strong className="font-semibold text-ink">Remembrance</strong> tribute, or a{" "}
+            <strong className="font-semibold text-ink">Public Notice</strong>—often brings
+            confusion around formats, city editions, and cutoff schedules.
+          </p>
+          <p className={bodyText}>
+            Every publication enforces its own word or line rules, evening and Sunday editions
+            close on different schedules, and a single spelling error after printing can cause
+            avoidable delays.{" "}
+            <strong className="font-semibold text-ink">ad2print.in</strong> was created to
+            bridge that gap with plain-English guidance, clean drafts, and accurate edition
+            coordination.
+          </p>
+        </div>
+
+        {/* Categories */}
+        <div className={cardClass}>
+          <p className={kickerClass}>What We Handle</p>
+          <h2 className={headingClass}>Advertisement Categories We Manage</h2>
+          <p className="mt-2 max-w-3xl text-sm text-charcoal sm:text-base">
+            Each category follows distinct layout and drafting conventions. Below are four
+            copyright-free sample cuttings.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SAMPLE_CUTTINGS.map((cutting) => (
+              <figure
+                key={cutting.kicker}
+                className="relative overflow-hidden rounded-lg border border-line bg-[#fffdf8] p-4"
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-2 top-8 rotate-[-18deg] text-xs font-semibold lowercase tracking-wide text-maroon/25"
                 >
-                  <h3 className="text-sm font-bold text-ink">{point.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-charcoal">{point.text}</p>
-                </div>
-              ))}
-            </div>
+                  ad2print sample
+                </span>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-maroon">
+                  {cutting.kicker}
+                </p>
+                <h3 className="mt-2 font-display text-base font-semibold text-ink">
+                  {cutting.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-charcoal">{cutting.text}</p>
+              </figure>
+            ))}
           </div>
 
-          <ol className="mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORY_CARDS.map((card) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="group rounded-lg border border-line bg-paper p-5 transition hover:border-maroon/40"
+              >
+                <h3 className="font-display text-lg text-ink group-hover:text-maroon">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal">{card.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Passport name change desk */}
+        <div className={cardClass}>
+          <p className={kickerClass}>Passport Name Change Desk</p>
+          <h2 className={headingClass}>
+            Two-Newspaper Format Guidance &amp; Proof Verification
+          </h2>
+          <p className={bodyText}>
+            For passport name-change and documentation workflows, applicants commonly prefer a{" "}
+            <strong className="font-semibold text-ink">two-newspaper format</strong>—typically{" "}
+            <strong className="font-semibold text-ink">
+              one regional or local edition
+            </strong>{" "}
+            in the language of the applicant&apos;s city or district, and{" "}
+            <strong className="font-semibold text-ink">one national English edition</strong>.
+            Pairing both supports local circulation and English-language verification in one
+            coordinated request.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {PASSPORT_CHECKS.map((check) => (
+              <div key={check.title} className="rounded-lg border border-line bg-paper p-5">
+                <h3 className="text-sm font-bold text-ink">{check.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal">{check.text}</p>
+              </div>
+            ))}
+          </div>
+          <Link
+            href="/name-change"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-maroon hover:underline"
+          >
+            Start a name-change notice →
+          </Link>
+        </div>
+
+        {/* Process */}
+        <div id="desk-process" className={`${cardClass} scroll-mt-24`}>
+          <p className={kickerClass}>How Our Desk Works</p>
+          <h2 className={headingClass}>4-Step Verification &amp; Booking Process</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
-              <li key={step.step} className="rounded-lg border border-line bg-paper p-4">
+              <li key={step.step} className="rounded-lg border border-line bg-paper p-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">
                   {step.step}
                 </p>
                 <h3 className="mt-2 text-sm font-bold text-ink">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-charcoal">{step.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal">{step.text}</p>
               </li>
             ))}
           </ol>
+        </div>
+
+        {/* Standards */}
+        <div className={cardClass}>
+          <p className={kickerClass}>Standards</p>
+          <h2 className={headingClass}>Quality, Accuracy &amp; Copyright Standards</h2>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-charcoal sm:text-base">
+            <li>
+              <strong className="font-semibold text-ink">Original Templates:</strong> Every
+              sample cutting shown on our site is built with original CSS layouts and{" "}
+              <em>ad2print sample</em> watermarks.
+            </li>
+            <li>
+              <strong className="font-semibold text-ink">No Unauthorized Clipping Reuse:</strong>{" "}
+              We do not reuse third-party newspaper scans or other people&apos;s personal or
+              legal clippings without permission.
+            </li>
+            <li>
+              <strong className="font-semibold text-ink">
+                Spelling &amp; Reference Cross-Check:
+              </strong>{" "}
+              Names, dates, plot or certificate numbers, and phone numbers are double-checked
+              prior to release.
+            </li>
+          </ul>
+        </div>
+
+        {/* Trust */}
+        <div className={cardClass}>
+          <p className={kickerClass}>Desk Commitments</p>
+          <h2 className={headingClass}>Trust &amp; Communication Standards</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {TRUST_CARDS.map((card) => (
+              <div key={card.title} className="rounded-lg border border-line bg-paper p-5">
+                <h3 className="text-sm font-bold text-ink">{card.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal">{card.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
