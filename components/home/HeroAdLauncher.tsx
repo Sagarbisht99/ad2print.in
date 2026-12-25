@@ -65,7 +65,7 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
         </div>
 
         <Link
-          href={city ? `/name-change/${city.slug}` : "/change-my-name"}
+          href={city ? `/name-change/${city.slug}/packages` : "/name-change"}
           className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-maroon px-6 text-sm font-bold text-white shadow-[0_8px_20px_rgba(200,16,46,0.35)] transition hover:bg-maroon-deep sm:w-auto"
         >
           Explore Packages <FaArrowRight className="h-3.5 w-3.5" aria-hidden />

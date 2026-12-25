@@ -79,7 +79,7 @@ export default async function NameChangeCityPage({ params }: Props) {
         basePath="/name-change"
         id="other-cities"
         headingLevel={2}
-        linkSuffix="#packages"
+        linkSuffix="/packages"
       />
 
       <div className="border-b border-line bg-white">
