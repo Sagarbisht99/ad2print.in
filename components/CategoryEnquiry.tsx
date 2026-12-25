@@ -72,15 +72,14 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
     };
   }, [anyOpen, close]);
 
-  // Matrimonial and Change of Name have no dedicated landing pages — any click
-  // on their links opens the enquiry form popup instead of navigating.
+  // Matrimonial has no dedicated landing page — any click on its links opens
+  // the enquiry form popup instead of navigating. Change of Name now has its
+  // own /change-name page, so those links navigate normally.
   useEffect(() => {
     const popupPaths = new Map<string, string>([
       ["/matrimonial", "matrimonial"],
       ["/matrimonial/book", "matrimonial"],
       ["/categories/matrimonial", "matrimonial"],
-      ["/change-name", "change-of-name"],
-      ["/categories/change-of-name", "change-of-name"],
     ]);
 
     function onDocumentClick(event: MouseEvent) {
