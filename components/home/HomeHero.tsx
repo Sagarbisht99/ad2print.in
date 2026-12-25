@@ -52,8 +52,8 @@ export function HomeHero() {
           </div>
 
           <h1 className="mt-5 font-display text-[clamp(2rem,6vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
-            Newspaper Advertising, Done Right:{" "}
-            <span className="text-maroon">Rates, Drafting &amp; Booking</span>
+            Newspaper Ads:{" "}
+            <span className="text-maroon">Rates, Drafting &amp; Easy Booking</span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg">
