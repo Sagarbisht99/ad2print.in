@@ -267,25 +267,6 @@
     "logo": "https://www.releasemyad.com/newspaper-logo/big/20_6bb88_dh_logo.webp"
   },
   {
-    "slug": "assam-tribune",
-    "name": "Assam Tribune",
-    "abbr": "AT",
-    "color": "#006400",
-    "language": "English",
-    "region": "East",
-    "cities": [
-      "Kolkata",
-      "Guwahati"
-    ],
-    "adTypes": [
-      "text-classified",
-      "classified-display",
-      "display"
-    ],
-    "reach": "Regional",
-    "logo": "https://www.releasemyad.com/newspaper-logo/big/20_1d4cf_logo.webp"
-  },
-  {
     "slug": "financial-express",
     "name": "Financial Express",
     "abbr": "FE",
@@ -451,25 +432,6 @@
     ],
     "reach": "Regional",
     "logo": "https://www.releasemyad.com/newspaper-logo/big/20jalandhartribune.png"
-  },
-  {
-    "slug": "arunachal-times",
-    "name": "Arunachal Times",
-    "abbr": "ART",
-    "color": "#E87722",
-    "language": "English",
-    "region": "East",
-    "cities": [
-      "Kolkata",
-      "Guwahati"
-    ],
-    "adTypes": [
-      "text-classified",
-      "classified-display",
-      "display"
-    ],
-    "reach": "Regional",
-    "logo": "https://www.releasemyad.com/newspaper-logo/big/20the%20arunachal%20times1.png"
   },
   {
     "slug": "active-times",

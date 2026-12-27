@@ -133,7 +133,6 @@ export function getPopularNewspapers(limit = 16) {
     "deccan-chronicle",
     "economic-times",
 "deccan-herald",
-"assam-tribune",
     "financial-express",
     "telangana-today",
     "free-press-journal",
