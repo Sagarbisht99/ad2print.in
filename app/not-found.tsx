@@ -13,7 +13,7 @@ const QUICK_LINKS = [
   {
     href: "/#name-change",
     title: "Change of name ad",
-    text: "Compose a name change notice and pick your city newspapers.",
+    text: "Create a name change notice and pick your city newspapers.",
   },
   {
     href: "/categories",

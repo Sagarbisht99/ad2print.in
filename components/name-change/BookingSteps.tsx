@@ -28,7 +28,7 @@ export function BookingSteps({
     {
       number: 3,
       kicker: "Step 3",
-      title: "Compose & Preview",
+      title: "Create & Preview",
       href: undefined,
     },
   ] as const;

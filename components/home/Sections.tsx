@@ -6,7 +6,7 @@ const STEPS = [
   },
   {
     step: 2,
-    title: "Compose your matter",
+    title: "Create your matter",
     text: "Type the ad, upload wording from your lawyer, or send a brief. We draft and translate when you need help.",
   },
   {

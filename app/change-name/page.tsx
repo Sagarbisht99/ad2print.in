@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMeta, serviceJsonLd, webPageJsonLd } from "@/lib/
 export const metadata: Metadata = pageMeta({
   title: "Name Change Newspaper Ad — Book Online",
   description:
-    "Book a change of name newspaper advertisement online. Choose your city, pick an English, Hindi or regional newspaper package, compose your notice and pay online.",
+    "Book a change of name newspaper advertisement online. Choose your city, pick an English, Hindi or regional newspaper package, create your notice and pay online.",
   path: "/change-name",
   image: "/ads/hero-bg.jpg",
   imageAlt: "Book a name change newspaper advertisement online with AD2PRINT",
@@ -68,7 +68,7 @@ export default function NameChangePage() {
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
               Select your city, choose an English + regional newspaper package, and continue
-              to compose your ad and pay online.
+              to create your ad and pay online.
             </p>
             <div className="mt-7">
               <HomeRatePanel packagesByCity={packagesByCity} />

@@ -87,7 +87,7 @@ export async function POST(request: Request) {
 
     if (!content || content.length < 10) {
       return NextResponse.json(
-        { error: "Please compose the ad wording." },
+        { error: "Please create the ad wording." },
         { status: 400 },
       );
     }

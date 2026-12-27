@@ -74,10 +74,13 @@ const NAME_CHANGE_HIDDEN_CITIES = new Set([
   "Guntur",
   "Jamshedpur",
   "Ludhiana",
+  "Mysore",
   "Muzaffarpur",
   "Rajkot",
   "Surat",
   "Thrissur",
+  "Agra",
+  "Bareilly",
 ]);
 
 export function getCities() {

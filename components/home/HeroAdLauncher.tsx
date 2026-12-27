@@ -4,53 +4,73 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   FaArrowRight,
-  FaCheckCircle,
   FaChevronDown,
   FaMapMarkerAlt,
+  FaRegNewspaper,
 } from "react-icons/fa";
+
+export type HeroLauncherOption = {
+  id: string;
+  label: string;
+  slugs: string[];
+  rate?: number;
+};
 
 export type HeroLauncherCity = {
   name: string;
   slug: string;
+  options: HeroLauncherOption[];
 };
 
+function inr(value: number) {
+  return `₹${value.toLocaleString("en-IN")}`;
+}
+
 const fieldClass =
-  "h-11 w-full cursor-pointer appearance-none rounded-lg border border-white/20 bg-white pl-10 pr-8 text-sm font-medium text-ink outline-none transition focus:border-maroon/50 focus:ring-2 focus:ring-maroon/30";
+  "h-11 w-full appearance-none rounded-xl border border-line bg-white pl-9 pr-8 text-sm font-medium text-ink outline-none transition focus:border-maroon/50 focus:ring-2 focus:ring-maroon/15 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
-  const [citySlug, setCitySlug] = useState("");
+  const [citySlug, setCitySlug] = useState(cities[0]?.slug ?? "");
+  const [optionId, setOptionId] = useState(cities[0]?.options[0]?.id ?? "");
 
-  const city = cities.find((item) => item.slug === citySlug);
+  const city = cities.find((item) => item.slug === citySlug) ?? cities[0];
+  const option =
+    city?.options.find((item) => item.id === optionId) ?? city?.options[0];
 
-  if (cities.length === 0) return null;
+  if (!city) return null;
+
+  function changeCity(nextSlug: string) {
+    const next = cities.find((item) => item.slug === nextSlug);
+    setCitySlug(nextSlug);
+    setOptionId(next?.options[0]?.id ?? "");
+  }
 
   return (
-    <div className="relative z-10 rounded-2xl border border-white/10 bg-[linear-gradient(135deg,#1a1a1a_0%,#2b2e33_100%)] p-4 shadow-[0_24px_60px_rgba(26,26,26,0.28)] sm:p-5">
-      <div className="flex items-center gap-2.5">
-        <FaMapMarkerAlt className="h-4 w-4 text-maroon-soft sm:h-5 sm:w-5" aria-hidden />
-        <h2 className="font-display text-lg text-white sm:text-xl">
-          Book Your Name Change Advertisement
-        </h2>
+    <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_24px_60px_rgba(26,26,26,0.16)] sm:p-7">
+      <div className="flex items-center gap-2 text-maroon">
+        <FaRegNewspaper className="h-4 w-4" aria-hidden />
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em]">Start your ad</p>
       </div>
-      <p className="mt-1 text-xs text-white/80 sm:text-sm">
-        Select your city to explore newspaper packages.
+      <h2 className="mt-2 font-display text-xl text-ink sm:text-2xl">Select your edition</h2>
+      <p className="mt-1 text-xs leading-relaxed text-charcoal sm:text-sm">
+        Select your city and newspaper, then continue to the name change ad builder.
       </p>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="flex-1">
-          <div className="relative">
+      <div className="mt-5 space-y-4">
+        <label className="block">
+          <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.12em] text-slate">
+            City
+          </span>
+          <span className="relative block">
             <FaMapMarkerAlt
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-maroon/70"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-maroon/70"
               aria-hidden
             />
             <select
-              value={citySlug}
-              onChange={(event) => setCitySlug(event.target.value)}
+              value={city.slug}
+              onChange={(event) => changeCity(event.target.value)}
               className={fieldClass}
             >
-              <option value="" disabled>
-                Select Your City
-              </option>
               {cities.map((item) => (
                 <option key={item.slug} value={item.slug}>
                   {item.name}
@@ -58,33 +78,70 @@ export function HeroAdLauncher({ cities }: { cities: HeroLauncherCity[] }) {
               ))}
             </select>
             <FaChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-3 w-3 -translate-y-1/2 text-slate"
+              className="pointer-events-none absolute right-3 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-slate"
               aria-hidden
             />
-          </div>
+          </span>
+        </label>
+
+        <label className="block">
+          <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.12em] text-slate">
+            Newspaper edition
+          </span>
+          <span className="relative block">
+            <FaRegNewspaper
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-maroon/70"
+              aria-hidden
+            />
+            <select
+              value={option?.id ?? ""}
+              onChange={(event) => setOptionId(event.target.value)}
+              disabled={city.options.length === 0}
+              className={fieldClass}
+            >
+              {city.options.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <FaChevronDown
+              className="pointer-events-none absolute right-3 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-slate"
+              aria-hidden
+            />
+          </span>
+        </label>
+      </div>
+
+      {option?.rate ? (
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-dotted border-line pt-3">
+          <span className="text-xs text-slate">Desk rate</span>
+          <span className="font-display text-lg text-maroon">
+            {inr(option.rate)}{" "}
+            <span className="text-[10px] font-semibold text-slate">+ GST</span>
+          </span>
         </div>
+      ) : null}
 
+      {option ? (
         <Link
-          href={city ? `/change-name/${city.slug}/packages` : "/change-name"}
-          className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-maroon px-6 text-sm font-bold text-white shadow-[0_8px_20px_rgba(200,16,46,0.35)] transition hover:bg-maroon-deep sm:w-auto"
+          href={`/name-change/${city.slug}/compose?papers=${option.slugs.join(",")}`}
+          className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-maroon px-4 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-maroon-deep"
         >
-          Explore Packages <FaArrowRight className="h-3.5 w-3.5" aria-hidden />
+          Continue to name change ad <FaArrowRight className="h-3 w-3" aria-hidden />
         </Link>
-      </div>
+      ) : (
+        <Link
+          href={`/name-change/${city.slug}`}
+          className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-maroon px-4 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-maroon-deep"
+        >
+          Browse {city.name} editions <FaArrowRight className="h-3 w-3" aria-hidden />
+        </Link>
+      )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 text-[10px] font-medium text-white/90 sm:text-xs">
-        {[
-          "Simple Booking",
-          "Transparent Pricing",
-          "Pan India Newspaper Coverage",
-        ].map((item, idx, arr) => (
-          <div key={item} className="flex items-center gap-1.5">
-            <FaCheckCircle className="h-3.5 w-3.5 text-[#4ade80]" aria-hidden />
-            <span>{item}</span>
-            {idx < arr.length - 1 && <span className="ml-2 hidden text-white/30 sm:inline">|</span>}
-          </div>
-        ))}
-      </div>
+      <p className="mt-3 text-[10px] leading-relaxed text-slate">
+        Drafting and proof included · the desk confirms the final rate before print.
+      </p>
     </div>
   );
 }

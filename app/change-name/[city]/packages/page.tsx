@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return { title: "Choose newspaper package" };
   return pageMeta({
     title: `Name Change Packages in ${city}`,
-    description: `Choose a newspaper package for a change of name notice in ${city}, then compose your ad and pay online.`,
+    description: `Choose a newspaper package for a change of name notice in ${city}, then create your ad and pay online.`,
     path: `/change-name/${slug}/packages`,
     noIndex: true,
   });
@@ -99,7 +99,7 @@ export default async function NameChangePackagesPage({ params }: Props) {
           Name Change Packages in {displayCity}
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
-          Pick a single paper or an English + regional pair, then continue to compose your ad
+          Pick a single paper or an English + regional pair, then continue to create your ad
           and pay online. The desk confirms the wording, rate and publication date before print.
         </p>
 

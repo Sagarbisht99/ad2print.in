@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return { title: "Choose newspaper" };
   return pageMeta({
     title: `Name Change Newspaper Ad in ${city}`,
-    description: `Choose newspapers for a change of name notice in ${city}. Pick English or regional papers, then compose your advertisement.`,
+    description: `Choose newspapers for a change of name notice in ${city}. Pick English or regional papers, then create your advertisement.`,
     path: `/change-name/${slug}`,
     image: "/ads/hero.jpg",
     imageAlt: `Change of name newspaper ad booking for ${city}`,

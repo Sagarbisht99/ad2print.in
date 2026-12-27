@@ -833,40 +833,18 @@
     },
     {
       "slugs": [
-        "economic-times",
-        "the-hindu"
+        "the-hindu",
+        "hindu-tamil"
       ],
-      "label": "Economic Times (English) + Hindu (English)",
-      "rate": 1199,
-      "mrp": 1318.9,
+      "label": "Hindu (English) + Hindu (Tamil)",
+      "rate": 1299,
+      "mrp": 1428.9,
       "baseLines": 5,
-      "extraLineRate": 240,
+      "extraLineRate": 260,
       "pricingModel": "per_line_flat",
       "pricingSource": "derived_percent_of_base",
-      "sourceId": 375,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z",
-      "editions": [
-        {
-          "sourceId": 356,
-          "rate": 1099,
-          "mrp": 1208.9,
-          "unit": "Both Ads",
-          "baseLines": 5,
-          "extraLineRate": 220,
-          "pricingModel": "per_line_flat",
-          "sourceUrl": "https://mynamechangeads.com/newspaper.php?city_id=34"
-        },
-        {
-          "sourceId": 375,
-          "rate": 1199,
-          "mrp": 1318.9,
-          "unit": "Both Ads",
-          "baseLines": 5,
-          "extraLineRate": 240,
-          "pricingModel": "per_line_flat",
-          "sourceUrl": "https://mynamechangeads.com/newspaper.php?city_id=34"
-        }
-      ]
+      "sourceId": 165,
+      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
     },
     {
       "slugs": [

@@ -222,7 +222,7 @@ export default function AboutPage() {
           <h2 className={headingClass}>Why We Built ad2print</h2>
           <p className={bodyText}>
             Publishing a newspaper advertisement for the first time—whether for a{" "}
-            <strong className="font-semibold text-ink">Passport Name Change</strong>, a{" "}
+            <strong className="font-semibold text-ink">Name Change</strong>, a{" "}
             <strong className="font-semibold text-ink">Matrimonial</strong> listing, a{" "}
             <strong className="font-semibold text-ink">Remembrance</strong> tribute, or a{" "}
             <strong className="font-semibold text-ink">Public Notice</strong>—often brings

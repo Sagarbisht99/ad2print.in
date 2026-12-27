@@ -186,7 +186,7 @@ export function NewspaperPicker({
         <div className="rounded-xl border border-line bg-white px-4 py-4 sm:col-span-2 lg:col-span-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-maroon">Next step</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal">
-            Select a paper, then compose the notice: old name, new name, address and release date.
+            Select a paper, then create the ad: old name, new name, address and release date.
             We draft the classified in English or Hindi.
           </p>
         </div>

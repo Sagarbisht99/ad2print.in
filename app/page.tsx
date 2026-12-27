@@ -169,7 +169,7 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal sm:text-base">
                   Select your city, choose an English + regional newspaper package, and continue
-                  to compose your ad and pay online.
+                  to create your ad and pay online.
                 </p>
               </div>
             </div>

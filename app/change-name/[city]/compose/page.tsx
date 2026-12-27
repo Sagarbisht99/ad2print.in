@@ -41,9 +41,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city: slug } = await params;
   const city = getNameChangeCityFromSlug(slug);
-  if (!city) return { title: "Compose advertisement" };
+  if (!city) return { title: "Create advertisement" };
   return pageMeta({
-    title: `Compose Name Change Ad in ${city}`,
+    title: `Create Name Change Ad in ${city}`,
     description: `Fill your change of name details for ${city} newspapers. Live English or Hindi preview, then send the draft to AD2PRINT.`,
     path: `/change-name/${slug}/compose`,
     noIndex: true,
@@ -75,7 +75,7 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
           { name: "Home", path: "/" },
           { name: "Name change newspaper ad", path: "/#name-change" },
           { name: city, path: `/change-name/${slug}` },
-          { name: "Compose advertisement", path: `/change-name/${slug}/compose` },
+          { name: "Create advertisement", path: `/change-name/${slug}/compose` },
         ])}
       />
 
@@ -109,7 +109,7 @@ export default async function NameChangeComposePage({ params, searchParams }: Pr
             ›
           </li>
           <li className="font-medium text-maroon">
-            <span aria-current="page">Compose Ad</span>
+            <span aria-current="page">Create Ad</span>
           </li>
         </ol>
       </nav>
