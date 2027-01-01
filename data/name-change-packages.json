@@ -802,21 +802,6 @@
     },
     {
       "slugs": [
-        "the-hindu",
-        "hindu-tamil"
-      ],
-      "label": "Hindu (English) + Hindu (Tamil)",
-      "rate": 1299,
-      "mrp": 1428.9,
-      "baseLines": 5,
-      "extraLineRate": 260,
-      "pricingModel": "per_line_flat",
-      "pricingSource": "derived_percent_of_base",
-      "sourceId": 165,
-      "lastSyncedAt": "2026-11-19T18:40:45.702Z"
-    },
-    {
-      "slugs": [
         "economic-times",
         "dinakaran"
       ],

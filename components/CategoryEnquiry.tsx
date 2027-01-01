@@ -20,6 +20,37 @@ type Ctx = {
 
 const CategoryEnquiryContext = createContext<Ctx | null>(null);
 
+const ENQUIRY_CATEGORY_SLUGS = new Set(
+  getCategoriesOrdered().map((category) => category.slug),
+);
+const NAME_CHANGE_SLUGS = new Set(["change-of-name"]);
+const CATEGORY_LANDING_PATHS: Record<string, string> = {
+  "/matrimonial": "matrimonial",
+  "/matrimonial/book": "matrimonial",
+  "/property": "property",
+  "/property/book": "property",
+  "/obituary": "obituary",
+  "/obituary/book": "obituary",
+  "/lost-and-found": "lost-and-found",
+  "/lost-and-found/book": "lost-and-found",
+};
+
+/**
+ * Returns the category slug whose link should open the enquiry popup.
+ * Every category except Change of Name opens the popup; Change of Name keeps
+ * navigating to its dedicated /change-name booking flow.
+ */
+function enquiryCategoryForPath(pathname: string): string | undefined {
+  const direct = CATEGORY_LANDING_PATHS[pathname];
+  if (direct && !NAME_CHANGE_SLUGS.has(direct)) return direct;
+
+  const match = pathname.match(/^\/categories\/([^/]+)$/);
+  if (!match) return undefined;
+  const slug = decodeURIComponent(match[1]);
+  if (!ENQUIRY_CATEGORY_SLUGS.has(slug) || NAME_CHANGE_SLUGS.has(slug)) return undefined;
+  return slug;
+}
+
 export function useCategoryEnquiry() {
   const ctx = useContext(CategoryEnquiryContext);
   if (!ctx) {
@@ -72,16 +103,11 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
     };
   }, [anyOpen, close]);
 
-  // Matrimonial has no dedicated landing page — any click on its links opens
-  // the enquiry form popup instead of navigating. Change of Name now has its
-  // own /change-name page, so those links navigate normally.
+  // Every category except Change of Name opens the enquiry form popup instead
+  // of navigating — wherever its links appear (header dropdown, category grid,
+  // footer, etc.). Change of Name has its own /change-name booking flow, so
+  // those links navigate normally.
   useEffect(() => {
-    const popupPaths = new Map<string, string>([
-      ["/matrimonial", "matrimonial"],
-      ["/matrimonial/book", "matrimonial"],
-      ["/categories/matrimonial", "matrimonial"],
-    ]);
-
     function onDocumentClick(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -104,7 +130,7 @@ export function CategoryEnquiryProvider({ children }: { children: ReactNode }) {
         const url = new URL(href, window.location.origin);
         if (url.origin !== window.location.origin) return;
         const pathname = url.pathname.replace(/\/$/, "") || "/";
-        categorySlug = popupPaths.get(pathname);
+        categorySlug = enquiryCategoryForPath(pathname);
         if (!categorySlug) return;
       } catch {
         return;

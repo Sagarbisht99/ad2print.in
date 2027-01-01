@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const LEGAL_UPDATED = new Date("2026-11-01T00:00:00.000Z");
   const staticPaths = [
     "",
-    "/newspaper-classified",
     "/newspapers",
     "/categories",
     "/obituary",
@@ -38,13 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       path === ""
         ? 1
-        : path === "/newspaper-classified"
-          ? 0.96
-          : path === "/obituary" || path === "/property" || path === "/lost-and-found"
-            ? 0.94
-            : path === "/newspapers" || path === "/categories" || path === "/contact"
-              ? 0.9
-              : 0.7,
+        : path === "/obituary" || path === "/property" || path === "/lost-and-found"
+          ? 0.94
+          : path === "/newspapers" || path === "/categories" || path === "/contact"
+            ? 0.9
+            : 0.7,
   }));
 
   const categoryEntries: MetadataRoute.Sitemap = getCategoriesOrdered()
@@ -70,18 +67,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const classifiedCityEntries: MetadataRoute.Sitemap = getNameChangeCities().map((city) => ({
-    url: `${SITE_URL}/newspaper-classified/${slugifyCity(city)}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.78,
-  }));
-
   return [
     ...staticEntries,
     ...categoryEntries,
     ...newspaperEntries,
     ...nameChangeCityEntries,
-    ...classifiedCityEntries,
   ];
 }

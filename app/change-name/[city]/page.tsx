@@ -86,12 +86,6 @@ export default async function NameChangeCityPage({ params }: Props) {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <BookingSteps current={2} citySlug={slug} city={city} />
           <div className="flex items-center gap-4">
-            <Link
-              href={`/newspaper-classified/${slug}`}
-              className="text-xs font-semibold text-maroon hover:underline sm:text-sm"
-            >
-              Classified ads in {city} →
-            </Link>
             <p className="text-sm text-charcoal">
               Help{" "}
               <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="font-semibold text-maroon">

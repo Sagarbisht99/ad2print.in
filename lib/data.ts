@@ -7,10 +7,10 @@ export type Newspaper = (typeof newspapers)[number];
 
 const PRIORITY_CATEGORY_SLUGS = [
   "change-of-name",
-  "matrimonial",
-  "property",
-  "obituary",
   "lost-and-found",
+  "statutory",
+  "matrimonial",
+  "recruitment",
 ] as const;
 
 /**
@@ -156,10 +156,17 @@ export function getNameChangePackages(city: string) {
   >;
   const rows = packages[city];
   if (!rows?.length) return [];
+  const seen = new Set<string>();
   return rows
     .map((row) => {
       const papers = getNewspapersBySlugs(row.slugs);
       if (papers.length !== row.slugs.length) return null;
+      const key = papers
+        .map((paper) => paper.slug)
+        .sort()
+        .join("|");
+      if (seen.has(key)) return null;
+      seen.add(key);
       return {
         id: row.slugs.join("-"),
         slugs: papers.map((paper) => paper.slug),

@@ -11,16 +11,16 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Newspaper Ad Categories — All Services",
   description:
-    "Browse every newspaper ad category AD2PRINT books — name change, property, vehicles, business, education, obituary, lost & found and statutory notices.",
+    "Browse every newspaper ad category AD2PRINT books — change of name, lost & found, public notice, matrimonial and recruitment ads.",
   path: "/categories",
   keywords: [
     "newspaper ad categories",
     "types of newspaper advertisements",
     "name change notice",
-    "property classifieds",
-    "obituary newspaper ad",
     "lost and found newspaper ad",
-    "statutory notice newspaper",
+    "public notice newspaper ad",
+    "matrimonial newspaper ad",
+    "recruitment newspaper ad",
   ],
 });
 

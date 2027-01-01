@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/categories/obituary", destination: "/obituary", permanent: true },
       { source: "/categories/property", destination: "/property", permanent: true },
       { source: "/categories/lost-and-found", destination: "/lost-and-found", permanent: true },
+      { source: "/newspaper-classified", destination: "/categories", permanent: true },
+      { source: "/newspaper-classified/:path*", destination: "/categories", permanent: true },
     ];
   },
   images: {

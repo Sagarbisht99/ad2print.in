@@ -163,9 +163,6 @@ export default async function NewspaperDetailPage({ params }: Props) {
                 <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="btn-ghost">
                   <FaPhoneAlt className="h-3.5 w-3.5" aria-hidden /> {SITE.phone}
                 </a>
-                <Link href="/newspaper-classified" className="btn-ghost">
-                  Classified ad guide <FaArrowRight className="h-3.5 w-3.5" aria-hidden />
-                </Link>
               </div>
             </div>
 

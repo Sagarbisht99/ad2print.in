@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowRight, FaCheckCircle, FaPhoneAlt } from "react-icons/fa";
 import { JsonLd } from "@/components/JsonLd";
-import { EnquiryButton } from "@/components/newspaper-classified/EnquiryButton";
+import { EnquiryButton } from "@/components/EnquiryButton";
 import { LostFoundCards } from "@/components/lost-found/LostFoundCards";
 import { getLostFoundPackages } from "@/lib/lost-found";
 import {

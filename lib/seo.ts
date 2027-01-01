@@ -203,7 +203,7 @@ export function organizationJsonLd() {
           itemOffered: {
             "@type": "Service",
             name: "Newspaper classified ads",
-            url: serviceUrl("/newspaper-classified"),
+            url: serviceUrl("/categories"),
           },
         },
         {

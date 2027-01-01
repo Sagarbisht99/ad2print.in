@@ -12,7 +12,6 @@ import { SITE } from "@/lib/site";
 
 const explore = [
   { href: "/", label: "Home" },
-  { href: "/newspaper-classified", label: "Newspaper classified ads" },
   { href: "/obituary", label: "Obituary ads in Delhi" },
   { href: "/property", label: "Property ads" },
   { href: "/lost-and-found", label: "Lost & found ads" },

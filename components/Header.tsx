@@ -7,11 +7,11 @@ import { useState } from "react";
 import { getCategoriesOrdered } from "@/lib/data";
 import { getCategoryHref } from "@/lib/category-routes";
 import { SITE } from "@/lib/site";
+import { useCategoryEnquiry } from "@/components/CategoryEnquiry";
 import { EnquiryHanger } from "@/components/EnquiryHanger";
 import { FaClock, FaEnvelope, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 const links = [
-  { href: "/newspaper-classified", label: "Classified ads" },
   { href: "/newspapers", label: "Newspapers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -27,6 +27,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [catsOpen, setCatsOpen] = useState(false);
+  const { openCategory } = useCategoryEnquiry();
   const categories = getCategoriesOrdered();
 
   return (
@@ -130,18 +131,39 @@ export function Header() {
             {catsOpen ? (
               <div className="absolute left-0 top-full z-50 mt-0 w-[22rem] overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-[0_22px_40px_rgba(26,27,30,0.12)]">
                 <div className="grid grid-cols-2 gap-0.5">
-                  {categories.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={getCategoryHref(cat.slug)}
-                      onClick={() => setCatsOpen(false)}
-                      className={`block rounded-lg px-3 py-2 text-left text-[13px] transition hover:bg-paper-2 hover:text-maroon ${
-                        pathname === getCategoryHref(cat.slug) ? "text-maroon" : "text-ink"
-                      }`}
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
+                  {categories.map((cat) => {
+                    const itemClass = `block w-full rounded-lg px-3 py-2 text-left text-[13px] transition hover:bg-paper-2 hover:text-maroon ${
+                      pathname === getCategoryHref(cat.slug) ? "text-maroon" : "text-ink"
+                    }`;
+
+                    if (cat.slug === "change-of-name") {
+                      return (
+                        <Link
+                          key={cat.slug}
+                          href={getCategoryHref(cat.slug)}
+                          onClick={() => setCatsOpen(false)}
+                          className={itemClass}
+                        >
+                          {cat.name}
+                        </Link>
+                      );
+                    }
+
+                    return (
+                      <button
+                        key={cat.slug}
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={() => {
+                          setCatsOpen(false);
+                          openCategory(cat.slug);
+                        }}
+                        className={itemClass}
+                      >
+                        {cat.name}
+                      </button>
+                    );
+                  })}
                 </div>
                 <Link
                   href="/categories"
@@ -228,16 +250,38 @@ export function Header() {
               All categories
             </Link>
             <div className="grid grid-cols-2 gap-1 pl-2">
-              {categories.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={getCategoryHref(cat.slug)}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-2 text-xs text-charcoal hover:bg-paper-2 hover:text-maroon"
-                >
-                  {cat.name}
-                </Link>
-              ))}
+              {categories.map((cat) => {
+                const itemClass =
+                  "rounded-lg px-2 py-2 text-left text-xs text-charcoal hover:bg-paper-2 hover:text-maroon";
+
+                if (cat.slug === "change-of-name") {
+                  return (
+                    <Link
+                      key={cat.slug}
+                      href={getCategoryHref(cat.slug)}
+                      onClick={() => setOpen(false)}
+                      className={itemClass}
+                    >
+                      {cat.name}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      setOpen(false);
+                      openCategory(cat.slug);
+                    }}
+                    className={itemClass}
+                  >
+                    {cat.name}
+                  </button>
+                );
+              })}
             </div>
             {links.map((link) => (
               <Link
