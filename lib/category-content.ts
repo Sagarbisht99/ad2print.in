@@ -234,6 +234,57 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     related: ["statutory", "lost-and-found", "matrimonial"],
   },
 
+  obituary: {
+    metaTitle: "Obituary Newspaper Ads — Remembrance",
+    metaDescription:
+      "Place an obituary or remembrance notice in an Indian newspaper with sensitive drafting support, photo box options and proof after publication.",
+    h1: "Obituary & Remembrance Ads",
+    eyebrow: "Personal notices",
+    intro: [
+      "An obituary notice is a quiet record of a life and a way to inform family, friends and colleagues. The wording matters, and so does choosing a paper that the family and community actually read.",
+      "Our desk handles these bookings with care. Share the details and we will prepare a draft for your approval before anything is sent to the paper.",
+    ],
+    priceNote:
+      "Obituary notices are usually charged per line or per box. A photo remembrance box costs more than a text notice, and rates vary by edition and day.",
+    highlights: [
+      "Sensitive drafting help",
+      "Text and photo remembrance formats",
+      "English and regional language papers",
+      "Next-day print where the deadline allows",
+    ],
+    formats: [
+      { name: "Text notice", text: "A simple remembrance announcement with names, dates and family details." },
+      { name: "Photo remembrance", text: "A boxed notice with a photograph and a short tribute." },
+      { name: "Condolence announcement", text: "A notice from an organisation, association or extended family." },
+    ],
+    faqs: [
+      {
+        q: "How quickly can an obituary notice be published?",
+        a: "Many papers can accept a notice for the next edition if it is confirmed before the cut-off. Call the desk and we will check the available date before you pay.",
+      },
+      {
+        q: "Can you help with the wording?",
+        a: "Yes. Send the name, age, date, family details and any message you want included. We will prepare a respectful draft for your approval.",
+      },
+      {
+        q: "Can we include a photograph?",
+        a: "Photo remembrance boxes are available in many publications. The size and rate depend on the paper and edition.",
+      },
+      {
+        q: "Which newspaper should we choose?",
+        a: "Choose the paper that family, friends and the community read. A local regional-language daily often reaches the right readers; an English national can add wider reach.",
+      },
+    ],
+    keywords: [
+      "obituary newspaper ad",
+      "remembrance notice newspaper",
+      "condolence ad in newspaper",
+      "shraddhanjali newspaper ad",
+      "obituary ad online",
+    ],
+    related: ["change-of-name", "lost-and-found", "statutory"],
+  },
+
   statutory: {
     metaTitle: "Public Notice in Newspapers — Book Online",
     metaDescription:

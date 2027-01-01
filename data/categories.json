@@ -83,5 +83,20 @@
       "Walk-in, campus, and senior hiring",
       "Logo boxed ads for brand roles"
     ]
+  },
+  {
+    "slug": "obituary",
+    "name": "Obituary / Remembrance",
+    "icon": "candle",
+    "tint": "#5C5D61",
+    "short": "Respectful remembrance notices",
+    "description": "Place obituary and remembrance ads with care. We help with wording, preferred edition, and next-day print where the paper’s deadline allows.",
+    "popular": false,
+    "group": "personal",
+    "highlights": [
+      "Sensitive drafting support",
+      "Next-day print when cut-off allows",
+      "Photo remembrance boxes"
+    ]
   }
 ]

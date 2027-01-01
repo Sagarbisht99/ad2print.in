@@ -11,6 +11,7 @@ const PRIORITY_CATEGORY_SLUGS = [
   "statutory",
   "matrimonial",
   "recruitment",
+  "obituary",
 ] as const;
 
 /**
